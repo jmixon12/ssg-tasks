@@ -241,6 +241,31 @@
     .sub.done .sub-text { color:var(--muted); text-decoration:line-through; }
     .sub .iconbtn { width:2rem; height:2rem; color:var(--muted); }
     .sub .iconbtn svg { width:1.05rem; height:1.05rem; }
+    .sub.skipped .sub-text { color:var(--muted); }
+    .sub-meta { display:block; color:var(--muted); font-size:.82rem; margin-top:.15rem; text-decoration:none; font-style:normal; }
+    .sub-meta a { color:var(--blue); text-decoration:none; font-weight:500; }
+    .sub.done .sub-meta, .sub.skipped .sub-meta { text-decoration:none; }
+    .sub-text .sub-line { display:block; }
+    .sub.done .sub-text .sub-line { text-decoration:line-through; }
+    .sub.done .sub-text { text-decoration:none; }
+    .skiptag { display:inline-block; background:var(--surface2); color:var(--muted); border-radius:.3rem; padding:.05rem .4rem; font-size:.78rem; font-weight:600; margin-right:.3rem; }
+    .privtag { display:inline-flex; align-items:center; gap:.3rem; background:#2f3542; color:#fff; border-radius:.38rem; padding:.18rem .55rem; font-size:.86rem; font-weight:600; vertical-align:middle; }
+    .d-badges { margin:.5rem 1.1rem 0; }
+    .row-lock { margin-right:.3rem; }
+    .loc-pill.done { opacity:.6; text-decoration:line-through; }
+    .loc-pill .pinok { color:var(--green-text); font-weight:700; text-decoration:none; }
+    .locpick { border:1px solid var(--border); border-radius:.65rem; max-height:13rem; overflow-y:auto; padding:.15rem .8rem; background:var(--surface); }
+    .field .locpick label { display:flex; align-items:center; gap:.6rem; padding:.6rem 0; font-size:1rem; color:var(--text); margin:0; cursor:pointer; }
+    .field .locpick label + label { border-top:1px solid var(--border); }
+    .field .locpick input { width:1.3rem; height:1.3rem; min-height:0; padding:0; margin:0; border:0; accent-color:var(--green); flex:0 0 auto; }
+    .forsub { display:flex; align-items:center; gap:.5rem; background:var(--surface2); border-radius:.55rem; padding:.45rem .7rem; margin-bottom:.6rem; font-size:.92rem; }
+    .forsub span { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .forsub .iconbtn { width:1.9rem; height:1.9rem; }
+    .c-sub { display:inline-block; font-size:.8rem; color:var(--muted); background:var(--surface2); border-radius:.3rem; padding:.05rem .45rem; margin-bottom:.2rem; }
+    .ask-body { white-space:pre-wrap; margin:0 0 1rem; }
+    .ask-btns { display:flex; flex-direction:column; gap:.6rem; }
+    .ask-btns .btn { padding:.95rem; }
+    .btn.ghost { background:var(--surface2); color:var(--text); }
     .addline { display:flex; gap:.5rem; margin-top:.7rem; }
     .addline .input { flex:1; }
     .photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr)); gap:.6rem; }
@@ -367,7 +392,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-10-05.6';
+    var BUILD = 'BUILD_ID:2026-11-26.1';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -589,7 +614,7 @@
       required: ['Title and Assigned to are required', 'Título y Asignado a son obligatorios'], pwRequired: ['Admin password required', 'Se requiere la contraseña'],
       taskCreated: ['Task created', 'Tarea creada'], taskDuplicated: ['Task duplicated', 'Tarea duplicada'],
       duplicateTask: ['Duplicate task', 'Duplicar tarea'], copySubtasks: ['Copy subtasks ({n})', 'Copiar subtareas ({n})'], taskSaved: ['Task saved', 'Tarea guardada'], taskDeleted: ['Task deleted', 'Tarea eliminada'],
-      deleteQ: ['Delete this task?', '¿Eliminar esta tarea?'], deleteBody: ['The task, its comments, and its subtasks will be removed. Photos are kept.', 'Se eliminarán la tarea, sus comentarios y subtareas. Las fotos se conservan.'],
+      deleteQ: ['Delete this task?', '¿Eliminar esta tarea?'], deleteBody: ['The task, its comments, and its subtasks will be removed. Photos are kept. This cannot be undone.', 'Se eliminarán la tarea, sus comentarios y subtareas. Las fotos se conservan. Esto no se puede deshacer.'],
       del: ['Delete', 'Eliminar'], max5: ['Maximum 5 photos at a time', 'Máximo 5 fotos a la vez'],
       yourDueToday: ['Your tasks due today', 'Sus tareas para hoy'], yourOverdue: ['Your overdue tasks', 'Sus tareas vencidas'],
       newItems: ['New', 'Nuevo'], earlier: ['Earlier', 'Anterior'], someone: ['Someone', 'Alguien'], noActivity: ['No activity in the last 30 days.', 'Sin actividad en los últimos 30 días.'],
@@ -622,9 +647,26 @@
       orphanComments: ['Orphaned comment rows', 'Comentarios huérfanos'], orphanPhotos: ['Orphaned photo rows', 'Fotos huérfanas'], noOrphans: ['No orphans found', 'No hay huérfanos'],
       deleteOrphans: ['Delete all orphans', 'Eliminar todos los huérfanos'], deleteOrphansQ: ['Delete all orphaned rows? Photo files in Google Drive are not deleted.', '¿Eliminar todas las filas huérfanas? Los archivos en Google Drive no se eliminan.'],
       period: ['Period', 'Período'], total: ['Total', 'Total'], ytd: ['Year to date', 'En lo que va del año'], openNow: ['Open now', 'Abiertas ahora'],
-      statsNote: ['Tasks without a due date are not counted as on time or late.', 'Las tareas sin fecha no cuentan como a tiempo ni tarde.'],
-      removeLocQ: ['Remove {name} from the list?', '¿Quitar {name} de la lista?']
+      statsNote: ['Tasks without a due date are not counted as on time or late. Tasks assigned to admins are not counted.', 'Las tareas sin fecha no cuentan como a tiempo ni tarde. Las tareas asignadas a administradores no cuentan.'],
+      removeLocQ: ['Remove {name} from the list?', '¿Quitar {name} de la lista?'],
+      private: ['Private', 'Privada'], privateField: ['Private: only admins can see it', 'Privada: solo los administradores la ven'],
+      privateHint: ['Only for tasks assigned to an admin. Hidden from the crew, including its comments and photos.', 'Solo para tareas asignadas a un administrador. El equipo no la ve, ni sus comentarios ni sus fotos.'],
+      makeVisibleQ: ['Make it visible to the crew?', '¿Hacerla visible para el equipo?'],
+      makeVisibleBody: ['This task is private. Assigning it to {name} will show the task, its comments, and its photos to the crew.', 'Esta tarea es privada. Si se asigna a {name}, el equipo verá la tarea, sus comentarios y sus fotos.'],
+      yesVisible: ['Yes, make it visible', 'Sí, hacerla visible'], noCancel: ['No, cancel', 'No, cancelar'],
+      locationsHint: ['Pick more than one and each location becomes a subtask.', 'Si elige más de una, cada ubicación será una subtarea.'],
+      nLocations: ['{n} locations', '{n} ubicaciones'],
+      subsOpenTitle: ['Open subtasks', 'Pendientes'], ok: ['OK', 'OK'],
+      completeAnyway: ['Complete anyway', 'Completar de todos modos'], reasonLabel: ['Reason (required)', 'Motivo (obligatorio)'],
+      reasonRequired: ['A reason is required', 'Se requiere un motivo'],
+      skipNote: ['{n} open subtask(s) will be marked Skipped.', '{n} subtarea(s) pendiente(s) se marcarán como Omitidas.'],
+      skipped: ['Skipped', 'Omitida'], allSubsDoneQ: ['All subtasks are done. Mark this task complete?', 'Todas las subtareas están listas. ¿Marcar esta tarea como completa?'],
+      notYet: ['Not yet', 'Todavía no'], subNote: ['Comment or photo on this subtask', 'Comentario o foto en esta subtarea'],
+      aboutSub: ['About: {text}', 'Sobre: {text}']
     };
+
+    // Shown in both languages no matter the language setting (approved wording)
+    var SUBS_BLOCK_MSG = 'All subtasks must be completed before this task can be marked complete.\n--\nTodas las subtareas deben completarse antes de marcar esta tarea como completa.';
 
     function getLang() { return lsGet('ssl_lang', 'blend'); }
     function getPrefLang() { return lsGet('ssl_pref_lang', 'en'); }
@@ -725,12 +767,27 @@
       search: { mode: '', arg: '', label: '' },
       taskId: null, subtasks: [], photos: [], comments: [], detailLoaded: false, fromCache: false,
       places: {},   // location name -> {lat, lng} or {url}: map spots an admin has set for locations
+      admins: [],   // names of admins (sent to admins only): used for Private and to leave admin tasks out of stats
+      commentSub: '',  // subtask the next comment / photo is about ('' = the task itself)
       pending: {}   // task id -> {done}: complete / reopen taps the server hasn't confirmed yet
     };
     function getPin() { return lsGet('ssl_pin', ''); }
     function getUserName() { return lsGet('ssl_user', ''); }
     function isAdmin() { return lsGet('ssl_admin', '') === '1'; }
     function taskById(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i]['Task ID'] === id) return S.tasks[i]; return null; }
+    function isAdminName(name) { return !!name && S.admins.indexOf(name) !== -1; }
+    function isPrivate(task) { var v = task && task.Private; return v === true || v === 'TRUE' || v === 'true' || v === 1 || v === '1'; }
+    // A task's locations: the server sends Locations (a list) for tasks with more than one; older rows
+    // keep a single Location. Several locations are stored in the sheet as "A | B | C".
+    function taskLocs(task) {
+      if (!task) return [];
+      if (Array.isArray(task.Locations) && task.Locations.length) return task.Locations;
+      return String(task.Location || '').split(' | ').map(function(x) { return x.trim(); }).filter(Boolean);
+    }
+    function hasLoc(task, name) { return taskLocs(task).indexOf(name) !== -1; }
+    // Subtasks that still need doing (Skipped ones were closed by an admin)
+    function isSkipped(s) { var v = s && s.Skipped; return v === true || v === 'TRUE' || v === 'true'; }
+    function openSubs(subs) { return subs.filter(function(x) { return !x.Done && !isSkipped(x); }); }
 
     // ═══════════════════════════════════════════
     // SIGN IN
@@ -751,7 +808,7 @@
     }
     function showSignIn(msg) {
       ['ssl_pin','ssl_user','ssl_admin','ssl_lang_applied','ssl_signed_at','ssl_cache'].forEach(lsDel);
-      S.tasks = []; S.team = []; S.locations = []; S.loaded = false; S.loadError = ''; S.fromCache = false;
+      S.tasks = []; S.team = []; S.locations = []; S.admins = []; S.loaded = false; S.loadError = ''; S.fromCache = false;
       // Forget the previous person's Activity state so the next person starts fresh
       S.activity = []; S.seen = ''; S.viewSeen = null; S.activityLoaded = false;
       $('pinInput').value = '';
@@ -799,12 +856,13 @@
     }
     // A copy of the last-loaded tasks and lists is kept on this device, so the app can show them the
     // instant it opens and then refresh. It's erased on sign-out.
-    function saveCache() { lsSet('ssl_cache', JSON.stringify({ tasks: S.tasks, team: S.team, locations: S.locations, places: S.places })); }
+    function saveCache() { lsSet('ssl_cache', JSON.stringify({ tasks: S.tasks, team: S.team, locations: S.locations, places: S.places, admins: S.admins })); }
     function restoreCache() {
       var c = lsJSON('ssl_cache', null);
       if (!c || !Array.isArray(c.tasks)) return;
       S.tasks = c.tasks; S.team = Array.isArray(c.team) ? c.team : []; S.locations = Array.isArray(c.locations) ? c.locations : [];
       S.places = c.places && typeof c.places === 'object' ? c.places : {};
+      S.admins = Array.isArray(c.admins) ? c.admins : [];
       S.loaded = true; S.fromCache = true;
     }
     function applyTasks(tasks) {
@@ -815,8 +873,9 @@
       for (var id in S.pending) { var pt = taskById(id); if (pt) setLocalStatus(pt, S.pending[id].done); }
       saveCache();
     }
-    function applyLists(team, locations, places) {
+    function applyLists(team, locations, places, admins) {
       var byName = function(a, b) { return a.localeCompare(b); };
+      if (Array.isArray(admins)) S.admins = admins;
       if (Array.isArray(team)) S.team = team.sort(byName);
       if (Array.isArray(locations)) S.locations = locations.sort(byName);
       if (Array.isArray(places)) {
@@ -848,7 +907,7 @@
       server(function(r) {
         if (!r.success) { loadFailed(r.error || 'Error'); return; }
         applyTasks(r.tasks);
-        if (withLists) applyLists(r.team, r.locations, r.places);
+        if (withLists) applyLists(r.team, r.locations, r.places, r.admins);
         renderLists();
         applyActivity(r.activity);
         if (after) after();
@@ -996,14 +1055,15 @@
       else pill = '<span class="date-pill' + (n < 0 ? ' overdue' : n === 0 ? ' today' : '') + '">' + escHtml(n < 0 ? fmtShort(task['Due Date']) : relDate(task['Due Date'])) + '</span>';
       // Line under the title: location (a link when the location has a map), photo location (a link
       // to where the task's photo was taken), subtasks, and assignee, with a bullet between each
-      var sub = [], placeUrl = placeMapUrl(task.Location), photoUrl = coordsMapUrl(task['Photo Latitude'], task['Photo Longitude']);
-      if (task.Location) sub.push(placeUrl ? '<a class="row-map" href="' + escHtml(placeUrl) + '" target="_blank" rel="noopener">' + escHtml(task.Location) + '</a>' : '<span>' + escHtml(task.Location) + '</span>');
+      var sub = [], locs = taskLocs(task), placeUrl = locs.length === 1 ? placeMapUrl(locs[0]) : '', photoUrl = coordsMapUrl(task['Photo Latitude'], task['Photo Longitude']);
+      if (locs.length > 1) sub.push('<span>' + escHtml(t('nLocations', { n: locs.length })) + '</span>');
+      else if (locs.length) sub.push(placeUrl ? '<a class="row-map" href="' + escHtml(placeUrl) + '" target="_blank" rel="noopener">' + escHtml(locs[0]) + '</a>' : '<span>' + escHtml(locs[0]) + '</span>');
       if (photoUrl) sub.push('<a class="row-map" href="' + escHtml(photoUrl) + '" target="_blank" rel="noopener">' + ICON.map + t('photoLocation') + '</a>');
       if (task['Subtasks Total']) sub.push('<span>☑ ' + (task['Subtasks Done'] || 0) + '/' + task['Subtasks Total'] + '</span>');
       if (task.Assignee && task.Assignee !== 'Team') sub.push('<span>' + escHtml(task.Assignee) + '</span>');
       return '<div class="row' + (done ? ' done' : '') + '" data-act="openTask" data-arg="' + escHtml(task['Task ID']) + '">' +
         '<span class="check' + (done ? ' done' : '') + '">' + ICON.check + '</span>' +
-        '<div class="row-body"><div class="row-main"><div class="row-title">' + escHtml(titleOf(task).primary) + '</div>' +
+        '<div class="row-body"><div class="row-main"><div class="row-title">' + (isPrivate(task) ? '<span class="row-lock" title="' + escHtml(t('private')) + '">🔒</span>' : '') + escHtml(titleOf(task).primary) + '</div>' +
         (sub.length ? '<div class="row-sub">' + sub.join('<i class="dot">\u2022</i>') + '</div>' : '') +
         '</div>' + pill + '</div></div>';
     }
@@ -1019,8 +1079,8 @@
       var f = S.filters, me = getUserName();
       if (f.assignee === '__me' && task.Assignee !== me) return false;
       if (f.assignee && f.assignee !== '__me' && task.Assignee !== f.assignee) return false;
-      if (f.location === '__none' && task.Location) return false;
-      if (f.location && f.location !== '__none' && task.Location !== f.location) return false;
+      if (f.location === '__none' && taskLocs(task).length) return false;
+      if (f.location && f.location !== '__none' && !hasLoc(task, f.location)) return false;
       if (f.priority && task.Priority !== f.priority) return false;
       return true;
     }
@@ -1052,9 +1112,11 @@
         var groups = {}, names = [];
         tasks.forEach(function(task) {
           if (isDone(task)) return;
-          var k = task.Location || '';
-          if (!groups[k]) { groups[k] = []; names.push(k); }
-          groups[k].push(task);
+          var ks = taskLocs(task); if (!ks.length) ks = [''];
+          ks.forEach(function(k) {
+            if (!groups[k]) { groups[k] = []; names.push(k); }
+            groups[k].push(task);
+          });
         });
         names.sort(function(a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b); });
         names.forEach(function(k) { html += sectionHtml('loc:' + k, k || t('noLocation'), groups[k].sort(byDue)); });
@@ -1129,7 +1191,7 @@
       }).join('') : '<div class="muted">' + t('noRecents') + '</div>') + '</div>';
       // Locations with open-task counts
       var counts = {};
-      S.tasks.forEach(function(x) { if (!isDone(x)) { var k = x.Location || ''; counts[k] = (counts[k] || 0) + 1; } });
+      S.tasks.forEach(function(x) { if (!isDone(x)) { var ks = taskLocs(x); if (!ks.length) ks = ['']; ks.forEach(function(k) { counts[k] = (counts[k] || 0) + 1; }); } });
       var locs = S.locations.slice();
       for (var k in counts) if (k && locs.indexOf(k) === -1) locs.push(k);
       locs.sort(function(a, b) { return (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b); });
@@ -1151,6 +1213,7 @@
       var cutoff = fromDate || new Date(td.getFullYear(), td.getMonth(), td.getDate() - days);  // calendar days, so DST can't shift it
       S.tasks.forEach(function(task) {
         if (!isDone(task) || !task['Completed Date'] || parseLocalDate(task['Completed Date']) < cutoff) return;
+        if (isAdminName(task.Assignee) || isPrivate(task)) return;  // admin tasks don't count toward stats
         r.total++;
         if (!task['Due Date']) return;
         var d = daysBetween(task['Due Date'], task['Completed Date']);
@@ -1219,7 +1282,7 @@
       var words = q ? q.split(/\s+/) : [];
       var list = S.tasks.filter(function(task) {
         if (sm.mode === 'assignee' && !(sm.arg === '__me' ? task.Assignee === me : task.Assignee === sm.arg)) return false;
-        if (sm.mode === 'location' && (sm.arg === '__none' ? !!task.Location : task.Location !== sm.arg)) return false;
+        if (sm.mode === 'location' && (sm.arg === '__none' ? taskLocs(task).length > 0 : !hasLoc(task, sm.arg))) return false;
         if (sm.mode === 'created' && task['Created By'] !== me) return false;
         if (sm.mode === 'assignedOthers' && (task['Created By'] !== me || task.Assignee === me)) return false;
         if (sm.mode === 'completed' && (!isDone(task) || daysBetween(task['Completed Date'], todayDate()) > 30)) return false;
@@ -1328,7 +1391,7 @@
       if (!taskById(id)) return;
       var rec = lsJSON('ssl_recents', []).filter(function(x) { return x !== id; });
       rec.unshift(id); lsSet('ssl_recents', JSON.stringify(rec.slice(0, 12)));
-      S.taskId = id; S.subtasks = []; S.photos = []; S.comments = []; S.detailLoaded = false; S.posting = false;
+      S.taskId = id; S.subtasks = []; S.photos = []; S.comments = []; S.detailLoaded = false; S.posting = false; S.commentSub = '';
       $('taskSheetInner').innerHTML = '';  // so an unsent draft from the previous task doesn't carry over
       renderTaskSheet();
       if (inPlace !== true) openSheet('taskSheet');  // inPlace: show a different task in the sheet that's already open
@@ -1400,7 +1463,8 @@
       var html = '<div class="topbar"><button class="pillbtn back" data-act="closeTop">' + ICON.back + t('back') + '</button><span class="spacer"></span>' +
         '<button class="pillbtn' + (done ? ' done' : '') + '" id="completeBtn" data-act="' + (done ? 'reopenTask' : 'completeTask') + '">' + ICON.check + (done ? t('completedPill') : t('markComplete')) + '</button>' +
         '<button class="iconbtn" data-act="openMenu" aria-label="More">' + ICON.more + '</button></div>';
-      html += '<h1 class="d-title">' + escHtml(tt.primary) + '</h1>' + (tt.secondary ? '<div class="d-sub">' + escHtml(tt.secondary) + '</div>' : '');
+      html += (isPrivate(task) ? '<div class="d-badges"><span class="privtag">🔒 ' + t('private') + '</span></div>' : '') +
+        '<h1 class="d-title">' + escHtml(tt.primary) + '</h1>' + (tt.secondary ? '<div class="d-sub">' + escHtml(tt.secondary) + '</div>' : '');
       // Assigned to / Due date
       var due = task['Due Date'] ? (relDate(task['Due Date']) + (task['Due Time'] ? ' · ' + fmtTime(task['Due Time']) : '')) : t('noDue');
       html += '<div class="d-meta"><div class="m">' + avatar(task.Assignee) + '<div style="min-width:0"><small>' + t('assignedTo') + '</small><b>' + escHtml(personLabel(task.Assignee)) + '</b></div></div>' +
@@ -1408,13 +1472,16 @@
         (task.Recurrence && task.Recurrence !== 'None' ? '<span class="recur" title="' + escHtml(t('repeats') + ': ' + t(task.Recurrence)) + '">' + ICON.repeat + '</span>' : '') + '</div>';
       // Location: the location's name (a link when it has a map), then "Photo location" (a link to
       // where the task's photo was taken), with a bullet between the two
-      var placeUrl = placeMapUrl(task.Location), photoUrl = coordsMapUrl(task['Photo Latitude'], task['Photo Longitude']);
-      var pillInner = '<span class="swatch" style="background:' + colorFor(task.Location) + '"></span>' + escHtml(task.Location);
-      var locBits = [];
-      if (task.Location) locBits.push(placeUrl ? '<a class="loc-pill link" href="' + escHtml(placeUrl) + '" target="_blank" rel="noopener">' + pillInner + '</a>' : '<span class="loc-pill">' + pillInner + '</span>');
+      var photoUrl = coordsMapUrl(task['Photo Latitude'], task['Photo Longitude']), locBits = [];
+      taskLocs(task).forEach(function(name) {
+        var ls = S.subtasks.filter(function(x) { return x.Location === name; })[0], locDone = !!(ls && (ls.Done || isSkipped(ls)));
+        var url = placeMapUrl(name), inner = (locDone ? '<span class="pinok">✓</span>' : '<span class="swatch" style="background:' + colorFor(name) + '"></span>') + escHtml(name);
+        locBits.push(url ? '<a class="loc-pill link' + (locDone ? ' done' : '') + '" href="' + escHtml(url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+          : '<span class="loc-pill' + (locDone ? ' done' : '') + '">' + inner + '</span>');
+      });
       if (photoUrl) locBits.push('<a class="maplink" href="' + escHtml(photoUrl) + '" target="_blank" rel="noopener">' + ICON.map + t('photoLocation') + '</a>');
       html += '<div class="d-sec"><div class="d-row"><span class="muted">' + t('location') + '</span><span class="locbits">' +
-        (locBits.length ? locBits.join('<i class="dot">\u2022</i>') : '<span class="muted">' + t('notSet') + '</span>') + '</span></div></div>';
+        (locBits.length ? locBits.join(locBits.length > 2 ? ' ' : '<i class="dot">\u2022</i>') : '<span class="muted">' + t('notSet') + '</span>') + '</span></div></div>';
       // Priority / Status table
       var st = statusInfo(task), p = task.Priority || 'Medium';
       html += '<div class="d-sec"><div class="ftable"><div class="fr"><div>' + t('priority') + '</div><div><span class="tag p-' + escHtml(p.toLowerCase()) + '">' + escHtml(t(p)) + '</span></div></div>' +
@@ -1422,16 +1489,27 @@
       // Description
       if (dd.primary) html += '<div class="d-sec"><h2>' + t('description') + '</h2><div class="desc">' + escHtml(dd.primary) + '</div>' + (dd.secondary ? '<div class="desc-tr">' + escHtml(dd.secondary) + '</div>' : '') + '</div>';
       // Subtasks (anyone ticks; admins add / edit / delete)
-      var subs = S.subtasks, nDone = subs.filter(function(s) { return s.Done; }).length;
+      var subs = S.subtasks, nDone = subs.filter(function(s) { return s.Done || isSkipped(s); }).length;
       if (subs.length || admin || !S.detailLoaded) {
         html += '<div class="d-sec"><h2>' + t('subtasks') + (subs.length ? '<span class="muted">' + nDone + '/' + subs.length + '</span>' : '') + '</h2>';
         if (!S.detailLoaded) html += '<div class="muted">' + t('loading') + '</div>';
         else if (!subs.length) html += '<div class="muted">' + t('noSubtasks') + '</div>';
         html += subs.map(function(s) {
-          var txt = pickText(s['Text EN'], s['Text ES'], s.Text);
-          return '<div class="sub' + (s.Done ? ' done' : '') + '"><button class="check' + (s.Done ? ' done' : '') + '" data-act="toggleSub" data-arg="' + escHtml(s['Subtask ID']) + '">' + ICON.check + '</button>' +
-            '<div class="sub-text">' + escHtml(txt.primary) + (txt.secondary ? '<small>' + escHtml(txt.secondary) + '</small>' : '') + '</div>' +
-            (admin ? '<button class="iconbtn" data-act="editSub" data-arg="' + escHtml(s['Subtask ID']) + '" aria-label="' + t('editSubtask') + '">' + ICON.pencil + '</button><button class="iconbtn" data-act="deleteSub" data-arg="' + escHtml(s['Subtask ID']) + '" aria-label="' + t('del') + '">' + ICON.x + '</button>' : '') + '</div>';
+          var txt = pickText(s['Text EN'], s['Text ES'], s.Text), sid = s['Subtask ID'], skipped = !s.Done && isSkipped(s);
+          // Under the text: map link for a location subtask, who checked it and when, Skipped + reason,
+          // and how many comments / photos are about it
+          var meta = [], url = s.Location ? placeMapUrl(s.Location) : '';
+          if (url) meta.push('<a href="' + escHtml(url) + '" target="_blank" rel="noopener">📍 ' + t('map') + '</a>');
+          if (s.Done && s['Done By']) meta.push(escHtml(s['Done By']) + (s['Done Date'] ? ' · ' + escHtml(stampLabel(s['Done Date'] + ' ' + (s['Done Time'] || ''))) : ''));
+          if (skipped) meta.push('<span class="skiptag">' + t('skipped') + '</span>' + escHtml(s['Skip Reason'] || ''));
+          var nc = S.comments.filter(function(c) { return c['Subtask ID'] === sid; }).length;
+          var np = S.photos.filter(function(ph) { return ph['Subtask ID'] === sid; }).length;
+          if (nc || np) meta.push((nc ? '💬 ' + nc : '') + (nc && np ? ' · ' : '') + (np ? '📷 ' + np : ''));
+          return '<div class="sub' + (s.Done ? ' done' : '') + (skipped ? ' skipped' : '') + '"><button class="check' + (s.Done ? ' done' : '') + '" data-act="toggleSub" data-arg="' + escHtml(sid) + '"' + (skipped ? ' disabled' : '') + '>' + ICON.check + '</button>' +
+            '<div class="sub-text"><span class="sub-line">' + escHtml(txt.primary) + '</span>' + (txt.secondary ? '<small class="sub-line">' + escHtml(txt.secondary) + '</small>' : '') +
+            (meta.length ? '<span class="sub-meta">' + meta.join(' · ') + '</span>' : '') + '</div>' +
+            '<button class="iconbtn" data-act="subNote" data-arg="' + escHtml(sid) + '" aria-label="' + t('subNote') + '">💬</button>' +
+            (admin ? '<button class="iconbtn" data-act="editSub" data-arg="' + escHtml(sid) + '" aria-label="' + t('editSubtask') + '">' + ICON.pencil + '</button><button class="iconbtn" data-act="deleteSub" data-arg="' + escHtml(sid) + '" aria-label="' + t('del') + '">' + ICON.x + '</button>' : '') + '</div>';
         }).join('');
         if (admin && S.detailLoaded) html += '<div class="addline"><input class="input" id="newSubtask" placeholder="' + t('addSubtask') + '"><button class="btn" id="addSubBtn" data-act="addSub">' + t('add') + '</button></div>';
         html += '</div>';
@@ -1447,11 +1525,17 @@
       html += S.comments.map(function(c) {
         var ct = pickText(c['Text EN'], c['Text ES'], c.Text);
         var cp = S.photos.filter(function(ph) { return ph['Comment ID'] === c['Comment ID']; });
+        var cs = c['Subtask ID'] ? findSub(c['Subtask ID']) : null;
         return '<div class="comment">' + avatar(c.Author, 'sm') + '<div class="c-main"><div class="c-head"><b>' + escHtml(c.Author) + '</b> · ' + escHtml(relDate(c.Date) + ' ' + fmtTime(c.Time)) + '</div>' +
+          (cs ? '<div class="c-sub">↳ ' + escHtml(pickText(cs['Text EN'], cs['Text ES'], cs.Text).primary) + '</div>' : '') +
           '<div class="c-text">' + escHtml(ct.primary) + '</div>' + (ct.secondary ? '<div class="c-tr">' + escHtml(ct.secondary) + '</div>' : '') +
           (cp.length ? '<div class="photo-grid small">' + cp.map(photoHtml).join('') + '</div>' : '') + '</div></div>';
       }).join('');
-      html += '<div style="margin-top:.9rem"><div class="field"><label>' + t('addComment') + ' · ' + escHtml(getUserName()) + '</label><textarea id="commentText" placeholder="' + t('commentPh') + '"></textarea></div>' +
+      var aboutSub = S.commentSub ? findSub(S.commentSub) : null;
+      if (S.commentSub && !aboutSub && S.detailLoaded) S.commentSub = '';
+      html += '<div style="margin-top:.9rem" id="commentBox">' +
+        (aboutSub ? '<div class="forsub"><span>' + escHtml(t('aboutSub', { text: pickText(aboutSub['Text EN'], aboutSub['Text ES'], aboutSub.Text).primary })) + '</span><button class="iconbtn" data-act="clearSubNote" aria-label="' + t('clear') + '">' + ICON.x + '</button></div>' : '') +
+        '<div class="field"><label>' + t('addComment') + ' · ' + escHtml(getUserName()) + '</label><textarea id="commentText" placeholder="' + t('commentPh') + '"></textarea></div>' +
         '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="commentPhoto" accept="image/*" multiple></div><div id="commentMsg"></div>' +
         '<button class="btn block" id="commentBtn" data-act="postComment">' + t('post') + '</button></div></div>';
       // Footer: created / updated / completed
@@ -1549,10 +1633,12 @@
         task.Status = 'Active'; task['Completed By'] = ''; task['Completed Date'] = ''; task['Completed Time'] = '';
       }
     }
-    function changeStatus(id, done, fromUndo) {
+    // opts (complete only): { override: true, reason: '...' } from an admin's "Complete anyway"
+    function changeStatus(id, done, fromUndo, opts) {
       var task = taskById(id); if (!task) return;
       var mine = S.pending[id] = { done: done };
       setLocalStatus(task, done);
+      if (opts && opts.override && S.taskId === id) openSubs(S.subtasks).forEach(function(x) { x.Skipped = true; x['Skip Reason'] = opts.reason; });
       if (S.taskId === id) renderTaskSheet();
       renderLists();
       if (done) { celebrate(); showToast(t('taskCompleted'), function() { changeStatus(id, false, true); }); }
@@ -1560,19 +1646,55 @@
       var settle = function(ok, msg) {
         if (S.pending[id] !== mine) return;  // tapped again since; the newer tap decides
         delete S.pending[id];
-        if (ok) { loadAll(false, function() { if (S.taskId === id) renderTaskSheet(); }); return; }
+        if (ok) { loadAll(false, function() { if (S.taskId === id) renderTaskSheet(); }); if (opts && S.taskId === id) loadTaskDetails(id); return; }
         var cur = taskById(id);
         if (cur) setLocalStatus(cur, !done);
         saveCache();
-        if (S.taskId === id) renderTaskSheet();
+        if (S.taskId === id) { if (opts) loadTaskDetails(id); renderTaskSheet(); }
         renderLists();
+        if (code === 'OPEN_SUBTASKS') { if (toastUndoFn) $('toast').classList.remove('on'); if (S.taskId === id) loadTaskDetails(id); showSubsBlocked(id, openCount); return; }
         showToast(msg);
       };
-      var run = server(function(r) { settle(!!r.success, r.error || 'Error'); }, function(m) { settle(false, m); });
-      if (done) run.completeTask(id); else run.reopenTask(id);
+      var code = '', openCount = 0;
+      var run = server(function(r) { code = r.code || ''; openCount = r.open || 0; settle(!!r.success, r.error || 'Error'); }, function(m) { settle(false, m); });
+      // The server fills in argument 2 (who completed it), so opts goes third
+      if (done && opts) run.completeTask(id, '', opts); else if (done) run.completeTask(id); else run.reopenTask(id);
       saveCache();
     }
-    function completeTask() { if (S.taskId) changeStatus(S.taskId, true); }
+    // The server checks this too; checking here first avoids confetti followed by a rollback
+    function completeTask() {
+      var id = S.taskId, task = taskById(id); if (!task) return;
+      var open = S.detailLoaded ? openSubs(S.subtasks).length
+        : Math.max(0, (parseInt(task['Subtasks Total'], 10) || 0) - (parseInt(task['Subtasks Done'], 10) || 0));
+      if (open > 0) { showSubsBlocked(id, open); return; }
+      changeStatus(id, true);
+    }
+    // Crew: the message and OK. Admins: also "Complete anyway" with a required reason (logged);
+    // open subtasks are then marked Skipped.
+    function showSubsBlocked(id, open) {
+      var body = '<p class="ask-body">' + escHtml(SUBS_BLOCK_MSG) + '</p>';
+      if (!isAdmin()) { openAsk(t('subsOpenTitle'), body, [{ label: t('ok'), cls: 'btn', fn: closeTopSheet }]); return; }
+      body += '<div class="field"><label>' + t('reasonLabel') + '</label><textarea id="skipReason"></textarea><div class="hint">' + escHtml(t('skipNote', { n: open })) + '</div></div>';
+      openAsk(t('subsOpenTitle'), body, [
+        { label: t('ok'), cls: 'btn', fn: closeTopSheet },
+        { label: t('completeAnyway'), cls: 'btn ghost', fn: function() {
+          var reason = $('skipReason').value.trim();
+          if (!reason) { fieldError('skipReason', t('reasonRequired')); return; }
+          closeTopSheet();
+          changeStatus(id, true, false, { override: true, reason: reason });
+        } }
+      ]);
+    }
+
+    // ── Bottom-sheet question with big buttons (used instead of the browser's confirm box) ──
+    var ASK = [];
+    function openAsk(title, bodyHtml, buttons) {
+      ASK = buttons;
+      $('deleteSheetInner').innerHTML = '<div class="topbar"><span style="width:5rem"></span><div class="ttl">' + escHtml(title) + '</div><button class="textbtn" data-act="closeTop" style="width:5rem;text-align:right">' + t('cancel') + '</button></div>' +
+        '<div class="pad">' + bodyHtml + '<div id="askMsg"></div><div class="ask-btns">' +
+        buttons.map(function(b, i) { return '<button class="' + (b.cls || 'btn') + ' block" id="askBtn' + i + '" data-act="askBtn" data-arg="' + i + '">' + escHtml(b.label) + '</button>'; }).join('') + '</div></div>';
+      if (sheetStack[sheetStack.length - 1] !== 'deleteSheet') openSheet('deleteSheet');
+    }
     // Reopen also removes the next occurrence of a recurring task if nobody has touched it yet
     function reopenTask(id, fromUndo) { id = id || S.taskId; if (id) changeStatus(id, false, fromUndo); }
 
@@ -1599,9 +1721,18 @@
       var want = !s.Done;
       s.Done = want; renderTaskSheet();  // update right away; roll back if the server refuses
       var rollback = function(msg) { var cur = findSub(id); if (cur) { cur.Done = !want; renderTaskSheet(); } showToast(msg); };
+      if (want) { s['Done By'] = getUserName(); s['Done Date'] = ''; s['Done Time'] = ''; }
+      var taskId = S.taskId;
       server(function(r) {
         if (!r.success) { rollback(r.error || 'Error'); return; }
         loadTasks();
+        var task = taskById(taskId);
+        if (want && S.taskId === taskId && task && !isDone(task) && !openSubs(S.subtasks).length) {
+          openAsk(t('markComplete'), '<p class="ask-body">' + escHtml(t('allSubsDoneQ')) + '</p>', [
+            { label: t('markComplete'), cls: 'btn', fn: function() { closeTopSheet(); if (S.taskId === taskId) changeStatus(taskId, true); } },
+            { label: t('notYet'), cls: 'btn ghost', fn: closeTopSheet }
+          ]);
+        }
       }, rollback).toggleSubtask(id, want);
     }
     function refreshSubtasks() {
@@ -1622,6 +1753,12 @@
       var text = window.prompt(t('editSubtask'), s.Text); if (text === null || !text.trim()) return;
       server(function(r) { if (!r.success) showToast(r.error || 'Error'); refreshSubtasks(); }).updateSubtask(id, text.trim());
     }
+    // 💬 on a subtask: the next comment (and its photos) is about that subtask
+    function subNote(id) {
+      S.commentSub = id; renderTaskSheet();
+      var box = $('commentBox'); if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if ($('commentText')) $('commentText').focus();
+    }
     function deleteSub(id) {
       if (!window.confirm(t('deleteSubtaskQ'))) return;
       server(function(r) { if (!r.success) showToast(r.error || 'Error'); refreshSubtasks(); }).deleteSubtask(id);
@@ -1636,14 +1773,14 @@
       return null;
     }
     // The uploader's name is filled in by the server from the PIN
-    function uploadPhotos(taskId, commentId, files, taskTitle, callback) {
+    function uploadPhotos(taskId, commentId, files, taskTitle, callback, subtaskId) {
       var idx = 0;
       var next = function() {
         if (idx >= files.length) { if (callback) callback(); return; }
         var file = files[idx++], reader = new FileReader();
         reader.onload = function(e) {
           server(function(r) { if (!r.success) showToast(r.error || 'Photo upload failed'); next(); }, function(m) { showToast(m); next(); })
-            .savePhoto(taskId, commentId || '', e.target.result.split(',')[1], file.name, file.type || 'image/jpeg', '', taskTitle || '');
+            .savePhoto(taskId, commentId || '', e.target.result.split(',')[1], file.name, file.type || 'image/jpeg', '', taskTitle || '', subtaskId || '');
         };
         reader.onerror = function() { next(); };
         reader.readAsDataURL(file);
@@ -1651,7 +1788,7 @@
       next();
     }
     function postComment() {
-      var text = $('commentText').value.trim(), photos = Array.prototype.slice.call($('commentPhoto').files || []), id = S.taskId;
+      var text = $('commentText').value.trim(), photos = Array.prototype.slice.call($('commentPhoto').files || []), id = S.taskId, subId = S.commentSub || '';
       if (!text) { fieldError('commentText', t('commentRequired')); return; }
       if (photos.length > 5) { showMsg('commentMsg', t('max5')); return; }
       for (var i = 0; i < photos.length; i++) { var ve = validatePhoto(photos[i]); if (ve) { showMsg('commentMsg', ve); return; } }
@@ -1664,12 +1801,12 @@
         if (!r.success) { stop(); showMsg('commentMsg', r.error || 'Error'); return; }
         var finish = function() {
           S.posting = false;
-          if (S.taskId === id) { $('commentText').value = ''; $('commentMsg').innerHTML = ''; $('commentPhoto').value = ''; loadTaskDetails(id); }
+          if (S.taskId === id) { S.commentSub = ''; $('commentText').value = ''; $('commentMsg').innerHTML = ''; $('commentPhoto').value = ''; loadTaskDetails(id); }
           loadTasks();
         };
-        if (photos.length) { $('commentMsg').innerHTML = '<div class="loading">' + t('uploading') + '</div>'; uploadPhotos(id, r.commentId, photos, task ? task.Title : '', finish); }
+        if (photos.length) { $('commentMsg').innerHTML = '<div class="loading">' + t('uploading') + '</div>'; uploadPhotos(id, r.commentId, photos, task ? task.Title : '', finish, subId); }
         else finish();
-      }, function(m) { stop(); showMsg('commentMsg', m); }).addComment(id, '', text);
+      }, function(m) { stop(); showMsg('commentMsg', m); }).addComment(id, '', text, subId);
     }
 
     // ═══════════════════════════════════════════
@@ -1682,25 +1819,40 @@
       if (cur && cur !== 'Team' && S.team.indexOf(cur) === -1) h += opt(cur, cur, cur);
       return h;
     }
-    function locationOptions(cur) {
-      var h = opt('', t('notSet'), cur) + S.locations.map(function(n) { return opt(n, n, cur); }).join('');
-      if (cur && S.locations.indexOf(cur) === -1) h += opt(cur, cur, cur);
-      return h;
+    // Location checkboxes. Picked locations that are no longer on the list stay (and stay picked).
+    function locationChecks(picked) {
+      var names = S.locations.slice();
+      picked.forEach(function(n) { if (names.indexOf(n) === -1) names.push(n); });
+      return names.map(function(n) {
+        return '<label><input type="checkbox" name="fLocs" value="' + escHtml(n) + '"' + (picked.indexOf(n) !== -1 ? ' checked' : '') + '><span class="swatch" style="background:' + colorFor(n) + '"></span>' + escHtml(n) + '</label>';
+      }).join('') || '<div class="muted" style="padding:.5rem 0">' + t('notSet') + '</div>';
+    }
+    function pickedLocs() {
+      var boxes = document.querySelectorAll('input[name="fLocs"]'), out = [];
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) out.push(boxes[i].value);
+      return out;
+    }
+    // Private shows only for admins, and only when the task is assigned to an admin
+    function updatePrivateField() {
+      var f = $('privField'), a = $('fAssign');
+      if (f && a) f.style.display = isAdmin() && isAdminName(a.value) ? '' : 'none';
     }
     // If the lists arrive (or change) while the form is open, fill them in without touching what's picked
     function refreshFormOptions() {
-      var a = $('fAssign'), l = $('fLoc');
+      var a = $('fAssign'), l = $('fLocs');
       if (!a || !l || sheetStack.indexOf('formSheet') === -1) return;
-      var av = a.value, lv = l.value;
+      var av = a.value, lv = pickedLocs();
       a.innerHTML = peopleOptions(av); a.value = av;
-      l.innerHTML = locationOptions(lv); l.value = lv;
+      l.innerHTML = locationChecks(lv);
+      updatePrivateField();
     }
     function openForm(mode) {
       // 'duplicate' starts a new task filled in from the open one; it's saved like any new task
       var task = mode === 'edit' || mode === 'duplicate' ? taskById(S.taskId) : null, editing = mode === 'edit';
-      var subs = mode === 'duplicate' ? S.subtasks.length : 0;
+      // Location subtasks aren't copied: the new task makes its own from the locations picked
+      var subs = mode === 'duplicate' ? S.subtasks.filter(function(x) { return !x.Location; }).length : 0;
       var v = function(k, d) { return task ? (task[k] || d || '') : (d || ''); };
-      var people = peopleOptions(v('Assignee')), locs = locationOptions(v('Location'));
+      var people = peopleOptions(v('Assignee')), locs = locationChecks(taskLocs(task));
       var pri = ['Urgent','High','Medium','Low'].map(function(p) { return opt(p, t(p), v('Priority', 'Medium')); }).join('');
       var rec = [['None', t('never')], ['Daily', t('Daily')], ['Weekly', t('Weekly')], ['Monthly', t('Monthly')], ['Yearly', t('Yearly')]].map(function(r) { return opt(r[0], r[1], v('Recurrence', 'None')); }).join('');
       $('formSheetInner').innerHTML =
@@ -1709,44 +1861,54 @@
         '<div class="pad"><div id="formMsg"></div>' +
         '<div class="field"><label>' + t('title') + ' *</label><input id="fTitle" value="' + escHtml(v('Title')) + '"></div>' +
         '<div class="field"><label>' + t('description') + '</label><textarea id="fDesc">' + escHtml(v('Description')) + '</textarea></div>' +
-        '<div class="field"><label>' + t('assignedTo') + ' *</label><select id="fAssign">' + people + '</select></div>' +
-        '<div class="two"><div class="field"><label>' + t('priority') + '</label><select id="fPri">' + pri + '</select></div>' +
-        '<div class="field"><label>' + t('location') + '</label><select id="fLoc">' + locs + '</select></div></div>' +
+        '<div class="field"><label>' + t('assignedTo') + ' *</label><select id="fAssign" data-change="formAssign">' + people + '</select></div>' +
+        '<label class="checkline" id="privField" style="display:none"><input type="checkbox" id="fPrivate"' + (isPrivate(task) ? ' checked' : '') + '> 🔒 ' + t('privateField') + '</label>' +
+        '<div class="field"><label>' + t('priority') + '</label><select id="fPri">' + pri + '</select></div>' +
+        '<div class="field"><label>' + t('locations') + '</label><div class="locpick" id="fLocs">' + locs + '</div><div class="hint">' + t('locationsHint') + '</div></div>' +
         '<div class="two"><div class="field"><label>' + t('dueDate') + ' *</label><input type="date" id="fDue" value="' + escHtml(v('Due Date')) + '"></div>' +
         '<div class="field"><label>' + t('timeOptional') + '</label><input type="time" id="fTime" value="' + escHtml(String(v('Due Time')).substring(0, 5)) + '"><div class="hint">' + t('timeHint') + '</div></div></div>' +
         '<div class="field"><label>' + t('repeats') + '</label><select id="fRec">' + rec + '</select></div>' +
         (subs ? '<label class="checkline"><input type="checkbox" id="fCopySubs" checked> ' + t('copySubtasks', { n: subs }) + '</label>' : '') +
-        (editing ? '<div class="field"><label>' + t('adminPw') + ' *</label><input type="password" id="fPw" autocomplete="off"></div>'
-              : '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="fPhotos" accept="image/*" multiple></div>') +
+        (editing ? '' : '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="fPhotos" accept="image/*" multiple></div>') +
         // A second, full-width Save at the bottom, where your thumb is after filling in the form
         '<button class="btn block" id="formSave2" data-act="saveForm" data-arg="' + mode + '" style="margin-top:.4rem;padding:1rem">' + (editing ? t('save') : t('create')) + '</button>' +
         '</div>';
       openSheet('formSheet');
+      updatePrivateField();
     }
     function setFormBusy(on) { setBusy('formSave', on); setBusy('formSave2', on); }
-    function saveForm(mode) {
-      var title = $('fTitle').value.trim(), desc = $('fDesc').value.trim(), assignee = $('fAssign').value, pri = $('fPri').value, loc = $('fLoc').value,
-          due = $('fDue').value, time = $('fTime').value, rec = $('fRec').value;
+    // confirmedVisible: the admin already answered Yes to "Make it visible to the crew?"
+    function saveForm(mode, el, ev, confirmedVisible) {
+      var title = $('fTitle').value.trim(), desc = $('fDesc').value.trim(), assignee = $('fAssign').value, pri = $('fPri').value,
+          locList = pickedLocs(), loc = locList.join(' | '), due = $('fDue').value, time = $('fTime').value, rec = $('fRec').value;
+      var priv = isAdmin() && isAdminName(assignee) && !!($('fPrivate') && $('fPrivate').checked);
+      var opts = { locations: locList, private: priv };
       clearFieldErrors(); $('formMsg').innerHTML = '';
       if (!title) { fieldError('fTitle', t('required')); return; }
       if (!assignee) { fieldError('fAssign', t('required')); return; }
       if (!due) { fieldError('fDue', t('dueRequired')); return; }
-      // Errors go next to the field they're about (password problems under the password box)
-      var fail = function(m) { setFormBusy(false); $('formMsg').innerHTML = ''; if (mode === 'edit' && isPasswordError(m)) fieldError('fPw', m); else showMsg('formMsg', m); };
+      var fail = function(m) { setFormBusy(false); $('formMsg').innerHTML = ''; showMsg('formMsg', m); };
       if (mode === 'edit') {
-        var pw = $('fPw').value, id = S.taskId;
-        if (!pw) { fieldError('fPw', t('pwRequired')); return; }
+        var id = S.taskId;
+        // A private task moving to the crew or Team: ask first. Yes makes it visible; No cancels the save.
+        if (isPrivate(taskById(id)) && !isAdminName(assignee) && !confirmedVisible) {
+          openAsk('🔒 ' + t('private'), '<p class="ask-body"><b>' + escHtml(t('makeVisibleQ')) + '</b>\n' + escHtml(t('makeVisibleBody', { name: personLabel(assignee) })) + '</p>', [
+            { label: t('yesVisible'), cls: 'btn', fn: function() { closeTopSheet(); saveForm(mode, null, null, true); } },
+            { label: t('noCancel'), cls: 'btn ghost', fn: closeTopSheet }
+          ]);
+          return;
+        }
         setFormBusy(true);
         $('formMsg').innerHTML = '<div class="loading">' + t('saving') + '</div>';
         server(function(r) {
           if (!r.success) { fail(r.error || 'Error'); return; }
           setFormBusy(false); closeTopSheet(); showToast(t('taskSaved'));
-          loadTasks(function() { if (S.taskId === id) renderTaskSheet(); });
-        }, fail).updateTask(id, title, desc, assignee, pri, loc, due, time, rec, pw);
+          loadTasks(function() { if (S.taskId === id) { renderTaskSheet(); loadTaskDetails(id); } });  // location subtasks may have changed
+        }, fail).updateTask(id, title, desc, assignee, pri, loc, due, time, rec, '', opts);
         return;
       }
       var photos = Array.prototype.slice.call($('fPhotos').files || []);
-      var copySubs = mode === 'duplicate' && $('fCopySubs') && $('fCopySubs').checked ? S.subtasks.map(function(x) { return x.Text; }) : [];
+      var copySubs = mode === 'duplicate' && $('fCopySubs') && $('fCopySubs').checked ? S.subtasks.filter(function(x) { return !x.Location; }).map(function(x) { return x.Text; }) : [];
       if (photos.length > 5) { fieldError('fPhotos', t('max5')); return; }
       for (var i = 0; i < photos.length; i++) { var ve = validatePhoto(photos[i]); if (ve) { fieldError('fPhotos', ve); return; } }
       setFormBusy(true);
@@ -1770,25 +1932,24 @@
           server(function() { nextSub(); }, function() { nextSub(); }).addSubtask(newId, text);
         };
         nextSub();
-      }, fail).createTask(title, desc, assignee, pri, loc, due, time, rec, '');
+      }, fail).createTask(title, desc, assignee, pri, loc, due, time, rec, '', opts);
     }
+    // Admins only (the server checks the PIN). No password: a confirmation is enough.
     function openDelete() {
-      $('deleteSheetInner').innerHTML = '<div class="topbar"><span style="width:5rem"></span><div class="ttl">' + t('deleteQ') + '</div><button class="textbtn" data-act="closeTop" style="width:5rem;text-align:right">' + t('cancel') + '</button></div>' +
-        '<div class="pad"><p class="muted" style="margin-top:0">' + t('deleteBody') + '</p><div class="field"><label>' + t('adminPw') + '</label><input type="password" id="delPw" autocomplete="off"></div>' +
-        '<div id="delMsg"></div><button class="btn danger block" id="delBtn" data-act="confirmDelete">' + t('del') + '</button></div>';
-      openSheet('deleteSheet');
+      var task = taskById(S.taskId);
+      openAsk(t('deleteQ'), (task ? '<p style="margin-top:0"><b>' + escHtml(titleOf(task).primary) + '</b></p>' : '') + '<p class="muted ask-body">' + t('deleteBody') + '</p>', [
+        { label: t('del'), cls: 'btn danger', fn: confirmDelete },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
     }
     function confirmDelete() {
-      var pw = $('delPw').value, id = S.taskId;
-      clearFieldErrors();
-      if (!pw) { fieldError('delPw', t('pwRequired')); return; }
-      var fail = function(m) { setBusy('delBtn', false); if (isPasswordError(m)) fieldError('delPw', m); else showMsg('delMsg', m); };
-      setBusy('delBtn', true);
+      var id = S.taskId;
+      var fail = function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); };
+      setBusy('askBtn0', true);
       server(function(r) {
         if (!r.success) { fail(r.error || 'Error'); return; }
-        setBusy('delBtn', false);
         closeSheets(2); showToast(t('taskDeleted')); loadTasks();
-      }, fail).deleteTask(id, pw);
+      }, fail).deleteTask(id);
     }
 
     // ═══════════════════════════════════════════
@@ -1992,7 +2153,7 @@
       var today = todayDate();
       var rows = [30, 60, 90, 180, 365].map(function(n) { return [t('lastN', { n: n }), completionStats(n)]; });
       rows.push([t('ytd'), completionStats(0, new Date(today.getFullYear(), 0, 1))]);
-      var openNow = S.tasks.filter(function(x) { return !isDone(x); }).length;
+      var openNow = S.tasks.filter(function(x) { return !isDone(x) && !isAdminName(x.Assignee) && !isPrivate(x); }).length;
       adminSheet(t('stats'), '<div class="card" style="margin:0 0 1rem"><div class="statline"><div><b>' + openNow + '</b>' + t('openNow') + '</div></div></div>' +
         '<table class="stats"><thead><tr><th>' + t('period') + '</th><th>' + t('total') + '</th><th>' + t('onTime') + '</th><th>' + t('late') + '</th><th>' + t('avgLate') + '</th></tr></thead><tbody>' +
         rows.map(function(r) { var s = r[1]; return '<tr><td>' + escHtml(r[0]) + '</td><td>' + s.total + '</td><td class="green">' + s.onTime + '</td><td class="red">' + s.late + '</td><td>' + (s.late ? (s.totalLate / s.late).toFixed(1) : '—') + '</td></tr>'; }).join('') +
@@ -2035,6 +2196,8 @@
       editGps: openGps, gpsHere: gpsHere, saveGps: function() { saveGps(false); }, clearGps: function() { saveGps(true); },
       copyLink: copyLink, completeTask: completeTask, reopenTask: function() { reopenTask(); },
       toggleSub: toggleSub, addSub: addSub, editSub: editSub, deleteSub: deleteSub,
+      subNote: subNote, clearSubNote: function() { S.commentSub = ''; renderTaskSheet(); },
+      askBtn: function(i) { var b = ASK[+i]; if (b && b.fn) b.fn(); },
       postComment: postComment, openPhoto: openPhoto,
       closeLightbox: function(arg, el, e) { if (e.target.tagName !== 'IMG') $('lightbox').classList.remove('on'); },
       saveForm: saveForm, confirmDelete: confirmDelete,
@@ -2071,6 +2234,7 @@
       var fn = e.target.getAttribute && e.target.getAttribute('data-change');
       if (fn === 'fillLang') fillLang();
       if (fn === 'renderLog') renderLog();
+      if (fn === 'formAssign') updatePrivateField();
     });
     $('searchInput').addEventListener('input', renderSearchResults);
     $('pinInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPin(); });
