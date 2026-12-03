@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSG Tasks · Guía rápida / Quick-start guide</title>
+  <style>
+    @page { size: letter; margin: .45in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #1e1f21; background: #fff; font-size: 13.5px; line-height: 1.35; }
+    .page { max-width: 8in; margin: 0 auto; padding: .3in .2in; }
+    header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #60B40E; padding-bottom: 10px; margin-bottom: 14px; }
+    header img { height: 34px; filter: brightness(0); }
+    header h1 { margin: 0; font-size: 24px; }
+    header p { margin: 2px 0 0; color: #6d6e6f; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+    .step { border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+    .step h2 { margin: 0 0 4px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
+    .step h2 b { background: #60B40E; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: 0 0 auto; }
+    .step p { margin: 0 0 4px; }
+    .en { color: #6d6e6f; font-size: 12px; }
+    .btns { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+    .btns span { border: 1px solid #ccc; border-radius: 7px; padding: 3px 8px; font-weight: 600; font-size: 12.5px; }
+    .btns .g { background: #2f8f60; color: #fff; border-color: #2f8f60; }
+    .btns .r { background: #d1453b; color: #fff; border-color: #d1453b; }
+    .pts { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+    .pts td { padding: 2px 0; border-bottom: 1px solid #eee; }
+    .pts td:last-child { text-align: right; font-weight: 700; }
+    footer { margin-top: 14px; border-top: 1px solid #ddd; padding-top: 8px; display: flex; justify-content: space-between; gap: 10px; color: #6d6e6f; font-size: 12px; }
+    footer b { color: #1e1f21; }
+    .print { position: fixed; right: 16px; bottom: 16px; background: #60B40E; color: #fff; border: 0; border-radius: 22px; padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    @media print { .print { display: none; } .page { padding: 0; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <img src="logo.png" alt="Soundslinger">
+      <div>
+        <h1>SSG Tasks · Guía rápida</h1>
+        <p>Quick-start guide · jmixon12.github.io/ssg-tasks</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="step">
+        <h2><b>1</b> Entrar</h2>
+        <p>Toque su nombre y escriba su PIN. El teléfono lo recuerda por 90 días.</p>
+        <p>¿Olvidó su PIN? Pregúntele a J.D.</p>
+        <p class="en">Sign in: tap your name and enter your PIN. The phone remembers you for 90 days. Forgot your PIN? Ask J.D.</p>
+      </div>
+      <div class="step">
+        <h2><b>2</b> Su día</h2>
+        <p>Inicio muestra lo <b>vencido</b>, lo de <b>hoy</b> y lo <b>asignado a usted</b>. Las etiquetas <b>NUEVA</b> y <b>ACTUALIZADA</b> muestran lo que cambió.</p>
+        <p class="en">Home shows what's overdue, due today, and assigned to you. NEW and UPDATED tags show what changed.</p>
+      </div>
+      <div class="step">
+        <h2><b>3</b> Cuéntenos cómo va</h2>
+        <p>Abra la tarea y toque un botón:</p>
+        <div class="btns"><span>▶ Empecé</span><span class="r">🔴 Necesito ayuda</span><span class="g">✓ Terminé</span></div>
+        <p><b>Necesito ayuda</b> le avisa a J.D. enseguida.</p>
+        <p class="en">Open a task and tap Started, Need help, or Done. Need help alerts J.D. right away.</p>
+      </div>
+      <div class="step">
+        <h2><b>4</b> Tareas del equipo</h2>
+        <p>En una tarea del equipo, toque <b>🙋 Yo me encargo</b> para que todos sepan que usted la tiene.</p>
+        <p class="en">On a Team task, tap "I'm on it" so everyone knows you have it.</p>
+      </div>
+      <div class="step">
+        <h2><b>5</b> Fotos y comentarios</h2>
+        <p>Agregue una foto del trabajo terminado. Use una <b>respuesta rápida</b> (Listo, Necesito materiales, No puedo entrar, Retraso por clima) o toque el 🎤 del teclado para hablar.</p>
+        <p>Algunas tareas piden una foto final antes de completarlas (📷).</p>
+        <p class="en">Add a photo of the finished work. Use a quick reply, or tap the keyboard microphone to talk. Some tasks need an after photo (📷).</p>
+      </div>
+      <div class="step">
+        <h2><b>6</b> Traducción</h2>
+        <p>Todo se traduce solo. Toque <b>Ver original</b> para ver lo que se escribió. Si algo no tiene sentido, toque <b>⚑ Problema de traducción</b> y diga qué está mal.</p>
+        <p class="en">Everything is translated. Tap Show original to see what was typed. If something doesn't make sense, tap Translation problem and say what's wrong.</p>
+      </div>
+      <div class="step">
+        <h2><b>7</b> Puntos y racha</h2>
+        <table class="pts">
+          <tr><td>Terminar una tarea (según prioridad)</td><td>5–20</td></tr>
+          <tr><td>A tiempo / con foto final</td><td>+5 / +5</td></tr>
+          <tr><td>Foto · Comentario · Punto de la lista</td><td>3 · 2 · 2</td></tr>
+          <tr><td>Yo me encargo · Día activo</td><td>1 · 2</td></tr>
+        </table>
+        <p style="margin-top:4px">La racha cuenta de lunes a viernes. Los fines de semana nunca la rompen.</p>
+        <p class="en">Points for finishing tasks, on time, photos, comments, and checklist items. Your streak counts Mon–Fri; weekends never break it.</p>
+      </div>
+      <div class="step">
+        <h2><b>8</b> Notificaciones</h2>
+        <p>En Cuenta, toque <b>Activar notificaciones</b>. No llegan de 7 PM a 6 AM. Fines de semana: solo urgentes. Resumen a las 6 AM.</p>
+        <p class="en">In Account, tap Turn on notifications. Quiet 7 PM–6 AM; weekends Urgent only; summary at 6 AM.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>¿Preguntas? <b>J.D.</b> · Questions? <b>J.D.</b></span>
+      <span>Soundslinger · SSG Tasks</span>
+    </footer>
+  </div>
+  <button class="print" onclick="window.print()">🖨 Imprimir / Print</button>
+</body>
+</html>

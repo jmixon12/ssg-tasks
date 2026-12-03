@@ -344,6 +344,114 @@
     .signin input { width:100%; max-width:16rem; padding:.85rem; font-size:1.6rem; letter-spacing:.5rem; text-align:center; border:0; border-radius:.6rem; font-family:inherit; }
     .signin button { display:block; width:100%; max-width:16rem; margin:.9rem auto 0; padding:.85rem; border:0; border-radius:.6rem; background:var(--accent); color:#fff; font-size:1.05rem; font-weight:600; }
     .signin .error-msg { max-width:16rem; margin:.9rem auto 0; background:rgba(240,106,106,.15); color:#f39a9a; }
+
+    /* ── v14: SIGN-IN BY NAME + KEYPAD ─────────── */
+    .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; max-width:22rem; margin:0 auto; }
+    .who button { display:flex; flex-direction:column; align-items:center; gap:.5rem; background:#1b1c1e; border:1px solid #333; border-radius:1rem; padding:1rem .5rem; color:#fff; font-size:1.1rem; font-weight:600; margin:0; max-width:none; }
+    .who .avatar { width:3.2rem; height:3.2rem; font-size:1.15rem; }
+    .pindots { display:flex; justify-content:center; gap:.8rem; margin:0 0 1.4rem; min-height:1.1rem; }
+    .pindots i { width:1rem; height:1rem; border-radius:50%; border:2px solid #777; display:block; }
+    .pindots i.on { background:#fff; border-color:#fff; }
+    .keypad { display:grid; grid-template-columns:repeat(3,4.8rem); gap:.9rem 1.2rem; justify-content:center; }
+    .signin .keypad button { width:4.8rem; height:4.8rem; border-radius:50%; background:#2a2b2e; font-size:1.9rem; font-weight:500; margin:0; padding:0; max-width:none; }
+    .signin .keypad button.ok { background:var(--accent); font-size:1.5rem; }
+    .signin .keypad button.del { background:none; font-size:1.5rem; }
+    .signin .linkish { background:none; color:#9ab8f5; font-size:1rem; font-weight:500; margin:1.4rem auto 0; padding:.6rem; max-width:none; width:auto; }
+    .signin .forgot { color:#aaa; margin-top:1.2rem; font-size:.95rem; }
+
+    /* ── v14: NEW / UPDATED, BADGES, BANNER ────── */
+    .ntag { display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.04em; padding:.12rem .38rem; border-radius:.3rem; margin-right:.35rem; vertical-align:2px; color:#fff; background:var(--blue); }
+    .ntag.upd { background:#c98a12; }
+    .tab .badge { position:absolute; top:.05rem; left:calc(50% + .35rem); min-width:1.15rem; height:1.15rem; border-radius:.6rem; background:var(--red); color:#fff; font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 .3rem; }
+    .banner { border-color:var(--blue); }
+    .banner h3 { font-size:1.05rem; }
+    .banner .rows .row { padding:0; }
+    .comment.c-new { background:color-mix(in srgb, var(--blue) 12%, transparent); border-radius:.6rem; padding:.75rem .6rem; margin:0 -.6rem; }
+    .cnew { color:var(--blue); font-weight:700; font-size:.78rem; margin-left:.3rem; }
+
+    /* ── v14: CREW HOME (My Day) + POINTS ──────── */
+    .pts { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; }
+    .pts button { background:var(--surface2); border:0; border-radius:.85rem; padding:.7rem .5rem; color:var(--text); text-align:center; }
+    .pts b { display:block; font-size:1.45rem; line-height:1.15; }
+    .pts span { color:var(--muted); font-size:.78rem; }
+    .pts small { display:block; color:var(--faint); font-size:.72rem; margin-top:.1rem; }
+    .daycard { padding:.4rem 0 .2rem; overflow:hidden; }
+    .daycard h3 { padding:.6rem 1.1rem 0; margin-bottom:.3rem; }
+    .daycard h3.red { color:var(--red); }
+    .daycard .row { padding:0 1.1rem; }
+    .badges { display:grid; grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr)); gap:.6rem; }
+    .bdg { background:var(--surface2); border-radius:.8rem; padding:.7rem .4rem; text-align:center; font-size:.8rem; }
+    .bdg i { display:block; font-style:normal; font-size:1.7rem; margin-bottom:.25rem; }
+    .bdg.off { opacity:.35; filter:grayscale(1); }
+    .bigstat { text-align:center; padding:.4rem 0 .8rem; }
+    .bigstat b { display:block; font-size:2.6rem; line-height:1.1; }
+    .bar { height:.6rem; border-radius:.3rem; background:var(--surface2); overflow:hidden; margin:.3rem 0 .8rem; }
+    .bar i { display:block; height:100%; background:var(--green); border-radius:.3rem; }
+
+    /* ── v14: TASK ROWS + DETAIL ───────────────── */
+    .row.help .check { border-color:var(--red); box-shadow:0 0 0 3px var(--red-bg); }
+    .chip { display:inline-flex; align-items:center; gap:.2rem; font-size:.78rem; font-weight:600; border-radius:.35rem; padding:.05rem .4rem; background:var(--surface2); color:var(--text); }
+    .chip.help { background:var(--red); color:#fff; }
+    .chip.started { background:color-mix(in srgb, var(--green) 30%, var(--surface2)); }
+    .chip.up { background:#5b4b8a; color:#fff; }
+    .workbar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.5rem; padding:1rem 1.1rem 0; }
+    .wb { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:.8rem; padding:.85rem .3rem; font-size:.98rem; font-weight:600; min-height:3.4rem; }
+    .wb.on { background:var(--green); border-color:var(--green); color:#fff; }
+    .wb.help.on { background:var(--red); border-color:var(--red); }
+    .wb.done { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .wsline { margin:.6rem 1.1rem 0; font-size:.92rem; color:var(--muted); }
+    .wsline.help { color:var(--red); font-weight:700; }
+    .claim { margin:.7rem 1.1rem 0; display:flex; align-items:center; gap:.6rem; }
+    .claim .btn { flex:1; padding:.85rem; }
+    .claim span { flex:1; font-weight:600; }
+    .reqtag { display:inline-flex; align-items:center; gap:.3rem; background:#2f3542; color:#fff; border-radius:.38rem; padding:.18rem .55rem; font-size:.86rem; font-weight:600; margin-right:.3rem; }
+    .trtools { display:flex; flex-wrap:wrap; gap:.2rem .9rem; margin-top:.3rem; }
+    .trtools button { background:none; border:0; padding:.25rem 0; color:var(--faint); font-size:.8rem; }
+    .d-title + .trtools, .d-sub + .trtools { margin:.2rem 1.1rem 0; }
+    .origtext { border-left:3px solid var(--faint); padding-left:.6rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:.45rem; margin:.2rem 0 .8rem; }
+    .chips button { border:1px solid var(--border); background:var(--surface2); color:var(--text); border-radius:1.2rem; padding:.55rem .85rem; font-size:.95rem; }
+    .mic { color:var(--faint); font-size:.82rem; margin-top:.3rem; }
+    .hist { font-size:.88rem; }
+    .hist div { padding:.45rem 0; }
+    .hist div + div { border-top:1px solid var(--border); }
+    .hours { display:flex; align-items:center; gap:.6rem; }
+    .hours span { flex:1; }
+
+    /* ── v14: MAP + WEEK ───────────────────────── */
+    .tmap { height:62vh; margin:0 1rem; border-radius:1rem; overflow:hidden; border:1px solid var(--border); background:var(--surface2); }
+    .leaflet-tooltip.maptip { background:none; border:0; box-shadow:none; color:#fff; font-weight:800; font-size:.8rem; padding:0; }
+    .leaflet-tooltip.maptip::before { display:none; }
+    .mappop button { display:block; width:100%; text-align:left; background:none; border:0; border-top:1px solid #ddd; padding:.45rem 0; font-size:.95rem; color:#1a5ad7; }
+    .mappop b { display:block; margin-bottom:.2rem; }
+    .weeknav { display:flex; align-items:center; gap:.4rem; padding:0 1rem .4rem; }
+    .weeknav b { flex:1; text-align:center; }
+    .dayhead { padding:.8rem 1.1rem .35rem; font-weight:700; border-top:6px solid var(--surface); display:flex; justify-content:space-between; }
+    .dayhead.today { color:var(--green-text); }
+    .dayhead span { color:var(--muted); font-weight:400; }
+
+    /* ── v14: ADMIN ────────────────────────────── */
+    .kv { display:flex; justify-content:space-between; gap:.6rem; padding:.55rem 0; }
+    .kv + .kv { border-top:1px solid var(--border); }
+    .kv b.red { color:var(--red); }
+    .admingrid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+    .admingrid .tile { font-size:.95rem; min-height:3.4rem; }
+    .wtitem { display:flex; align-items:center; gap:.6rem; padding:.5rem 0; }
+    .wtitem + .wtitem { border-top:1px solid var(--border); }
+    .wtitem img, .wtitem .noimg { width:3rem; height:3rem; border-radius:.45rem; object-fit:cover; background:var(--surface2); flex:0 0 auto; }
+    .wtitem span { flex:1; min-width:0; overflow-wrap:anywhere; }
+
+    /* ── v14: QUICK-START TOUR ─────────────────── */
+    .tour { position:fixed; top:0; right:0; bottom:0; left:0; z-index:950; background:var(--overlay); display:none; align-items:flex-end; justify-content:center; }
+    .tour.on { display:flex; }
+    .tourcard { background:var(--surface); width:100%; max-width:520px; border-radius:1.3rem 1.3rem 0 0; padding:1.6rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom)); text-align:center; }
+    .tourcard .big { font-size:3.2rem; line-height:1; margin-bottom:.6rem; }
+    .tourcard h2 { margin:0 0 .5rem; font-size:1.5rem; }
+    .tourcard p { margin:0 0 .4rem; font-size:1.08rem; }
+    .tourcard p.en { color:var(--muted); font-size:.92rem; margin-bottom:1rem; }
+    .tourdots { display:flex; justify-content:center; gap:.45rem; margin:.6rem 0 1rem; }
+    .tourdots i { width:.55rem; height:.55rem; border-radius:50%; background:var(--border); }
+    .tourdots i.on { background:var(--accent); }
   </style>
 </head>
 <body>
@@ -351,14 +459,12 @@
   <!-- Screens are built by the script below. Every label goes through t() so it appears in each
        person's own language. Clicks are handled by one listener that reads data-act / data-arg. -->
 
+  <!-- Sign-in: tap your name, then enter your PIN on the keypad (built by renderSignIn) -->
   <div class="signin" id="signin">
     <img src="logo.png" alt="Soundslinger">
-    <h2>Enter your PIN</h2>
-    <p>Ingrese su PIN</p>
-    <input type="password" id="pinInput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8">
-    <button id="pinBtn" data-act="signIn">Sign in / Entrar</button>
-    <div id="pinMsg"></div>
+    <div id="signinBody"></div>
   </div>
+  <div class="tour" id="tour"></div>
 
   <canvas id="confetti"></canvas>
   <div class="app">
@@ -403,16 +509,21 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-03.1';
+    var BUILD = 'BUILD_ID:2026-12-03.2';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
       'addLocation','removeLocation','addTeamMember','removeTeamMember','setMemberPin',
-      'changeDeletePassword','auditOrphansJSON','deleteOrphansJSON',
+      'auditOrphansJSON','deleteOrphansJSON',
       'getTeamAdminJSON','setMemberLanguage','getLoginLogJSON',
       'getSubtasksJSON','addSubtask','updateSubtask','deleteSubtask','toggleSubtask',
       'getActivityJSON','markActivitySeen','getBootJSON','getTaskDetailsJSON','getPlacesJSON','setLocationMap',
-      'savePushDevice','removePushDevice','sendTestPush','sendTestPushTo','getPushStatusJSON'];
+      'savePushDevice','removePushDevice','sendTestPush','sendTestPushTo','getPushStatusJSON',
+      'setMemberAdmin','getChangeLogJSON','getMyStatsJSON','getTeamGoalJSON','setTeamGoal','getPointsLogJSON','revokePoints',
+      'setWorkStatus','claimTask','saveTimeEntry','getMyTimeJSON',
+      'getGlossaryJSON','saveGlossaryTerm','deleteGlossaryTerm','setTranslation','flagTranslation','getFlagsJSON','resolveFlag',
+      'searchCommentsJSON','searchArchiveJSON','archiveTasks','restoreTask','exportCSV',
+      'healthCheckJSON','fixHealth','runBackupNow','getTemplatesJSON','saveTemplate','deleteTemplate','getDashboardJSON'];
 
     // Short device label for the login log, e.g. "iPhone - Safari (Home Screen)"
     function deviceLabel() {
@@ -436,12 +547,15 @@
     var READ_FNS = { signIn: 1, whoAmI: 1, getTasksJSON: 1, getLocationsJSON: 1, getTeamJSON: 1, getCommentsJSON: 1, getPhotosJSON: 1,
       getSubtasksJSON: 1, getActivityJSON: 1, markActivitySeen: 1, getTeamAdminJSON: 1, getLoginLogJSON: 1,
       getBootJSON: 1, getTaskDetailsJSON: 1, getPlacesJSON: 1, completeTask: 1, reopenTask: 1, toggleSubtask: 1,
-      savePushDevice: 1, getPushStatusJSON: 1 };
+      savePushDevice: 1, getPushStatusJSON: 1, getSignInNames: 1, getMyStatsJSON: 1, getTeamGoalJSON: 1, getPointsLogJSON: 1,
+      getMyTimeJSON: 1, getGlossaryJSON: 1, getFlagsJSON: 1, searchCommentsJSON: 1, searchArchiveJSON: 1, healthCheckJSON: 1,
+      getTemplatesJSON: 1, getDashboardJSON: 1, exportCSV: 1, setWorkStatus: 1, claimTask: 1 };
     var READ_TIMEOUT_MS = 15000, READ_RETRIES = 2;
     var apiQueue = [], apiBusy = false;
-    function callApi(fn, args, onOk, onFail, pinOverride) {
+    // extra: more fields for the request itself (sign-in sends the name that was tapped)
+    function callApi(fn, args, onOk, onFail, pinOverride, extra) {
       apiQueue.push({ fn: fn, onOk: onOk, onFail: onFail, tries: 0, read: !!READ_FNS[fn],
-        body: JSON.stringify({ fn: fn, args: args, pin: pinOverride || getPin(), device: deviceLabel() }) });
+        body: JSON.stringify(Object.assign({ fn: fn, args: args, pin: pinOverride || getPin(), device: deviceLabel() }, extra || {})) });
       pumpApi();
     }
     function pumpApi() {
@@ -646,7 +760,7 @@
       notConfirmed: ['The server did not confirm this. Check whether it was saved before trying again.', 'El servidor no confirmó esto. Verifique si se guardó antes de intentar de nuevo.'],
       tryAgain: ['Try again', 'Intentar de nuevo'], timeOptional: ['Time (optional)', 'Hora (opcional)'],
       dueRequired: ['A due date is required', 'La fecha de vencimiento es obligatoria'],
-      savedCopy: ['Could not refresh. Showing the last saved copy.', 'No se pudo actualizar. Se muestra la última copia guardada.'], sessionExpired: ['For security, you are signed out after 18 hours. Please sign in again.', 'Por seguridad, la sesión se cierra después de 18 horas. Inicie sesión de nuevo.'],
+      savedCopy: ['Could not refresh. Showing the last saved copy.', 'No se pudo actualizar. Se muestra la última copia guardada.'], sessionExpired: ['For security, you are signed out after 90 days. Please sign in again.', 'Por seguridad, la sesión se cierra después de 90 días. Inicie sesión de nuevo.'],
       network: ['Could not reach the server. Check your connection and try again.', 'No se pudo conectar con el servidor. Verifique su conexión e intente de nuevo.'],
       addMember: ['Add member', 'Agregar miembro'], addLocation: ['Add location', 'Agregar ubicación'], remove: ['Remove', 'Quitar'],
       member: ['Team member', 'Miembro'], langSettings: ['Language settings', 'Configuración de idioma'], notSetTheirs: ['Not set (their choice)', 'Sin definir (su elección)'],
@@ -805,7 +919,7 @@
     function getPin() { return lsGet('ssl_pin', ''); }
     function getUserName() { return lsGet('ssl_user', ''); }
     function isAdmin() { return lsGet('ssl_admin', '') === '1'; }
-    function taskById(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i]['Task ID'] === id) return S.tasks[i]; return null; }
+    function taskById(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i]['Task ID'] === id) return S.tasks[i]; return (S.archived && S.archived[id]) || null; }
     function isAdminName(name) { return !!name && S.admins.indexOf(name) !== -1; }
     function isPrivate(task) { var v = task && task.Private; return v === true || v === 'TRUE' || v === 'true' || v === 1 || v === '1'; }
     // A task's locations: the server sends Locations (a list) for tasks with more than one; older rows
@@ -843,40 +957,43 @@
       S.tasks = []; S.team = []; S.locations = []; S.admins = []; S.vapidKey = ''; S.loaded = false; S.loadError = ''; S.fromCache = false;
       // Forget the previous person's Activity state so the next person starts fresh
       S.activity = []; S.seen = ''; S.viewSeen = null; S.activityLoaded = false;
-      $('pinInput').value = '';
-      $('pinMsg').innerHTML = msg ? '<div class="error-msg">' + escHtml(msg) + '</div>' : '';
+      S.myStats = null; SEEN = null; S.archived = {};
+      // A phone usually belongs to one person: start at the keypad for whoever signed in last
+      SIGN.pin = ''; SIGN.name = SIGN.names.indexOf(lsGet('ssl_last_name', '')) !== -1 ? lsGet('ssl_last_name', '') : '';
+      renderSignIn(msg);
       $('signin').classList.add('on');
+      loadSignInNames();
     }
     function submitPin() {
-      var pin = $('pinInput').value.trim();
+      var pin = SIGN.pin.trim();
       if (!pin) return;
       setBusy('pinBtn', true);
       $('pinMsg').innerHTML = '';
       callApi('signIn', [], function(result) {
-        setBusy('pinBtn', false);
         lsSet('ssl_pin', pin); lsSet('ssl_signed_at', String(Date.now()));
+        SIGN.pin = '';
         saveMember(JSON.parse(result));
+        lsSet('ssl_last_name', getUserName());
         $('signin').classList.remove('on');
         startApp();
       }, function(err) {
-        setBusy('pinBtn', false);
-        $('pinInput').value = '';
-        showMsg('pinMsg', err.message);
-      }, pin);
+        SIGN.pin = '';
+        renderSignIn(err.message);
+      }, pin, SIGN.name ? { name: SIGN.name } : null);
     }
-    // keepPush: the automatic 18-hour sign-out keeps this phone's notifications on, so the 6 AM summary
+    // keepPush: the automatic 90-day sign-out keeps this phone's notifications on, so the 6 AM summary
     // still arrives. Tapping Sign out turns them off for this phone.
     function signOut(msg, keepPush) {
       if (!keepPush) pushForget();
       callApi('signOut', [], null, null); showSignIn(msg || '');
     }
-    // Everyone is signed out 18 hours after signing in. Checked when the app opens, when it comes
-    // back to the screen, and every 2 minutes while it's open.
-    var SESSION_MS = 18 * 60 * 60 * 1000;
+    // This phone stays signed in for 90 days. Checked when the app opens, when it comes back to the
+    // screen, and every 2 minutes while it's open.
+    var SESSION_MS = 90 * 24 * 60 * 60 * 1000;
     function checkSession() {
       if (!getPin()) return false;
       var at = parseInt(lsGet('ssl_signed_at', ''), 10);
-      if (!at) { lsSet('ssl_signed_at', String(Date.now())); return false; }  // signed in before this rule existed: the 18 hours start now
+      if (!at) { lsSet('ssl_signed_at', String(Date.now())); return false; }  // signed in before this rule existed: the 90 days start now
       if (Date.now() - at < SESSION_MS) return false;
       if (sheetStack.length) closeSheets(sheetStack.length);
       closeMenu();
@@ -946,8 +1063,9 @@
         if (!r.success) { loadFailed(r.error || 'Error'); return; }
         if (typeof r.vapidKey === 'string' && r.vapidKey !== S.vapidKey) { S.vapidKey = r.vapidKey; saveCache(); if (S.tab === 'account') renderAccount(); }
         applyTasks(r.tasks);
+        if (S.taskId && $('taskSheet').classList.contains('open')) markTaskSeen(S.taskId);  // you're looking at it
         pushRefresh();
-        if (withLists) applyLists(r.team, r.locations, r.places, r.admins);
+        if (withLists) { applyLists(r.team, r.locations, r.places, r.admins); loadMyStats(false); }
         renderLists();
         applyActivity(r.activity);
         if (after) after();
@@ -1004,6 +1122,7 @@
       applyTheme(); applyFontSize();
       checkForUpdate();
       restoreCache();
+      seenState();
       renderAll();
       var linked = /[?&]task=([^&]+)/.exec(location.search);
       loadAll(true, function() {
@@ -1013,6 +1132,7 @@
           history.replaceState(null, '', location.pathname);  // so a reload doesn't reopen it
           if (taskById(id)) openTask(id);
         }
+        maybeShowTour();
       });
       // Pick up changes to this person's name, admin status, or language since they signed in
       callApi('whoAmI', [], function(result) {
@@ -1029,9 +1149,10 @@
     function renderTabbar() {
       $('tabbar').innerHTML = TABS.map(function(tb) {
         return '<button class="tab' + (S.tab === tb[0] ? ' active' : '') + '" data-act="tab" data-arg="' + tb[0] + '">' + ICON[tb[1]] +
-          '<span>' + t(tb[2]) + '</span>' + (tb[0] === 'activity' ? '<i class="dot" id="actDot"></i>' : '') + '</button>';
+          '<span>' + t(tb[2]) + '</span>' + (tb[0] === 'activity' ? '<i class="dot" id="actDot"></i>' : '') +
+          (tb[0] === 'tasks' ? '<b class="badge" id="tasksBadge" style="display:none"></b>' : '') + '</button>';
       }).join('');
-      updateActivityDot();
+      updateActivityDot(); updateTasksBadge();
     }
     function switchTab(tab) {
       if (tab === S.tab) { window.scrollTo(0, 0); return; }
@@ -1054,6 +1175,7 @@
       if (S.taskId && $('taskSheet').classList.contains('open')) renderTaskSheet();
     }
     function renderLists() {  // data changed: refresh whichever list is showing
+      updateTasksBadge();
       if (S.tab === 'home') renderHome();
       if (S.tab === 'tasks') renderTasks();
       if (S.tab === 'activity') renderActivity();
@@ -1065,7 +1187,7 @@
       fb.classList.toggle('on', S.tab === 'tasks');
       fb.innerHTML =
         '<button class="fb icon' + (filterCount() ? ' on' : '') + '" data-act="openFilters" aria-label="' + t('filters') + '">' + ICON.filter + '</button>' +
-        '<button class="fb" data-act="toggleView">' + (S.view === 'location' ? t('byLocation') : t('byDate')) + ICON.updown + '</button>' +
+        '<button class="fb" data-act="openViewPicker">' + viewLabel() + ICON.updown + '</button>' +
         '<button class="fb plus" data-act="newTask" aria-label="' + t('newTask') + '">' + ICON.plus + '</button>';
     }
 
@@ -1101,9 +1223,11 @@
       if (photoUrl) sub.push('<a class="row-map" href="' + escHtml(photoUrl) + '" target="_blank" rel="noopener">' + ICON.map + t('photoLocation') + '</a>');
       if (task['Subtasks Total']) sub.push('<span>☑ ' + (task['Subtasks Done'] || 0) + '/' + task['Subtasks Total'] + '</span>');
       if (task.Assignee && task.Assignee !== 'Team') sub.push('<span>' + escHtml(task.Assignee) + '</span>');
-      return '<div class="row' + (done ? ' done' : '') + '" data-act="openTask" data-arg="' + escHtml(task['Task ID']) + '">' +
+      sub = rowChips(task).concat(sub);
+      var help = !done && task['Work Status'] === 'Need Help';
+      return '<div class="row' + (done ? ' done' : '') + (help ? ' help' : '') + '" data-act="openTask" data-arg="' + escHtml(task['Task ID']) + '">' +
         '<span class="check' + (done ? ' done' : '') + '">' + ICON.check + '</span>' +
-        '<div class="row-body"><div class="row-main"><div class="row-title">' + (isPrivate(task) ? '<span class="row-lock" title="' + escHtml(t('private')) + '">🔒</span>' : '') + escHtml(titleOf(task).primary) + '</div>' +
+        '<div class="row-body"><div class="row-main"><div class="row-title">' + tagHtml(task) + (isPrivate(task) ? '<span class="row-lock" title="' + escHtml(t('private')) + '">🔒</span>' : '') + escHtml(titleOf(task).primary) + '</div>' +
         (sub.length ? '<div class="row-sub">' + sub.join('<i class="dot">\u2022</i>') + '</div>' : '') +
         '</div>' + pill + '</div></div>';
     }
@@ -1148,6 +1272,8 @@
       if (!S.loaded) { el.innerHTML = head + (S.loadError ? loadErrorHtml() : '<div class="loading">' + t('loading') + '</div>'); return; }
       var tasks = S.tasks.filter(matchesFilters);
       var html = head;
+      if (S.view === 'map') { renderMapView(el, head, tasks); return; }
+      if (S.view === 'week' && isAdmin()) { renderWeekView(el, head, tasks); return; }
       if (S.view === 'location') {
         var groups = {}, names = [];
         tasks.forEach(function(task) {
@@ -1219,11 +1345,13 @@
       var html = '<div class="homebrand"><img src="logo.png" alt="Soundslinger"><div class="tasksword">TASKS</div></div>' +
         '<div class="vhead" style="display:block"><div class="vdate">' + escHtml(fmtLong(now)) + '</div><h1 class="vtitle">' + greet + '</h1></div>';
       if (!S.loaded) { $('view-home').innerHTML = html + (S.loadError ? loadErrorHtml() : '<div class="loading">' + t('loading') + '</div>'); return; }
+      if (!isAdmin()) { renderMyDay(html); return; }
       var g = dateGroups(S.tasks);
       html += '<div class="card"><div class="tiles">' +
         '<button class="tile' + (g.overdue.length ? ' red' : '') + '" data-act="goSection" data-arg="overdue"><b>' + g.overdue.length + '</b><span>' + t('overdue') + '</span></button>' +
         '<button class="tile green" data-act="goSection" data-arg="today"><b>' + g.today.length + '</b><span>' + t('dueToday') + '</span></button>' +
         '<button class="tile" data-act="goSection" data-arg="week"><b>' + g.week.length + '</b><span>' + t('thisWeek') + '</span></button></div></div>';
+      html += adminHomeCards();
       var ps = pushState();
       if ((ps === 'default' || ps === 'needs-install' || ps === 'register') && lsGet('ssl_push_nag', '') !== 'off') {
         html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
@@ -1315,7 +1443,7 @@
       renderSearchResults();
     }
     function renderSearchResults() {
-      var q = $('searchInput').value.trim().toLowerCase(), sm = S.search, el = $('searchBody'), me = getUserName();
+      var rawQ = $('searchInput').value.trim(), q = rawQ.toLowerCase(), sm = S.search, el = $('searchBody'), me = getUserName();
       if (!q && !sm.mode) {
         var qi = function(act, icon, label) { return '<button class="qitem" data-act="' + act + '"><span class="qicon">' + ICON[icon] + '</span><span class="qtext">' + label + '</span></button>'; };
         el.innerHTML = '<div class="qhead">' + t('quickFilters') + '</div>' + qi('pickAssignee', 'user', t('tasksAssignedTo')) + qi('pickLocation', 'pin', t('tasksAt')) +
@@ -1332,7 +1460,7 @@
         if (sm.mode === 'completed' && (!isDone(task) || daysBetween(task['Completed Date'], todayDate()) > 30)) return false;
         if (words.length) {
           var hay = [task.Title, task['Title EN'], task['Title ES'], task.Description, task['Description EN'], task['Description ES'], task.Location, task.Assignee, task['Created By']].join(' ').toLowerCase();
-          for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
+          for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return S.commentHitsQ === rawQ && !!S.commentHits[task['Task ID']];  // found in its comments
         }
         return true;
       });
@@ -1340,7 +1468,13 @@
       else list.sort(function(a, b) { return isDone(a) !== isDone(b) ? (isDone(a) ? 1 : -1) : isDone(a) ? byCompletedDesc(a, b) : byDue(a, b); });
       var count = '<span>' + (list.length === 1 ? t('oneTask') : t('nTasks', { n: list.length })) + '</span>';
       var head = sm.mode ? '<div class="reshead"><button class="iconbtn" data-act="clearSearch">' + ICON.back + '</button><b>' + escHtml(sm.label) + '</b>' + count + '</div>' : '';
-      el.innerHTML = head + (list.length ? '<div class="rows">' + list.map(rowHtml).join('') + '</div>' : '<div class="empty">' + t('noResults') + '</div>');
+      var archOn = lsGet('ssl_search_arch', '') === '1', arch = '', ah = [];
+      if (q) {
+        ah = archOn && S.archHitsQ === rawQ ? S.archHits.filter(function(x) { return !S.tasks.some(function(y) { return y['Task ID'] === x['Task ID']; }); }) : [];
+        arch = '<button class="qitem" data-act="searchArch"><span class="qtext">' + (archOn ? '☑ ' : '☐ ') + t('includeArchived') + '</span></button>' +
+          (ah.length ? '<div class="sec" style="cursor:default"><span class="stitle">' + t('archived') + '</span><span class="count">' + ah.length + '</span></div><div class="rows">' + ah.map(rowHtml).join('') + '</div>' : '');
+      }
+      el.innerHTML = head + (list.length ? '<div class="rows">' + list.map(rowHtml).join('') + '</div>' : ah.length ? '' : '<div class="empty">' + t('noResults') + '</div>') + arch;
     }
     function setSearchMode(mode, arg, label) { S.search = { mode: mode, arg: arg || '', label: label }; window.scrollTo(0, 0); renderSearchResults(); }
     var PICK = { cb: null, options: [] };
@@ -1361,15 +1495,20 @@
       var name = getUserName(), admin = isAdmin();
       var html = '<div class="profile">' + avatar(name, 'lg') + '<h2>' + escHtml(name) + '</h2><p>' + (admin ? t('admin') : t('teamMember')) + '</p></div>';
       html += pushCardHtml();
+      var lb = function(act, label) { return '<button class="lbtn" data-act="' + act + '"><span class="grow">' + label + '</span><span class="chev">' + ICON.chev + '</span></button>'; };
+      html += '<div class="card">' + (admin ? '' : lb('openMyPoints', '⭐ ' + t('myPoints'))) + lb('openTour', '📖 ' + t('quickStart')) +
+        '<a class="lbtn" href="guide.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="grow">🖨 ' + t('printGuide') + '</span><span class="chev">' + ICON.chev + '</span></a></div>';
       html += '<div class="card"><h3>' + t('settings') + '</h3>' +
-        '<div class="setlabel">' + t('language') + '</div>' + seg('setLang', [['en','English'],['blend',t('blend')],['es','Español']], getLang()) +
-        (getLang() === 'blend' ? '<div class="setlabel">' + t('showFirst') + '</div>' + seg('setPref', [['en','English'],['es','Español']], getPrefLang()) : '') +
+        '<div class="setlabel">' + t('language') + '</div>' + seg('setLang', [['en','🇺🇸 English'],['blend',t('blend')],['es','🇲🇽 Español']], getLang()) +
+        (getLang() === 'blend' ? '<div class="setlabel">' + t('showFirst') + '</div>' + seg('setPref', [['en','🇺🇸 English'],['es','🇲🇽 Español']], getPrefLang()) : '') +
         '<div class="setlabel">' + t('appearance') + '</div>' + seg('setTheme', [['auto',t('auto')],['light',t('light')],['dark',t('dark')]], lsGet('ssl_theme', 'auto')) +
         '<div class="setlabel">' + t('textSize') + '</div>' + seg('setSize', [['small','A','.82rem'],['medium','A','1rem'],['large','A','1.2rem'],['huge','A','1.42rem']], lsGet('ssl_fs', 'medium')) + '</div>';
       if (admin) {
         var ab = function(act, label) { return '<button class="lbtn" data-act="' + act + '"><span class="grow">' + label + '</span><span class="chev">' + ICON.chev + '</span></button>'; };
-        html += '<div class="card"><h3>' + t('adminTools') + '</h3>' + ab('openTeam', t('teamMembers')) + ab('openLocations', t('locations')) + ab('openLoginLog', t('loginLog')) +
-          ab('openStats', t('stats')) + ab('openPushStatus', t('notifications')) + ab('openPassword', t('changePw')) + ab('openAudit', t('audit')) + '</div>';
+        html += '<div class="card"><h3>' + t('adminTools') + '</h3>' + ab('openTeam', t('teamMembers')) + ab('openDashboard', t('dashboard')) + ab('openGoal', t('goalPoints')) +
+          ab('openTranslations', t('translations')) + ab('openWalkthrough', t('walkthrough')) + ab('openTemplates', t('templates')) +
+          ab('openLocations', t('locations')) + ab('openLoginLog', t('loginLog')) + ab('openStats', t('stats')) + ab('openPushStatus', t('notifications')) +
+          ab('openArchive', t('archiveExport')) + ab('openHealth', t('health')) + '</div>';
       }
       html += '<button class="signout" data-act="signOut">' + t('signOut') + '</button>';
       $('view-account').innerHTML = html;
@@ -1437,10 +1576,15 @@
       var rec = lsJSON('ssl_recents', []).filter(function(x) { return x !== id; });
       rec.unshift(id); lsSet('ssl_recents', JSON.stringify(rec.slice(0, 12)));
       S.taskId = id; S.subtasks = []; S.photos = []; S.comments = []; S.detailLoaded = false; S.posting = false; S.commentSub = '';
+      S.openSeen = seenOf(id); S.changes = null; S.histOpen = false; S.showOrig = {}; S.myTime = null;
+      markTaskSeen(id); updateTasksBadge();
       $('taskSheetInner').innerHTML = '';  // so an unsent draft from the previous task doesn't carry over
       renderTaskSheet();
       if (inPlace !== true) openSheet('taskSheet');  // inPlace: show a different task in the sheet that's already open
       loadTaskDetails(id);
+      var tk = taskById(id);
+      if (tk && isDone(tk) && tk['Completed By'] === getUserName() && !isAdmin() && !tk.Archived) loadMyTime(id);
+      if (S.tab === 'home' || S.tab === 'tasks') renderLists();
     }
     function loadTaskDetails(id) {
       var parts = {}, pending = 3;
@@ -1456,6 +1600,7 @@
       if (!detailsSupported) { separately(); return; }
       server(function(r) {
         if (!r.success) r = {};
+        if (S.taskId === id) S.changes = Array.isArray(r.changes) ? r.changes : null;
         done('subs', r.subs); done('photos', r.photos); done('comments', r.comments);
       }, function(msg) {
         if (isUnknownRequest(msg)) { detailsSupported = false; separately(); return; }
@@ -1500,16 +1645,20 @@
     function renderTaskSheet() {
       var task = taskById(S.taskId);
       if (!task) return;
-      var admin = isAdmin(), done = isDone(task), tt = titleOf(task), dd = descOf(task), overdue = isOverdue(task);
+      TR = []; S.taskArchived = !!task.Archived;
+      var arch = S.taskArchived, tid = task['Task ID'];
+      var admin = isAdmin(), done = isDone(task), overdue = isOverdue(task);
+      var tt = trText('task-title', tid, titleOf(task), task.Title), dd = trText('task-desc', tid, descOf(task), task.Description);
       // Keep anything typed or picked in the comment / subtask boxes across re-renders
       var keepComment = $('commentText') ? $('commentText').value : '', keepSub = $('newSubtask') ? $('newSubtask').value : '';
       var keepFiles = $('commentPhoto'), keepMsg = $('commentMsg') ? $('commentMsg').innerHTML : '';
       // ‹ Back on the left; Mark complete and ••• (copy link, plus admin actions) on the right
       var html = '<div class="topbar"><button class="pillbtn back" data-act="closeTop">' + ICON.back + t('back') + '</button><span class="spacer"></span>' +
-        '<button class="pillbtn' + (done ? ' done' : '') + '" id="completeBtn" data-act="' + (done ? 'reopenTask' : 'completeTask') + '">' + ICON.check + (done ? t('completedPill') : t('markComplete')) + '</button>' +
+        (arch ? '' : '<button class="pillbtn' + (done ? ' done' : '') + '" id="completeBtn" data-act="' + (done ? 'reopenTask' : 'completeTask') + '">' + ICON.check + (done ? t('completedPill') : t('markComplete')) + '</button>') +
         '<button class="iconbtn" data-act="openMenu" aria-label="More">' + ICON.more + '</button></div>';
-      html += (isPrivate(task) ? '<div class="d-badges"><span class="privtag">🔒 ' + t('private') + '</span></div>' : '') +
-        '<h1 class="d-title">' + escHtml(tt.primary) + '</h1>' + (tt.secondary ? '<div class="d-sub">' + escHtml(tt.secondary) + '</div>' : '');
+      html += badgesHtml(task) +
+        '<h1 class="d-title' + (tt.orig ? ' origtext' : '') + '">' + escHtml(tt.primary) + '</h1>' + (tt.secondary ? '<div class="d-sub">' + secFlag() + escHtml(tt.secondary) + '</div>' : '') +
+        trTools('task-title', tid, tid, task['Title EN'], task['Title ES'], task.Title, tt.primary) + workLineHtml(task) + workBarHtml(task);
       // Assigned to / Due date
       var due = task['Due Date'] ? (relDate(task['Due Date']) + (task['Due Time'] ? ' · ' + fmtTime(task['Due Time']) : '')) : t('noDue');
       html += '<div class="d-meta"><div class="m">' + avatar(task.Assignee) + '<div style="min-width:0"><small>' + t('assignedTo') + '</small><b>' + escHtml(personLabel(task.Assignee)) + '</b></div></div>' +
@@ -1532,7 +1681,8 @@
       html += '<div class="d-sec"><div class="ftable"><div class="fr"><div>' + t('priority') + '</div><div><span class="tag p-' + escHtml(p.toLowerCase()) + '">' + escHtml(t(p)) + '</span></div></div>' +
         '<div class="fr"><div>' + t('status') + '</div><div><span class="tag ' + st.cls + '">' + escHtml(st.label) + '</span>' + (st.note ? '<div class="tag-note">' + escHtml(st.note) + '</div>' : '') + '</div></div></div></div>';
       // Description
-      if (dd.primary) html += '<div class="d-sec"><h2>' + t('description') + '</h2><div class="desc">' + escHtml(dd.primary) + '</div>' + (dd.secondary ? '<div class="desc-tr">' + escHtml(dd.secondary) + '</div>' : '') + '</div>';
+      if (dd.primary) html += '<div class="d-sec"><h2>' + t('description') + '</h2><div class="desc' + (dd.orig ? ' origtext' : '') + '">' + escHtml(dd.primary) + '</div>' + (dd.secondary ? '<div class="desc-tr">' + secFlag() + escHtml(dd.secondary) + '</div>' : '') +
+        trTools('task-desc', tid, tid, task['Description EN'], task['Description ES'], task.Description, dd.primary) + '</div>';
       // Subtasks (anyone ticks; admins add / edit / delete)
       var subs = S.subtasks, nDone = subs.filter(function(s) { return s.Done || isSkipped(s); }).length;
       if (subs.length || admin || !S.detailLoaded) {
@@ -1551,7 +1701,7 @@
           var np = S.photos.filter(function(ph) { return ph['Subtask ID'] === sid; }).length;
           if (nc || np) meta.push((nc ? '💬 ' + nc : '') + (nc && np ? ' · ' : '') + (np ? '📷 ' + np : ''));
           return '<div class="sub' + (s.Done ? ' done' : '') + (skipped ? ' skipped' : '') + '"><button class="check' + (s.Done ? ' done' : '') + '" data-act="toggleSub" data-arg="' + escHtml(sid) + '"' + (skipped ? ' disabled' : '') + '>' + ICON.check + '</button>' +
-            '<div class="sub-text"><span class="sub-line">' + escHtml(txt.primary) + '</span>' + (txt.secondary ? '<small class="sub-line">' + escHtml(txt.secondary) + '</small>' : '') +
+            '<div class="sub-text"><span class="sub-line">' + escHtml(txt.primary) + '</span>' + (txt.secondary ? '<small class="sub-line">' + secFlag() + escHtml(txt.secondary) + '</small>' : '') +
             (meta.length ? '<span class="sub-meta">' + meta.join(' · ') + '</span>' : '') + '</div>' +
             '<button class="iconbtn" data-act="subNote" data-arg="' + escHtml(sid) + '" aria-label="' + t('subNote') + '">💬</button>' +
             (admin ? '<button class="iconbtn" data-act="editSub" data-arg="' + escHtml(sid) + '" aria-label="' + t('editSubtask') + '">' + ICON.pencil + '</button><button class="iconbtn" data-act="deleteSub" data-arg="' + escHtml(sid) + '" aria-label="' + t('del') + '">' + ICON.x + '</button>' : '') + '</div>';
@@ -1568,21 +1718,27 @@
       if (!S.detailLoaded) html += '<div class="muted">' + t('loading') + '</div>';
       else if (!S.comments.length) html += '<div class="muted">' + t('noComments') + '</div>';
       html += S.comments.map(function(c) {
-        var ct = pickText(c['Text EN'], c['Text ES'], c.Text);
+        var ct = trText('comment', c['Comment ID'], pickText(c['Text EN'], c['Text ES'], c.Text), c.Text);
         var cp = S.photos.filter(function(ph) { return ph['Comment ID'] === c['Comment ID']; });
         var cs = c['Subtask ID'] ? findSub(c['Subtask ID']) : null;
-        return '<div class="comment">' + avatar(c.Author, 'sm') + '<div class="c-main"><div class="c-head"><b>' + escHtml(c.Author) + '</b> · ' + escHtml(relDate(c.Date) + ' ' + fmtTime(c.Time)) + '</div>' +
+        // New since you last opened this task (not your own)
+        var isNew = (c.Date + ' ' + c.Time) > (S.openSeen || '') && c.Author !== getUserName();
+        return '<div class="comment' + (isNew ? ' c-new' : '') + '">' + avatar(c.Author, 'sm') + '<div class="c-main"><div class="c-head"><b>' + escHtml(c.Author) + '</b> · ' + escHtml(relDate(c.Date) + ' ' + fmtTime(c.Time)) + (isNew ? '<span class="cnew">● ' + t('newLabel') + '</span>' : '') + '</div>' +
           (cs ? '<div class="c-sub">↳ ' + escHtml(pickText(cs['Text EN'], cs['Text ES'], cs.Text).primary) + '</div>' : '') +
-          '<div class="c-text">' + escHtml(ct.primary) + '</div>' + (ct.secondary ? '<div class="c-tr">' + escHtml(ct.secondary) + '</div>' : '') +
+          '<div class="c-text' + (ct.orig ? ' origtext' : '') + '">' + escHtml(ct.primary) + '</div>' + (ct.secondary ? '<div class="c-tr">' + secFlag() + escHtml(ct.secondary) + '</div>' : '') +
+          trTools('comment', c['Comment ID'], tid, c['Text EN'], c['Text ES'], c.Text, ct.primary) +
           (cp.length ? '<div class="photo-grid small">' + cp.map(photoHtml).join('') + '</div>' : '') + '</div></div>';
       }).join('');
       var aboutSub = S.commentSub ? findSub(S.commentSub) : null;
       if (S.commentSub && !aboutSub && S.detailLoaded) S.commentSub = '';
-      html += '<div style="margin-top:.9rem" id="commentBox">' +
+      if (arch) html += '</div>';
+      else html += '<div style="margin-top:.9rem" id="commentBox">' +
         (aboutSub ? '<div class="forsub"><span>' + escHtml(t('aboutSub', { text: pickText(aboutSub['Text EN'], aboutSub['Text ES'], aboutSub.Text).primary })) + '</span><button class="iconbtn" data-act="clearSubNote" aria-label="' + t('clear') + '">' + ICON.x + '</button></div>' : '') +
-        '<div class="field"><label>' + t('addComment') + ' · ' + escHtml(getUserName()) + '</label><textarea id="commentText" placeholder="' + t('commentPh') + '"></textarea></div>' +
+        chipsHtml() +
+        '<div class="field"><label>' + t('addComment') + ' · ' + escHtml(getUserName()) + '</label><textarea id="commentText" placeholder="' + t('commentPh') + '"></textarea><div class="mic">' + t('micHint') + '</div></div>' +
         '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="commentPhoto" accept="image/*" multiple></div><div id="commentMsg"></div>' +
         '<button class="btn block" id="commentBtn" data-act="postComment">' + t('post') + '</button></div></div>';
+      html += hoursHtml(task) + historyHtml();
       // Footer: created / updated / completed
       var foot = [];
       foot.push((task['Created By'] ? t('createdBy', { name: escHtml(task['Created By']) }) : t('created')) + ' · ' + escHtml(fmtShort(task['Created Date'])) + ' ' + escHtml(fmtTime(task['Created Time'])));
@@ -1691,12 +1847,13 @@
       var settle = function(ok, msg) {
         if (S.pending[id] !== mine) return;  // tapped again since; the newer tap decides
         delete S.pending[id];
-        if (ok) { loadAll(false, function() { if (S.taskId === id) renderTaskSheet(); }); if (opts && S.taskId === id) loadTaskDetails(id); return; }
+        if (ok) { loadAll(false, function() { if (S.taskId === id) renderTaskSheet(); }); if (opts && S.taskId === id) loadTaskDetails(id); loadMyStats(true); return; }
         var cur = taskById(id);
         if (cur) setLocalStatus(cur, !done);
         saveCache();
         if (S.taskId === id) { if (opts) loadTaskDetails(id); renderTaskSheet(); }
         renderLists();
+        if (code === 'PHOTO_REQUIRED') { if (toastUndoFn) $('toast').classList.remove('on'); askAfterPhoto(id); return; }
         if (code === 'OPEN_SUBTASKS') { if (toastUndoFn) $('toast').classList.remove('on'); if (S.taskId === id) loadTaskDetails(id); showSubsBlocked(id, openCount); return; }
         showToast(msg);
       };
@@ -1712,6 +1869,7 @@
       var open = S.detailLoaded ? openSubs(S.subtasks).length
         : Math.max(0, (parseInt(task['Subtasks Total'], 10) || 0) - (parseInt(task['Subtasks Done'], 10) || 0));
       if (open > 0) { showSubsBlocked(id, open); return; }
+      if (isTrue(task['Photo Required']) && !isAdmin() && S.detailLoaded && !hasAfterPhoto(task)) { askAfterPhoto(id); return; }
       changeStatus(id, true);
     }
     // Crew: the message and OK. Admins: also "Complete anyway" with a required reason (logged);
@@ -1745,9 +1903,12 @@
 
     // ── ••• menu: copy link for everyone; edit / duplicate / delete for admins ──
     function openMenu() {
+      var task = taskById(S.taskId), arch = !!(task && task.Archived);
       $('menu').innerHTML = '<button data-act="menuCopyLink">' + ICON.link + t('copyLink') + '</button>' +
-        (isAdmin() ? '<button data-act="menuEdit">' + ICON.pencil + t('editTask') + '</button>' +
+        (isAdmin() && arch ? '<button data-act="menuRestore">' + ICON.refresh + t('restore') + '</button>' : '') +
+        (isAdmin() && !arch ? '<button data-act="menuEdit">' + ICON.pencil + t('editTask') + '</button>' +
           '<button data-act="menuDuplicate">' + ICON.copy + t('duplicateTask') + '</button>' +
+          '<button data-act="menuTemplate">' + ICON.sparkle + t('saveTemplate') + '</button>' +
           '<button class="danger" data-act="menuDelete">' + ICON.trash + t('deleteTask') + '</button>' : '');
       $('menu').classList.add('open'); $('menuScrim').classList.add('on');
     }
@@ -1770,7 +1931,7 @@
       var taskId = S.taskId;
       server(function(r) {
         if (!r.success) { rollback(r.error || 'Error'); return; }
-        loadTasks();
+        loadTasks(); if (want) loadMyStats(true);
         var task = taskById(taskId);
         if (want && S.taskId === taskId && task && !isDone(task) && !openSubs(S.subtasks).length) {
           openAsk(t('markComplete'), '<p class="ask-body">' + escHtml(t('allSubsDoneQ')) + '</p>', [
@@ -1847,7 +2008,7 @@
         var finish = function() {
           S.posting = false;
           if (S.taskId === id) { S.commentSub = ''; $('commentText').value = ''; $('commentMsg').innerHTML = ''; $('commentPhoto').value = ''; loadTaskDetails(id); }
-          loadTasks();
+          loadTasks(); loadMyStats(true);
         };
         if (photos.length) { $('commentMsg').innerHTML = '<div class="loading">' + t('uploading') + '</div>'; uploadPhotos(id, r.commentId, photos, task ? task.Title : '', finish, subId); }
         else finish();
@@ -1904,6 +2065,7 @@
         '<div class="topbar"><button class="textbtn" data-act="closeTop">' + t('cancel') + '</button><div class="ttl">' + (editing ? t('editTask') : task ? t('duplicateTask') : t('newTask')) + '</div>' +
         '<button class="textbtn strong" id="formSave" data-act="saveForm" data-arg="' + mode + '">' + (editing ? t('save') : t('create')) + '</button></div>' +
         '<div class="pad"><div id="formMsg"></div>' +
+        (isAdmin() && mode === 'create' ? '<div class="field"><label>' + t('template') + '</label><select id="fTemplate" data-change="fTemplate">' + templateOptions() + '</select></div>' : '') +
         '<div class="field"><label>' + t('title') + ' *</label><input id="fTitle" value="' + escHtml(v('Title')) + '"></div>' +
         '<div class="field"><label>' + t('description') + '</label><textarea id="fDesc">' + escHtml(v('Description')) + '</textarea></div>' +
         '<div class="field"><label>' + t('assignedTo') + ' *</label><select id="fAssign" data-change="formAssign">' + people + '</select></div>' +
@@ -1914,13 +2076,17 @@
         '<div class="field"><label>' + t('timeOptional') + '</label><input type="time" id="fTime" value="' + escHtml(String(v('Due Time')).substring(0, 5)) + '"><div class="hint">' + t('timeHint') + '</div></div></div>' +
         '<div class="field"><label>' + t('repeats') + '</label><select id="fRec">' + rec + '</select></div>' +
         (subs ? '<label class="checkline"><input type="checkbox" id="fCopySubs" checked> ' + t('copySubtasks', { n: subs }) + '</label>' : '') +
+        (isAdmin() && mode === 'create' ? '<div class="field"><label>' + t('checklist') + '</label><textarea id="fChecklist"></textarea></div>' : '') +
+        (isAdmin() ? '<label class="checkline"><input type="checkbox" id="fPhotoReq"' + (task && isTrue(task['Photo Required']) ? ' checked' : '') + '> ' + t('photoReqField') + '</label>' : '') +
         (editing ? '' : '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="fPhotos" accept="image/*" multiple></div>') +
         // A second, full-width Save at the bottom, where your thumb is after filling in the form
         '<button class="btn block" id="formSave2" data-act="saveForm" data-arg="' + mode + '" style="margin-top:.4rem;padding:1rem">' + (editing ? t('save') : t('create')) + '</button>' +
         '</div>';
       openSheet('formSheet');
       updatePrivateField();
+      if (isAdmin() && mode === 'create' && S.templates === null) loadTemplates(function() { if ($('fTemplate')) $('fTemplate').innerHTML = templateOptions(); });
     }
+    function templateOptions() { return '<option value="">' + t('none') + '</option>' + (S.templates || []).map(function(tp, i) { return opt(String(i), tp.name, ''); }).join(''); }
     function setFormBusy(on) { setBusy('formSave', on); setBusy('formSave2', on); }
     // confirmedVisible: the admin already answered Yes to "Make it visible to the crew?"
     function saveForm(mode, el, ev, confirmedVisible) {
@@ -1928,6 +2094,8 @@
           locList = pickedLocs(), loc = locList.join(' | '), due = $('fDue').value, time = $('fTime').value, rec = $('fRec').value;
       var priv = isAdmin() && isAdminName(assignee) && !!($('fPrivate') && $('fPrivate').checked);
       var opts = { locations: locList, private: priv };
+      if (isAdmin() && $('fPhotoReq')) opts.photoRequired = $('fPhotoReq').checked;
+      if ($('fChecklist')) opts.checklist = $('fChecklist').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean);
       clearFieldErrors(); $('formMsg').innerHTML = '';
       if (!title) { fieldError('fTitle', t('required')); return; }
       if (!assignee) { fieldError('fAssign', t('required')); return; }
@@ -1954,6 +2122,8 @@
       }
       var photos = Array.prototype.slice.call($('fPhotos').files || []);
       var copySubs = mode === 'duplicate' && $('fCopySubs') && $('fCopySubs').checked ? S.subtasks.filter(function(x) { return !x.Location; }).map(function(x) { return x.Text; }) : [];
+      // The server adds the checklist with the task (one request)
+      if (copySubs.length) { opts.checklist = (opts.checklist || []).concat(copySubs); copySubs = []; }
       if (photos.length > 5) { fieldError('fPhotos', t('max5')); return; }
       for (var i = 0; i < photos.length; i++) { var ve = validatePhoto(photos[i]); if (ve) { fieldError('fPhotos', ve); return; } }
       setFormBusy(true);
@@ -2126,7 +2296,7 @@
       if (!$('adminSheet').classList.contains('open')) openSheet('adminSheet');
     }
     function okMsg(id, msg) { $(id).innerHTML = '<div class="ok-msg">' + escHtml(msg) + '</div>'; }
-    var LANG_LABELS = { en: 'English', blend: 'Blend', es: 'Español' };
+    var LANG_LABELS = { en: '🇺🇸 English', blend: 'Blend', es: '🇲🇽 Español' };
     var teamCache = [];
     function openTeam() {
       adminSheet(t('teamMembers'), '<div class="loading">' + t('loading') + '</div>');
@@ -2201,17 +2371,6 @@
       removeLocation: function(name) {
         if (!window.confirm(t('removeLocQ', { name: name }))) return;
         server(function(r) { if (!r.success) { showToast(r.error || 'Error'); return; } S.locations = S.locations.filter(function(x) { return x !== name; }); openLocations(); loadLists(); }).removeLocation(name);
-      },
-      changePw: function() {
-        var o = $('pwOld').value, n = $('pwNew').value, c = $('pwConfirm').value;
-        if (!o || !n) { fieldError(!o ? 'pwOld' : 'pwNew', t('allRequired')); return; }
-        if (n !== c) { fieldError('pwConfirm', t('pwMismatch')); return; }
-        setBusy('pwBtn', true);
-        server(function(r) {
-          setBusy('pwBtn', false);
-          if (!r.success) { if (/incorrect|incorrecta/i.test(r.error || '')) fieldError('pwOld', r.error); else showMsg('pwMsg', r.error || 'Error'); return; }
-          okMsg('pwMsg', t('pwChanged')); $('pwOld').value = $('pwNew').value = $('pwConfirm').value = '';
-        }, function(m) { setBusy('pwBtn', false); showMsg('pwMsg', m); }).changeDeletePassword(o, n);
       },
       deleteOrphans: function() {
         if (!window.confirm(t('deleteOrphansQ'))) return;
@@ -2305,10 +2464,6 @@
           return '<tr><td>' + escHtml(fmtShort(e.date)) + '<br><span class="muted">' + escHtml(fmtTime(e.time)) + '</span></td><td>' + escHtml(e.name) + '</td><td' + (/Wrong|Locked/.test(e.event) ? ' class="red"' : '') + '>' + escHtml(e.event) + '</td><td class="muted">' + escHtml(e.device) + '</td></tr>';
         }).join('') + '</tbody></table>';
     }
-    function openPassword() {
-      adminSheet(t('changePw'), '<div class="field"><label>' + t('currentPw') + '</label><input type="password" id="pwOld"></div><div class="field"><label>' + t('newPw') + '</label><input type="password" id="pwNew"></div>' +
-        '<div class="field"><label>' + t('confirmPw') + '</label><input type="password" id="pwConfirm"></div><div id="pwMsg"></div><button class="btn block" id="pwBtn" data-act="admin" data-fn="changePw">' + t('save') + '</button>');
-    }
     function openAudit() {
       adminSheet(t('audit'), '<div class="loading">' + t('loading') + '</div>');
       server(function(r) {
@@ -2375,7 +2530,7 @@
       setLang: setLang, setPref: setPrefLang,
       setTheme: function(v) { lsSet('ssl_theme', v); applyTheme(); renderAccount(); },
       setSize: function(v) { lsSet('ssl_fs', v); applyFontSize(); renderAccount(); },
-      openTeam: openTeam, openLocations: openLocations, openLoginLog: openLoginLog, openPassword: openPassword, openAudit: openAudit, openStats: openStats,
+      openTeam: function() { openTeam2(); }, openLocations: openLocations, openLoginLog: openLoginLog, openAudit: openAudit, openStats: openStats,
       openPushStatus: openPushStatus, pushEnable: pushEnable, pushTest: pushTest,
       pushOff: function() { pushForget(); renderAccount(); },
       goPush: function() { switchTab('account'); setTimeout(function() { var c = $('pushCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); },
@@ -2401,6 +2556,7 @@
       if (e.target.closest('a[href]')) return;  // map links etc. open normally
       var el = e.target.closest('[data-act]');
       if (!el || el.disabled) return;
+      if (!tapAllowed(el)) { e.preventDefault(); return; }  // a double tap counts once
       var fn = ACT[el.getAttribute('data-act')];
       if (fn) { e.preventDefault(); fn(el.getAttribute('data-arg'), el, e); }
     });
@@ -2409,14 +2565,1003 @@
       if (fn === 'fillLang') fillLang();
       if (fn === 'renderLog') renderLog();
       if (fn === 'formAssign') updatePrivateField();
+      if (fn === 'pinMember') fillPinMember();
+      if (fn === 'wtSettings') wtSettings();
+      if (fn === 'fTemplate') applyTemplate(e.target.value);
     });
-    $('searchInput').addEventListener('input', renderSearchResults);
-    $('pinInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPin(); });
+    $('searchInput').addEventListener('input', function() { renderSearchResults(); remoteSearch(); });
     document.addEventListener('keydown', function(e) {
       if (e.key !== 'Escape') return;
+      if ($('signin').classList.contains('on') || $('tour').classList.contains('on')) return;
       if ($('lightbox').classList.contains('on')) { $('lightbox').classList.remove('on'); return; }
       if ($('menu').classList.contains('open')) { closeMenu(); return; }
       closeTopSheet();
+    });
+
+
+    // ═══════════════════════════════════════════
+    // v14: SIGN-IN BY NAME, NEW/UPDATED, MY DAY, POINTS, CREW TOOLS, TRANSLATION, MAP, WEEK,
+    //      WALKTHROUGH, TEMPLATES, ADMIN PANEL, QUICK-START
+    // ═══════════════════════════════════════════
+    Object.assign(STR, {
+      whoAreYou: ['Who are you?', '¿Quién es usted?'], hiName: ['Hi {name}', 'Hola {name}'], enterPin: ['Enter your PIN', 'Ingrese su PIN'],
+      notYou: ['Not you?', '¿No es usted?'], forgotPin: ['Forgot your PIN? Ask J.D.', '¿Olvidó su PIN? Pregúntele a J.D.'],
+      newTag: ['NEW', 'NUEVA'], updTag: ['UPDATED', 'ACTUALIZADA'], newLabel: ['New', 'Nuevo'],
+      bannerTitle: ['Since you last looked', 'Desde la última vez'], nNew: ['{n} new', '{n} nuevas'], nUpd: ['{n} updated', '{n} actualizadas'],
+      markAllSeen: ['Mark all as seen', 'Marcar todo como visto'], moreN: ['+{n} more in Tasks', '+{n} más en Tareas'],
+      myDay: ['My day', 'Mi día'], assignedToMe: ['Assigned to me', 'Asignadas a mí'], allClear: ['Nothing due. Nice work! 🎉', 'Nada pendiente. ¡Buen trabajo! 🎉'],
+      points: ['points', 'puntos'], pointsCap: ['Points', 'Puntos'], streak: ['day streak', 'días seguidos'], streakCap: ['Streak', 'Racha'],
+      teamOnTime: ['Team on time', 'Equipo a tiempo'], lastMonth: ['last month {p}', 'mes pasado {p}'], thisMonth: ['This month', 'Este mes'],
+      myPoints: ['My points', 'Mis puntos'], badges: ['Badges', 'Insignias'], bestStreak: ['Best streak: {n} days', 'Mejor racha: {n} días'],
+      howPoints: ['How to earn points', 'Cómo ganar puntos'],
+      pointsHelp: ['Finish a task: 5–20 (by priority) · On time: +5 · With an after photo: +5 · Photo: 3 · Comment: 2 · Checklist item: 2 · "I\'m on it": 1 · Active day: 2. Weekends never break your streak.',
+        'Terminar una tarea: 5–20 (según prioridad) · A tiempo: +5 · Con foto final: +5 · Foto: 3 · Comentario: 2 · Punto de la lista: 2 · "Yo me encargo": 1 · Día activo: 2. Los fines de semana nunca rompen su racha.'],
+      teamOnTimeNote: ['Team-wide: completed crew tasks with a due date, done on or before that date.', 'Todo el equipo: tareas completadas con fecha, hechas en o antes de esa fecha.'],
+      gained: ['⭐ +{n} points', '⭐ +{n} puntos'],
+      wsStarted: ['Started', 'Empecé'], wsHelp: ['Need help', 'Necesito ayuda'], wsDone: ['Done', 'Terminé'],
+      wsStartedBy: ['▶ Started by {name} · {when}', '▶ Empezada por {name} · {when}'], wsHelpBy: ['🔴 {name} needs help', '🔴 {name} necesita ayuda'],
+      helpSent: ['Admins have been notified.', 'Se avisó a los administradores.'], chipStarted: ['Started', 'Empezada'], chipHelp: ['Needs help', 'Necesita ayuda'],
+      claimIt: ["🙋 I'm on it", '🙋 Yo me encargo'], youreOnIt: ["✓ You're on it", '✓ Usted se encarga'], release: ['Release', 'Soltar'],
+      onIt: ['👤 {name} is on it', '👤 {name} se encarga'], upcoming: ['Upcoming', 'Próxima'], upcomingNote: ['Shows to the crew {date}', 'El equipo la verá el {date}'],
+      photoReq: ['After photo required', 'Se requiere foto final'], photoReqField: ['📷 Require an after photo to complete', '📷 Pedir una foto final para completar'],
+      photoNeeded: ['This task needs a photo of the finished work before it can be completed.', 'Esta tarea necesita una foto del trabajo terminado antes de completarla.'],
+      uploadComplete: ['Upload and complete', 'Subir y completar'], choosePhoto: ['Choose a photo first', 'Elija una foto primero'],
+      hours: ['Hours', 'Horas'], overtime: ['Overtime hours', 'Horas extra'], addHours: ['⏱ Add hours', '⏱ Agregar horas'], editHours: ['Edit', 'Editar'],
+      hoursLine: ['⏱ {h} h', '⏱ {h} h'], otLine: [' (+{h} overtime)', ' (+{h} extra)'], note: ['Note', 'Nota'], hoursBad: ['Enter hours between 0 and 24', 'Escriba horas entre 0 y 24'],
+      chipDone: ['✓ Done', '✓ Listo'], chipSupplies: ['Need supplies', 'Necesito materiales'], chipNoAccess: ["Can't get in", 'No puedo entrar'], chipWeather: ['Weather delay', 'Retraso por clima'],
+      micHint: ['🎤 Tip: tap the microphone on your keyboard to talk instead of type.', '🎤 Consejo: toque el micrófono del teclado para hablar en vez de escribir.'],
+      posted: ['Posted', 'Publicado'], quickReply: ['Quick reply', 'Respuesta rápida'],
+      showOrig: ['Show original', 'Ver original'], showTr: ['Show translation', 'Ver traducción'], original: ['Original', 'Original'],
+      reportTr: ['⚑ Translation problem', '⚑ Problema de traducción'], editTr: ['✎ Edit translation', '✎ Editar traducción'],
+      reportTitle: ['Translation problem', 'Problema de traducción'], whatWrong: ["What's wrong? (required)", '¿Qué está mal? (obligatorio)'],
+      reportSent: ['Thanks. J.D. will fix it.', 'Gracias. J.D. lo va a corregir.'], send: ['Send', 'Enviar'], whatWrongReq: ['Please say what is wrong', 'Por favor diga qué está mal'],
+      english: ['English', 'Inglés'], spanish: ['Spanish', 'Español'],
+      history: ['History', 'Historial'], noHistory: ['No changes yet', 'Sin cambios'],
+      viewAs: ['View', 'Vista'], byMap: ['Map', 'Mapa'], byWeek: ['Week', 'Semana'], notOnMap: ['Not on the map ({n})', 'Sin ubicación en el mapa ({n})'],
+      mapNone: ['No open tasks have a map location yet. Set pins for locations in Account → Locations.', 'Ninguna tarea abierta tiene ubicación en el mapa. Ponga pines en Cuenta → Ubicaciones.'],
+      mapFailed: ['The map could not load. Check your connection.', 'No se pudo cargar el mapa. Verifique su conexión.'],
+      thisWeekBtn: ['This week', 'Esta semana'], weekOf: ['Week of {date}', 'Semana del {date}'], nothingDue: ['Nothing due', 'Nada pendiente'],
+      template: ['Start from a template', 'Empezar con una plantilla'], none: ['None', 'Ninguna'], checklist: ['Checklist (one item per line)', 'Lista (un punto por línea)'],
+      saveTemplate: ['Save as template', 'Guardar como plantilla'], templateName: ['Template name', 'Nombre de la plantilla'], templateSaved: ['Template saved', 'Plantilla guardada'],
+      templates: ['Templates', 'Plantillas'], noTemplates: ['No templates yet. Open a task and choose ••• → Save as template.', 'Aún no hay plantillas. Abra una tarea y elija ••• → Guardar como plantilla.'],
+      deleteTemplateQ: ['Delete the template "{name}"?', '¿Eliminar la plantilla "{name}"?'], nItems: ['{n} checklist items', '{n} puntos'],
+      walkthrough: ['Walkthrough', 'Recorrido'], wtHint: ['Walk the property: take a photo, say what needs doing, tap Add. Tasks are created when you finish.', 'Recorra la propiedad: tome una foto, diga qué hay que hacer y toque Agregar. Las tareas se crean al terminar.'],
+      wtWhat: ['What needs doing?', '¿Qué hay que hacer?'], wtAdd: ['Add and next', 'Agregar y siguiente'], wtCreate: ['Create {n} tasks', 'Crear {n} tareas'], wtCreate1: ['Create 1 task', 'Crear 1 tarea'],
+      wtProgress: ['Creating {i} of {n}…', 'Creando {i} de {n}…'], wtDone: ['{n} tasks created', '{n} tareas creadas'], wtPhoto: ['Photo', 'Foto'], wtForAll: ['For all tasks in this walkthrough', 'Para todas las tareas de este recorrido'],
+      includeArchived: ['Include archived tasks', 'Incluir tareas archivadas'], archived: ['Archived', 'Archivada'], restore: ['Restore', 'Restaurar'], restored2: ['Task restored', 'Tarea restaurada'],
+      viaComment: ['💬 in comments', '💬 en comentarios'],
+      dashboard: ['Dashboard', 'Panel'], lastSeen: ['Last seen', 'Última vez'], done30: ['Done (30d)', 'Hechas (30d)'], open: ['Open', 'Abiertas'],
+      failedPins: ['Wrong PINs (7 days)', 'PIN incorrectos (7 días)'], needsHelpNow: ['Needs help now', 'Necesita ayuda ahora'], openFlags: ['Translation problems', 'Problemas de traducción'],
+      teamTasksLine: ['Team tasks', 'Tareas del equipo'], never2: ['Never', 'Nunca'],
+      goalPoints: ['Team goal & points', 'Meta del equipo y puntos'], goalTasks: ['Tasks completed', 'Tareas completadas'], goalPts: ['Team points', 'Puntos del equipo'], goalOnTime: ['On-time %', '% a tiempo'],
+      reward: ['Reward', 'Premio'], overall: ['Overall', 'Total'], setTargets: ['Targets for this month', 'Metas de este mes'], goalMet: ['🎉 Goal met!', '🎉 ¡Meta cumplida!'],
+      goalHidden: ['Only admins see the team goal.', 'Solo los administradores ven la meta.'], pointsLog: ['Points log', 'Registro de puntos'], revoke: ['Revoke', 'Quitar'],
+      revokeQ: ['Revoke {n} points from {name}?', '¿Quitar {n} puntos a {name}?'], revoked: ['Revoked', 'Quitado'], person: ['Person', 'Persona'], month: ['Month', 'Mes'],
+      translations: ['Translations', 'Traducciones'], glossary: ['Field glossary', 'Glosario'], glossaryHint: ['These words are always translated this way, before machine translation.', 'Estas palabras siempre se traducen así, antes de la traducción automática.'],
+      noFlags: ['No open translation problems', 'No hay problemas de traducción'], openTask2: ['Open task', 'Abrir tarea'], closeFlag: ['Close', 'Cerrar'],
+      archiveExport: ['Archive & export', 'Archivo y exportar'], archiveOlder: ['Archive completed tasks older than (days)', 'Archivar tareas completadas con más de (días)'],
+      archiveBtn: ['Archive now', 'Archivar ahora'], archiveQ: ['Move completed tasks older than {n} days to the Archive sheet? They stay searchable.', '¿Mover las tareas completadas con más de {n} días a la hoja Archive? Se pueden seguir buscando.'],
+      archivedN: ['{n} tasks archived', '{n} tareas archivadas'], exportCsv: ['Export CSV', 'Exportar CSV'], from: ['From', 'Desde'], to: ['To', 'Hasta'],
+      csvTasks: ['Tasks', 'Tareas'], csvTime: ['Hours (payroll)', 'Horas (nómina)'], csvPoints: ['Points', 'Puntos'], download: ['Download', 'Descargar'], exported: ['{n} rows exported', '{n} filas exportadas'],
+      health: ['Health check', 'Revisión de datos'], hBlank: ['Blank rows', 'Filas vacías'], hDup: ['Duplicate tasks', 'Tareas duplicadas'], hMissing: ['Missing translations', 'Traducciones faltantes'],
+      hOrphans: ['Orphaned comments / photos / subtasks', 'Comentarios / fotos / subtareas huérfanos'], hUploaded: ['Photos with an email instead of a name', 'Fotos con correo en vez de nombre'],
+      fix: ['Fix', 'Arreglar'], allGood: ['✓ All good', '✓ Todo bien'], fixedN: ['Fixed {n}', 'Arreglados {n}'], backupNow: ['Back up now', 'Respaldar ahora'],
+      backupNote: ['A copy of the spreadsheet is saved every Monday; the last 8 are kept in the "Task Backups" folder.', 'Cada lunes se guarda una copia de la hoja; se conservan las últimas 8 en la carpeta "Task Backups".'],
+      makeAdmin: ['Make admin', 'Hacer administrador'], removeAdmin: ['Remove admin', 'Quitar administrador'], pinAdmin: ['PIN, admin & removal', 'PIN, administrador y eliminación'],
+      tour1t: ['Your day', 'Su día'], tour1: ['Home shows what is overdue, what is due today, and what is assigned to you. Tap a task to open it.', 'Inicio muestra lo vencido, lo de hoy y lo asignado a usted. Toque una tarea para abrirla.'],
+      tour2t: ['Tell us how it is going', 'Cuéntenos cómo va'], tour2: ['Inside a task: tap Started, Need help, or Done. Need help alerts J.D. right away.', 'Dentro de una tarea: toque Empecé, Necesito ayuda o Terminé. Necesito ayuda le avisa a J.D. enseguida.'],
+      tour3t: ['Photos, comments, points', 'Fotos, comentarios, puntos'], tour3: ['Add a photo, tap a quick reply, or use the microphone to talk. You earn points and keep a streak for your work.', 'Agregue una foto, toque una respuesta rápida o use el micrófono para hablar. Gana puntos y mantiene una racha por su trabajo.'],
+      next: ['Next', 'Siguiente'], gotIt: ['Got it', 'Entendido'], quickStart: ['Quick-start guide', 'Guía rápida'], printGuide: ['Printable guide', 'Guía para imprimir']
+    });
+
+    // ── Small helpers ───────────────────────────
+    function two(x) { return (x < 10 ? '0' : '') + x; }
+    function ymd(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+    function nowStamp() { var n = new Date(); return ymd(n) + ' ' + two(n.getHours()) + ':' + two(n.getMinutes()) + ':' + two(n.getSeconds()); }
+    function addDaysYmd(s, n) { var d = parseLocalDate(s) || todayDate(); return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); }
+    function isTrue(v) { return v === true || v === 'TRUE' || v === 'true' || v === 'Yes'; }
+    function taskStamp(task) { return (task['Last Updated Date'] || task['Created Date'] || '') + ' ' + (task['Last Updated Time'] || task['Created Time'] || ''); }
+    function createdStamp(task) { return (task['Created Date'] || '') + ' ' + (task['Created Time'] || ''); }
+    function isMineOrTeam(task) { return task.Assignee === getUserName() || task.Assignee === 'Team'; }
+    var flagOf = function(lang) { return lang === 'es' ? '🇲🇽' : '🇺🇸'; };
+    // Flag for the second language line in Blend
+    function secFlag() { return getPrefLang() === 'es' ? '🇺🇸 ' : '🇲🇽 '; }
+
+    // ── NEW / UPDATED (per person, on this device) ──
+    // Admins see it on every task; the crew on their own and Team tasks. Your own changes never count.
+    var SEEN = null;
+    function seenKey() { return 'ssl_seen:' + getUserName(); }
+    function seenState() {
+      if (!SEEN || SEEN.user !== getUserName()) {
+        var s = lsJSON(seenKey(), null);
+        if (!s || !s.base) { s = { base: nowStamp(), tasks: {} }; lsSet(seenKey(), JSON.stringify(s)); }
+        SEEN = { user: getUserName(), base: s.base, tasks: s.tasks || {} };
+      }
+      return SEEN;
+    }
+    function saveSeen() {
+      var s = SEEN, ids = Object.keys(s.tasks);
+      if (ids.length > 600) ids.forEach(function(id) { if (!taskById(id)) delete s.tasks[id]; });
+      lsSet(seenKey(), JSON.stringify({ base: s.base, tasks: s.tasks }));
+    }
+    function newState(task) {
+      if (!task || !getUserName() || (!isAdmin() && !isMineOrTeam(task)) || task.Archived) return '';
+      var s = seenState(), me = getUserName(), seen = s.tasks[task['Task ID']], stamp = taskStamp(task), by = task['Last Updated By'] || '';
+      if (seen === undefined) {
+        if (createdStamp(task) > s.base) return task['Created By'] === me ? '' : 'new';
+        return stamp > s.base && by && by !== me ? 'updated' : '';
+      }
+      return stamp > seen && by !== me ? 'updated' : '';
+    }
+    // When a task was last seen ('' = never: everything on it is new)
+    function seenOf(id) { var s = seenState(), v = s.tasks[id]; if (v !== undefined) return v; var task = taskById(id); return task && createdStamp(task) > s.base ? '' : s.base; }
+    function markTaskSeen(id) { var task = taskById(id); if (!task) return; seenState().tasks[id] = taskStamp(task); saveSeen(); }
+    function flaggedTasks() { return S.tasks.filter(function(x) { return !!newState(x); }); }
+    function tagHtml(task) {
+      var st = newState(task);
+      return st === 'new' ? '<span class="ntag">' + t('newTag') + '</span>' : st === 'updated' ? '<span class="ntag upd">' + t('updTag') + '</span>' : '';
+    }
+    function updateTasksBadge() {
+      var b = $('tasksBadge'); if (!b) return;
+      var n = S.loaded ? flaggedTasks().length : 0;
+      b.textContent = n > 99 ? '99+' : String(n); b.style.display = n ? '' : 'none';
+    }
+    function bannerHtml() {
+      var list = flaggedTasks().sort(function(a, b) { return taskStamp(a) < taskStamp(b) ? 1 : -1; });
+      if (!list.length) return '';
+      var sig = list.map(function(x) { return x['Task ID'] + taskStamp(x); }).join('|');
+      if (lsGet('ssl_banner_x:' + getUserName(), '') === sig) return '';
+      var nNew = list.filter(function(x) { return newState(x) === 'new'; }).length, nUpd = list.length - nNew, parts = [];
+      if (nNew) parts.push(t('nNew', { n: nNew })); if (nUpd) parts.push(t('nUpd', { n: nUpd }));
+      return '<div class="card banner"><h3><span>🔵 ' + t('bannerTitle') + ': ' + escHtml(parts.join(' · ')) + '</span><button class="iconbtn" data-act="hideBanner" data-arg="' + escHtml(sig) + '" aria-label="' + t('cancel') + '">' + ICON.x + '</button></h3>' +
+        '<div class="rows">' + list.slice(0, 4).map(rowHtml).join('') + '</div>' +
+        '<div class="d-row" style="margin-top:.4rem">' + (list.length > 4 ? '<button class="linkbtn" data-act="tab" data-arg="tasks">' + t('moreN', { n: list.length - 4 }) + '</button>' : '<span></span>') +
+        '<button class="linkbtn" data-act="markAllSeen">' + t('markAllSeen') + '</button></div></div>';
+    }
+
+    // ── Row extras: work status, claim, photo rule, upcoming ──
+    function rowChips(task) {
+      var out = [];
+      if (!isDone(task)) {
+        if (task['Work Status'] === 'Need Help') out.push('<span class="chip help">🔴 ' + t('chipHelp') + '</span>');
+        else if (task['Work Status'] === 'Started') out.push('<span class="chip started">▶ ' + t('chipStarted') + '</span>');
+        if (task['Claimed By']) out.push('<span class="chip">🙋 ' + escHtml(task['Claimed By']) + '</span>');
+        if (isTrue(task['Photo Required'])) out.push('<span>📷</span>');
+        if (task.Upcoming) out.push('<span class="chip up">' + t('upcoming') + '</span>');
+      }
+      return out;
+    }
+
+    // ── My points (crew) ────────────────────────
+    S.myStats = null;
+    var statsTimer = null;
+    function loadMyStats(celebrateGain) {
+      if (isAdmin() || !getPin()) return;
+      clearTimeout(statsTimer);
+      statsTimer = setTimeout(function() {
+        server(function(r) {
+          if (!r || !r.success) return;
+          var before = S.myStats ? S.myStats.points : null;
+          S.myStats = r; lsSet('ssl_stats:' + getUserName(), JSON.stringify(r));
+          if (celebrateGain && before !== null && r.points > before && !toastUndoFn) showToast(t('gained', { n: r.points - before }));
+          if (S.tab === 'home') renderHome();
+          if ($('myPointsBody')) renderMyPoints();
+        }, function() {}).getMyStatsJSON();
+      }, celebrateGain ? 1200 : 0);
+    }
+    function pctText(o) { return o && o.pct !== null && o.pct !== undefined ? o.pct + '%' : '—'; }
+    function pointsStripHtml() {
+      var s = S.myStats || lsJSON('ssl_stats:' + getUserName(), null);
+      if (!s) return '';
+      return '<div class="card"><div class="pts">' +
+        '<button data-act="openMyPoints"><b>⭐ ' + s.points + '</b><span>' + t('points') + '</span></button>' +
+        '<button data-act="openMyPoints"><b>🔥 ' + s.streak + '</b><span>' + t('streak') + '</span></button>' +
+        '<button data-act="openMyPoints"><b>' + pctText(s.onTime) + '</b><span>' + t('teamOnTime') + '</span><small>' + escHtml(t('lastMonth', { p: pctText(s.onTimePrev) })) + '</small></button></div></div>';
+    }
+    function openMyPoints() {
+      adminSheet(t('myPoints'), '<div id="myPointsBody"><div class="loading">' + t('loading') + '</div></div>');
+      if (S.myStats) renderMyPoints();
+      loadMyStats(false);
+    }
+    function renderMyPoints() {
+      var s = S.myStats; if (!s || !$('myPointsBody')) return;
+      var lang = uiLang();
+      $('myPointsBody').innerHTML = '<div class="card" style="margin:0 0 1rem"><div class="bigstat"><b>⭐ ' + s.points + '</b>' + t('points') + ' · ' + t('thisMonth') + ': ' + s.monthPoints + '</div>' +
+        '<div class="kv"><span>🔥 ' + t('streakCap') + '</span><b>' + s.streak + '</b></div><div class="kv"><span class="muted">' + escHtml(t('bestStreak', { n: s.best })) + '</span></div>' +
+        '<div class="kv"><span>' + t('teamOnTime') + ' · ' + t('thisMonth') + '</span><b>' + pctText(s.onTime) + '</b></div><div class="kv"><span class="muted">' + escHtml(t('lastMonth', { p: pctText(s.onTimePrev) })) + '</span></div>' +
+        '<p class="muted" style="font-size:.82rem;margin:.4rem 0 0">' + t('teamOnTimeNote') + '</p></div>' +
+        '<h3 style="margin:.2rem 0 .7rem">' + t('badges') + '</h3><div class="badges">' + s.badges.map(function(b) {
+          return '<div class="bdg' + (b.earned ? '' : ' off') + '"><i>' + b.icon + '</i>' + escHtml(lang === 'es' ? b.es : b.en) + '</div>';
+        }).join('') + '</div><div class="card" style="margin:1rem 0 0"><h3>' + t('howPoints') + '</h3><p class="muted" style="margin:0">' + escHtml(t('pointsHelp')) + '</p></div>';
+    }
+
+    // ── Crew home: My Day ───────────────────────
+    function renderMyDay(html) {
+      var me = getUserName(), mine = S.tasks.filter(function(x) { return !isDone(x) && isMineOrTeam(x); });
+      var g = dateGroups(mine), rest = g.week.concat(g.later, g.nodate);
+      html += bannerHtml() + pointsStripHtml();
+      var ps = pushState();
+      if ((ps === 'default' || ps === 'needs-install' || ps === 'register') && lsGet('ssl_push_nag', '') !== 'off') {
+        html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
+      }
+      var card = function(cls, title, list) { return list.length ? '<div class="card daycard"><h3 class="' + cls + '"><span>' + title + '</span><span class="muted">' + list.length + '</span></h3><div class="rows">' + list.map(rowHtml).join('') + '</div></div>' : ''; };
+      var body = card('red', t('overdue'), g.overdue) + card('', t('dueToday'), g.today) + card('', t('assignedToMe'), rest);
+      html += body || '<div class="card"><div class="empty">' + t('allClear') + '</div></div>';
+      $('view-home').innerHTML = html;
+      void me;
+    }
+
+    // ── Admin home extras ───────────────────────
+    function adminHomeCards() {
+      var help = S.tasks.filter(function(x) { return !isDone(x) && x['Work Status'] === 'Need Help'; });
+      var html = bannerHtml();
+      if (help.length) html += '<div class="card daycard"><h3 class="red"><span>🔴 ' + t('needsHelpNow') + '</span><span class="muted">' + help.length + '</span></h3><div class="rows">' + help.map(rowHtml).join('') + '</div></div>';
+      html += '<div class="card"><div class="admingrid">' +
+        '<button class="tile" data-act="openWalkthrough">📷 ' + t('walkthrough') + '</button><button class="tile" data-act="openDashboard">📊 ' + t('dashboard') + '</button>' +
+        '<button class="tile" data-act="openGoal">🏆 ' + t('goalPoints') + '</button><button class="tile" data-act="openTranslations">🇲🇽 ' + t('translations') + '</button></div></div>';
+      return html;
+    }
+
+    // ── Task detail: work status, claim, photo rule, hours, history, translation tools ──
+    function workBarHtml(task) {
+      if (isDone(task) || task.Archived || !isMineOrTeam(task)) return '';
+      var ws = task['Work Status'] || '';
+      return '<div class="workbar"><button class="wb' + (ws === 'Started' ? ' on' : '') + '" data-act="workStatus" data-arg="Started">▶ ' + t('wsStarted') + '</button>' +
+        '<button class="wb help' + (ws === 'Need Help' ? ' on' : '') + '" data-act="workStatus" data-arg="Need Help">🔴 ' + t('wsHelp') + '</button>' +
+        '<button class="wb done" data-act="completeTask">✓ ' + t('wsDone') + '</button></div>';
+    }
+    function workLineHtml(task) {
+      if (isDone(task)) return '';
+      var out = '';
+      if (task['Work Status'] === 'Need Help') out += '<div class="wsline help">' + escHtml(t('wsHelpBy', { name: task['Status By'] || task['Started By'] || '' })) + '</div>';
+      else if (task['Started At']) out += '<div class="wsline">' + escHtml(t('wsStartedBy', { name: task['Started By'] || '', when: stampLabel(task['Started At']) })) + '</div>';
+      if (task.Assignee === 'Team' && !task.Archived) {
+        var c = task['Claimed By'] || '', me = getUserName();
+        if (!c) out += '<div class="claim"><button class="btn" data-act="claim" data-arg="1">' + t('claimIt') + '</button></div>';
+        else if (c === me) out += '<div class="claim"><span class="green">' + t('youreOnIt') + '</span><button class="pillbtn" data-act="claim" data-arg="0">' + t('release') + '</button></div>';
+        else out += '<div class="claim"><span>' + escHtml(t('onIt', { name: c })) + '</span>' + (isAdmin() ? '<button class="pillbtn" data-act="claim" data-arg="0">' + t('release') + '</button>' : '') + '</div>';
+      }
+      return out;
+    }
+    function badgesHtml(task) {
+      var b = [];
+      if (isPrivate(task)) b.push('<span class="privtag">🔒 ' + t('private') + '</span>');
+      if (isTrue(task['Photo Required']) && !isDone(task)) b.push('<span class="reqtag">📷 ' + t('photoReq') + '</span>');
+      if (task.Upcoming) b.push('<span class="reqtag" style="background:#5b4b8a">' + t('upcoming') + ' · ' + escHtml(t('upcomingNote', { date: fmtShort(addDaysYmd(task['Due Date'], -2)) })) + '</span>');
+      if (task.Archived) b.push('<span class="reqtag">' + t('archived') + '</span>');
+      return b.length ? '<div class="d-badges">' + b.join(' ') + '</div>' : '';
+    }
+    function setWorkStatus(status) {
+      var id = S.taskId, task = taskById(id); if (!task) return;
+      if (task['Work Status'] === status) status = '';  // tapping the lit button turns it off
+      var prev = { ws: task['Work Status'], sa: task['Started At'], sb: task['Started By'], by: task['Status By'] };
+      task['Work Status'] = status; task['Status By'] = status ? getUserName() : '';
+      if (status && !task['Started At']) { task['Started At'] = nowStamp(); task['Started By'] = getUserName(); }
+      renderTaskSheet(); renderLists();
+      server(function(r) {
+        if (!r.success) { Object.assign(task, { 'Work Status': prev.ws, 'Started At': prev.sa, 'Started By': prev.sb, 'Status By': prev.by }); renderTaskSheet(); showToast(r.error || 'Error'); return; }
+        if (status === 'Need Help') showToast(t('helpSent'));
+        loadTasks(); loadMyStats(true);
+      }, function(m) { Object.assign(task, { 'Work Status': prev.ws, 'Started At': prev.sa }); renderTaskSheet(); showToast(m); }).setWorkStatus(id, status);
+    }
+    function claimTask(on) {
+      var id = S.taskId, task = taskById(id); if (!task) return;
+      var prev = task['Claimed By'];
+      task['Claimed By'] = on === '1' ? getUserName() : ''; renderTaskSheet(); renderLists();
+      server(function(r) {
+        if (!r.success) { task['Claimed By'] = prev; renderTaskSheet(); showToast(r.error || 'Error'); loadTasks(); return; }
+        loadTasks(); loadMyStats(true);
+      }, function(m) { task['Claimed By'] = prev; renderTaskSheet(); showToast(m); }).claimTask(id, on === '1');
+    }
+    // An "after" photo: one on the task from me, or from someone other than whoever created it
+    function hasAfterPhoto(task) {
+      var me = getUserName();
+      return S.photos.some(function(p) { var by = String(p['Uploaded By'] || ''); return by === me || (by && by !== task['Created By'] && !isAdminName(by)); });
+    }
+    function askAfterPhoto(id) {
+      openAsk('📷 ' + t('photoReq'), '<p class="ask-body">' + escHtml(t('photoNeeded')) + '</p><div class="field"><input type="file" id="askPhoto" accept="image/*" capture="environment"></div>', [
+        { label: t('uploadComplete'), cls: 'btn', fn: function() {
+          var f = $('askPhoto').files && $('askPhoto').files[0];
+          if (!f) { fieldError('askPhoto', t('choosePhoto')); return; }
+          var ve = validatePhoto(f); if (ve) { fieldError('askPhoto', ve); return; }
+          setBusy('askBtn0', true); $('askMsg').innerHTML = '<div class="loading">' + t('uploading') + '</div>';
+          var task = taskById(id);
+          uploadPhotos(id, null, [f], task ? task.Title : '', function() {
+            closeTopSheet();
+            if (S.taskId === id) loadTaskDetails(id);
+            changeStatus(id, true);
+          });
+        } },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
+    }
+    function hoursHtml(task) {
+      if (!isDone(task) || task['Completed By'] !== getUserName() || isAdmin() || task.Archived) return '';
+      var e = S.myTime && S.myTime.taskId === task['Task ID'] ? S.myTime.entry : null;
+      var line = e && e.Hours !== '' && e.Hours !== undefined ? t('hoursLine', { h: e.Hours }) + (Number(e.Overtime) ? t('otLine', { h: e.Overtime }) : '') : '';
+      return '<div class="d-sec hours"><span>' + (line ? escHtml(line) : '<span class="muted">' + t('hours') + '</span>') + '</span><button class="pillbtn" data-act="openHours">' + (line ? t('editHours') : t('addHours')) + '</button></div>';
+    }
+    S.myTime = null;
+    function loadMyTime(id) {
+      server(function(r) { if (r.success && S.taskId === id) { S.myTime = { taskId: id, entry: r.entry }; renderTaskSheet(); } }, function() {}).getMyTimeJSON(id);
+    }
+    function openHours() {
+      var id = S.taskId, e = S.myTime && S.myTime.taskId === id && S.myTime.entry ? S.myTime.entry : {};
+      openAsk(t('hours'), '<div class="two"><div class="field"><label>' + t('hours') + '</label><input id="hHours" type="number" inputmode="decimal" step="0.25" min="0" max="24" value="' + escHtml(e.Hours === undefined ? '' : e.Hours) + '"></div>' +
+        '<div class="field"><label>' + t('overtime') + '</label><input id="hOt" type="number" inputmode="decimal" step="0.25" min="0" max="24" value="' + escHtml(e.Overtime === undefined ? '' : e.Overtime) + '"></div></div>' +
+        '<div class="field"><label>' + t('note') + '</label><input id="hNote" value="' + escHtml(e.Note || '') + '"></div>', [
+        { label: t('save'), cls: 'btn', fn: function() {
+          var h = parseFloat($('hHours').value), ot = parseFloat($('hOt').value || '0');
+          if (!(h >= 0 && h <= 24)) { fieldError('hHours', t('hoursBad')); return; }
+          if (!(ot >= 0 && ot <= 24)) { fieldError('hOt', t('hoursBad')); return; }
+          setBusy('askBtn0', true);
+          server(function(r) {
+            setBusy('askBtn0', false);
+            if (!r.success) { showMsg('askMsg', r.error || 'Error'); return; }
+            closeTopSheet(); showToast(t('saved')); loadMyTime(id);
+          }, function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).saveTimeEntry(id, h, ot, $('hNote').value.trim());
+        } },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
+    }
+    function historyHtml() {
+      if (!isAdmin() || !Array.isArray(S.changes)) return '';
+      var open = !!S.histOpen;
+      return '<div class="d-sec"><h2 style="cursor:pointer" data-act="toggleHist">' + t('history') + '<span class="muted">' + S.changes.length + ' ' + (open ? '▾' : '▸') + '</span></h2>' +
+        (open ? (S.changes.length ? '<div class="hist">' + S.changes.map(function(c) {
+          return '<div><b>' + escHtml(c.Who) + '</b> · <span class="muted">' + escHtml(stampLabel(c.Date + ' ' + c.Time)) + '</span><br>' + escHtml(c.Field) + ': <span class="muted">' + escHtml(c.Old || '—') + '</span> → ' + escHtml(c.New || '—') + '</div>';
+        }).join('') + '</div>' : '<div class="muted">' + t('noHistory') + '</div>') : '') + '</div>';
+    }
+
+    // ── Translation: show original, report a problem (crew), edit (admins) ──
+    var TR = [];
+    S.showOrig = {};
+    // kind: task-title | task-desc | comment. en/es: the translations; orig: what was typed.
+    function trTools(kind, id, taskId, en, es, orig, shown) {
+      if (!orig || (en === es && en === orig)) return '';
+      var i = TR.length, key = kind + ':' + id;
+      TR.push({ kind: kind, id: id, taskId: taskId, en: en, es: es, orig: orig, shown: shown, key: key });
+      var b = [];
+      var tp = pickText(en, es, orig);
+      if (orig !== tp.primary && orig !== tp.secondary) b.push('<button data-act="toggleOrig" data-arg="' + i + '">' + (S.showOrig[key] ? t('showTr') : t('showOrig')) + '</button>');
+      if (isAdmin()) b.push('<button data-act="editTr" data-arg="' + i + '">' + t('editTr') + '</button>');
+      else if (!S.taskArchived) b.push('<button data-act="reportTr" data-arg="' + i + '">' + t('reportTr') + '</button>');
+      return b.length ? '<div class="trtools">' + b.join('') + '</div>' : '';
+    }
+    // The text to show for an item: the original when "Show original" is on
+    function trText(kind, id, tp, orig) { return S.showOrig[kind + ':' + id] ? { primary: orig, secondary: '', orig: true } : tp; }
+    function reportTr(i) {
+      var x = TR[+i]; if (!x) return;
+      openAsk(t('reportTitle'), '<p class="ask-body" style="color:var(--muted)">' + escHtml(x.shown) + '</p><div class="field"><label>' + t('whatWrong') + '</label><textarea id="trComment"></textarea></div>', [
+        { label: t('send'), cls: 'btn', fn: function() {
+          var c = $('trComment').value.trim();
+          if (c.length < 3) { fieldError('trComment', t('whatWrongReq')); return; }
+          setBusy('askBtn0', true);
+          var kind = x.kind === 'comment' ? 'comment' : 'task';
+          server(function(r) {
+            setBusy('askBtn0', false);
+            if (!r.success) { showMsg('askMsg', r.error || 'Error'); return; }
+            closeTopSheet(); showToast(t('reportSent'));
+          }, function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).flagTranslation(kind, x.id, x.taskId, x.shown, c);
+        } },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
+    }
+    var TR_FIELDS = { 'task-title': ['Title EN', 'Title ES'], 'task-desc': ['Description EN', 'Description ES'], comment: ['Text EN', 'Text ES'] };
+    function editTr(i) {
+      var x = TR[+i]; if (!x) return;
+      openAsk(t('editTr').replace('✎ ', ''), '<p class="muted" style="margin-top:0">' + t('original') + ': ' + escHtml(x.orig) + '</p>' +
+        '<div class="field"><label>🇺🇸 ' + t('english') + '</label><textarea id="trEn">' + escHtml(x.en) + '</textarea></div>' +
+        '<div class="field"><label>🇲🇽 ' + t('spanish') + '</label><textarea id="trEs">' + escHtml(x.es) + '</textarea></div>', [
+        { label: t('save'), cls: 'btn', fn: function() {
+          var en = $('trEn').value.trim(), es = $('trEs').value.trim(), f = TR_FIELDS[x.kind], kind = x.kind === 'comment' ? 'comment' : 'task';
+          var todo = []; if (en !== x.en) todo.push([f[0], en]); if (es !== x.es) todo.push([f[1], es]);
+          if (!todo.length) { closeTopSheet(); return; }
+          setBusy('askBtn0', true);
+          var step = function() {
+            if (!todo.length) { closeTopSheet(); showToast(t('saved')); loadTasks(function() { if (S.taskId === x.taskId) loadTaskDetails(x.taskId); }); return; }
+            var p = todo.shift();
+            server(function(r) { if (!r.success) { setBusy('askBtn0', false); showMsg('askMsg', r.error || 'Error'); return; } step(); },
+              function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).setTranslation(kind, x.id, p[0], p[1]);
+          };
+          step();
+        } },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
+    }
+
+    // ── Quick replies ───────────────────────────
+    var CHIPS = ['chipDone', 'chipSupplies', 'chipNoAccess', 'chipWeather'];
+    function chipsHtml() {
+      return '<div class="setlabel" style="margin-top:0">' + t('quickReply') + '</div><div class="chips">' + CHIPS.map(function(k, i) { return '<button data-act="chip" data-arg="' + i + '" id="chip' + i + '">' + escHtml(t(k)) + '</button>'; }).join('') + '</div>';
+    }
+    function postChip(i) {
+      var id = S.taskId, text = t(CHIPS[+i]); if (!id || S.posting) return;
+      S.posting = true; CHIPS.forEach(function(k, j) { setBusy('chip' + j, true); }); setBusy('commentBtn', true);
+      var done = function() { S.posting = false; CHIPS.forEach(function(k, j) { setBusy('chip' + j, false); }); setBusy('commentBtn', false); };
+      server(function(r) {
+        done();
+        if (!r.success) { showToast(r.error || 'Error'); return; }
+        showToast(t('posted')); if (S.taskId === id) loadTaskDetails(id); loadTasks(); loadMyStats(true);
+      }, function(m) { done(); showToast(m); }).addComment(id, '', text, S.commentSub || '', true);
+    }
+
+    // ── Templates (admins) ──────────────────────
+    S.templates = null;
+    function loadTemplates(after) {
+      server(function(r) { S.templates = Array.isArray(r) ? r : []; if (after) after(); }, function() { S.templates = []; if (after) after(); }).getTemplatesJSON();
+    }
+    function applyTemplate(idx) {
+      var tp = (S.templates || [])[+idx]; if (!tp) return;
+      $('fTitle').value = tp.title || ''; $('fDesc').value = tp.description || '';
+      if (tp.assignee) { $('fAssign').innerHTML = peopleOptions(tp.assignee); $('fAssign').value = tp.assignee; }
+      $('fPri').value = tp.priority || 'Medium'; $('fRec').value = tp.recurrence || 'None';
+      $('fLocs').innerHTML = locationChecks(tp.locations || []);
+      if ($('fChecklist')) $('fChecklist').value = (tp.checklist || []).join('\n');
+      if ($('fPhotoReq')) $('fPhotoReq').checked = !!tp.photoRequired;
+      updatePrivateField();
+    }
+    function saveAsTemplate() {
+      var task = taskById(S.taskId); if (!task) return;
+      openAsk(t('saveTemplate'), '<div class="field"><label>' + t('templateName') + '</label><input id="tplName" value="' + escHtml(task.Title || '') + '"></div>', [
+        { label: t('save'), cls: 'btn', fn: function() {
+          var name = $('tplName').value.trim(); if (!name) { fieldError('tplName', t('required')); return; }
+          setBusy('askBtn0', true);
+          server(function(r) {
+            setBusy('askBtn0', false);
+            if (!r.success) { showMsg('askMsg', r.error || 'Error'); return; }
+            closeTopSheet(); showToast(t('templateSaved')); S.templates = null;
+          }, function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).saveTemplate({
+            name: name, title: task.Title, description: task.Description || '', priority: task.Priority || 'Medium', locations: taskLocs(task),
+            assignee: task.Assignee || '', recurrence: task.Recurrence || 'None', photoRequired: isTrue(task['Photo Required']),
+            checklist: S.subtasks.filter(function(x) { return !x.Location; }).map(function(x) { return x.Text; }) });
+        } },
+        { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+      ]);
+    }
+    function openTemplates() {
+      adminSheet(t('templates'), '<div class="loading">' + t('loading') + '</div>');
+      loadTemplates(function() {
+        var list = S.templates;
+        $('adminBody').innerHTML = list.length ? '<div class="card" style="margin:0">' + list.map(function(tp, i) {
+          return '<div class="lbtn locrow"><span class="grow">' + escHtml(tp.name) + '<small>' + escHtml(tp.title) + (tp.checklist.length ? ' · ' + escHtml(t('nItems', { n: tp.checklist.length })) : '') + (tp.photoRequired ? ' · 📷' : '') + '</small></span>' +
+            '<button class="iconbtn" style="color:var(--red)" data-act="admin" data-fn="deleteTemplate" data-arg="' + i + '" aria-label="' + t('del') + '">' + ICON.trash + '</button></div>';
+        }).join('') + '</div>' : '<p class="muted">' + t('noTemplates') + '</p>';
+      });
+    }
+
+    // ── View picker (Tasks tab) ─────────────────
+    function openViewPicker() {
+      var opts = [{ value: 'date', label: t('byDate') }, { value: 'location', label: t('byLocation') }, { value: 'map', label: '🗺 ' + t('byMap') }];
+      if (isAdmin()) opts.push({ value: 'week', label: '📅 ' + t('byWeek') });
+      openPicker(t('viewAs'), opts, function(o) { S.view = o.value; lsSet('ssl_view', o.value); renderFloatbar(); renderTasks(); window.scrollTo(0, 0); });
+    }
+    function viewLabel() { return { location: t('byLocation'), map: t('byMap'), week: t('byWeek') }[S.view] || t('byDate'); }
+
+    // ── Map view (Leaflet, loaded the first time it's needed) ──
+    var leafletState = 0, leafletWait = [], taskMap = null;
+    function loadLeaflet(cb) {
+      if (leafletState === 2) { cb(true); return; }
+      leafletWait.push(cb);
+      if (leafletState === 1) return;
+      leafletState = 1;
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+      var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      var finish = function(ok) { leafletState = ok ? 2 : 0; var w = leafletWait; leafletWait = []; w.forEach(function(f) { f(ok); }); };
+      js.onload = function() { finish(!!window.L); }; js.onerror = function() { finish(false); };
+      document.head.appendChild(js);
+    }
+    // [{lat, lng, label, tasks: [...]}] for open tasks: each location's pin, plus where a task's photo was taken
+    function mapPoints(tasks) {
+      var pts = {}, off = [];
+      tasks.forEach(function(task) {
+        if (isDone(task)) return;
+        var spots = [];
+        taskLocs(task).forEach(function(name) { var p = S.places[name]; if (p && isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng))) spots.push({ lat: +p.lat, lng: +p.lng, label: name }); });
+        if (!spots.length && isFinite(parseFloat(task['Photo Latitude'])) && isFinite(parseFloat(task['Photo Longitude']))) spots.push({ lat: +task['Photo Latitude'], lng: +task['Photo Longitude'], label: t('photoLocation') });
+        if (!spots.length) { off.push(task); return; }
+        spots.forEach(function(s) {
+          var k = s.lat.toFixed(5) + ',' + s.lng.toFixed(5);
+          (pts[k] = pts[k] || { lat: s.lat, lng: s.lng, label: s.label, tasks: [] }).tasks.push(task);
+        });
+      });
+      return { points: Object.keys(pts).map(function(k) { return pts[k]; }), off: off };
+    }
+    function renderMapView(el, head, tasks) {
+      var mp = mapPoints(tasks);
+      el.innerHTML = head + (mp.points.length ? '<div id="taskMap" class="tmap"></div>' : '<div class="empty">' + t('mapNone') + '</div>') +
+        (mp.off.length ? '<div class="sec" style="cursor:default"><span class="stitle">' + escHtml(t('notOnMap', { n: mp.off.length })) + '</span></div><div class="rows">' + mp.off.sort(byDue).map(rowHtml).join('') + '</div>' : '');
+      if (!mp.points.length) return;
+      loadLeaflet(function(ok) {
+        var box = $('taskMap'); if (!box || S.view !== 'map') return;
+        if (!ok) { box.outerHTML = '<div class="error-msg" style="margin:0 1rem">' + t('mapFailed') + '</div>'; return; }
+        if (taskMap) { try { taskMap.remove(); } catch(e) {} }
+        var L = window.L, map = taskMap = L.map(box, { zoomControl: true });
+        var street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+        var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri' });
+        sat.addTo(map);
+        L.control.layers({ 'Satellite': sat, 'Map': street }, null, { position: 'topright' }).addTo(map);
+        var bounds = [];
+        mp.points.forEach(function(p) {
+          var red = p.tasks.some(function(x) { return isOverdue(x) || x['Work Status'] === 'Need Help'; });
+          var m = L.circleMarker([p.lat, p.lng], { radius: 11, weight: 3, color: '#fff', fillColor: red ? '#e8615a' : '#60B40E', fillOpacity: 1 }).addTo(map);
+          m.bindTooltip(String(p.tasks.length), { permanent: true, direction: 'center', className: 'maptip' });
+          m.bindPopup('<div class="mappop"><b>' + escHtml(p.label) + '</b>' + p.tasks.sort(byDue).map(function(x) {
+            return '<button data-task="' + escHtml(x['Task ID']) + '">' + (isOverdue(x) ? '⚠️ ' : '') + escHtml(titleOf(x).primary) + '</button>';
+          }).join('') + '</div>');
+          bounds.push([p.lat, p.lng]);
+        });
+        map.on('popupopen', function(e) {
+          var btns = e.popup.getElement().querySelectorAll('[data-task]');
+          Array.prototype.forEach.call(btns, function(b) { b.onclick = function() { openTask(b.getAttribute('data-task')); }; });
+        });
+        if (bounds.length === 1) map.setView(bounds[0], 17); else map.fitBounds(bounds, { padding: [30, 30], maxZoom: 18 });
+      });
+    }
+
+    // ── Week view (admins) ──────────────────────
+    S.weekOffset = 0;
+    function renderWeekView(el, head, tasks) {
+      var td = todayDate(), dow = (td.getDay() + 6) % 7;   // Monday = 0
+      var mon = new Date(td.getFullYear(), td.getMonth(), td.getDate() - dow + 7 * S.weekOffset), days = [];
+      for (var i = 0; i < 7; i++) days.push(ymd(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
+      var html = head + '<div class="weeknav"><button class="pillbtn" data-act="week" data-arg="-1">' + ICON.back + '</button><b>' + escHtml(t('weekOf', { date: fmtShort(days[0]) })) + '</b>' +
+        (S.weekOffset ? '<button class="pillbtn" data-act="week" data-arg="0">' + t('thisWeekBtn') + '</button>' : '') + '<button class="pillbtn" data-act="week" data-arg="1">' + ICON.chev + '</button></div>';
+      if (S.weekOffset === 0) {
+        var late = tasks.filter(function(x) { return isOverdue(x) && x['Due Date'] < days[0]; }).sort(byDue);
+        if (late.length) html += sectionHtml('wk-overdue', t('secOverdue'), late, true);
+      }
+      days.forEach(function(d) {
+        var list = tasks.filter(function(x) { return x['Due Date'] === d; }).sort(function(a, b) { return isDone(a) !== isDone(b) ? (isDone(a) ? 1 : -1) : byDue(a, b); });
+        var dd = parseLocalDate(d), isToday = d === ymd(td);
+        html += '<div class="dayhead' + (isToday ? ' today' : '') + '">' + escHtml(fmtLong(dd)) + '<span>' + (list.length || '') + '</span></div>' +
+          (list.length ? '<div class="rows">' + list.map(rowHtml).join('') + '</div>' : '<div class="muted" style="padding:.2rem 1.1rem .6rem;font-size:.9rem">' + t('nothingDue') + '</div>');
+      });
+      el.innerHTML = html;
+    }
+
+    // ── Walkthrough capture (admins) ────────────
+    var WT = null;
+    function openWalkthrough() {
+      if (!WT) WT = { items: [], assignee: 'Team', due: addDaysYmd(ymd(todayDate()), 7), priority: 'Medium' };
+      renderWalkthrough(true);
+    }
+    function renderWalkthrough(open) {
+      var pri = ['Urgent','High','Medium','Low'].map(function(p) { return opt(p, t(p), WT.priority); }).join('');
+      var n = WT.items.length;
+      var body = '<p class="muted" style="margin-top:0">' + t('wtHint') + '</p>' +
+        '<div class="card" style="margin:0 0 1rem"><div class="setlabel" style="margin-top:0">' + t('wtForAll') + '</div>' +
+        '<div class="field"><label>' + t('assignedTo') + '</label><select id="wtAssign" data-change="wtSettings">' + peopleOptions(WT.assignee) + '</select></div>' +
+        '<div class="two"><div class="field"><label>' + t('dueDate') + '</label><input type="date" id="wtDue" data-change="wtSettings" value="' + escHtml(WT.due) + '"></div>' +
+        '<div class="field"><label>' + t('priority') + '</label><select id="wtPri" data-change="wtSettings">' + pri + '</select></div></div></div>' +
+        '<div class="field"><label>' + t('wtPhoto') + '</label><input type="file" id="wtPhoto" accept="image/*" capture="environment"></div>' +
+        '<div class="field"><label>' + t('wtWhat') + '</label><textarea id="wtTitle" style="min-height:4rem"></textarea><div class="mic">' + t('micHint') + '</div></div>' +
+        '<div id="wtMsg"></div><button class="btn block" id="wtAdd" data-act="wtAdd" style="padding:.95rem">＋ ' + t('wtAdd') + '</button>' +
+        (n ? '<div class="card" style="margin:1rem 0 0">' + WT.items.map(function(it, i) {
+          return '<div class="wtitem">' + (it.url ? '<img src="' + escHtml(it.url) + '" alt="">' : '<span class="noimg"></span>') + '<span>' + escHtml(it.title) + (it.gps ? ' <span class="muted">📍</span>' : '') + '</span>' +
+            '<button class="iconbtn" data-act="wtRemove" data-arg="' + i + '">' + ICON.x + '</button></div>';
+        }).join('') + '</div><button class="btn block" id="wtCreate" data-act="wtCreate" style="margin-top:1rem;padding:1rem">' + (n === 1 ? t('wtCreate1') : t('wtCreate', { n: n })) + '</button>' : '');
+      adminSheet('📷 ' + t('walkthrough'), body);
+      void open;
+    }
+    function wtSettings() { WT.assignee = $('wtAssign').value; WT.due = $('wtDue').value; WT.priority = $('wtPri').value; }
+    function wtAdd() {
+      wtSettings();
+      var title = $('wtTitle').value.trim(), file = $('wtPhoto').files && $('wtPhoto').files[0];
+      if (!title) { fieldError('wtTitle', t('required')); return; }
+      if (file) { var ve = validatePhoto(file); if (ve) { fieldError('wtPhoto', ve); return; } }
+      var item = { title: title, file: file || null, url: file && window.URL ? URL.createObjectURL(file) : '', gps: null };
+      WT.items.push(item);
+      // The phone's location, in case the photo itself has none (iPhone often removes it)
+      if (navigator.geolocation) navigator.geolocation.getCurrentPosition(function(p) { item.gps = { lat: p.coords.latitude, lng: p.coords.longitude }; if ($('wtCreate')) renderWalkthrough(); }, function() {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      renderWalkthrough();
+      if ($('wtTitle')) $('wtTitle').focus();
+    }
+    function wtCreate() {
+      wtSettings();
+      if (!WT.assignee) { fieldError('wtAssign', t('required')); return; }
+      if (!WT.due) { fieldError('wtDue', t('dueRequired')); return; }
+      var items = WT.items.slice(), i = 0, made = 0;
+      setBusy('wtCreate', true); setBusy('wtAdd', true);
+      var next = function() {
+        if (i >= items.length) {
+          WT = null; closeTopSheet(); showToast(t('wtDone', { n: made })); loadAll(false); return;
+        }
+        var it = items[i++];
+        $('wtMsg').innerHTML = '<div class="loading">' + escHtml(t('wtProgress', { i: i, n: items.length })) + '</div>';
+        server(function(r) {
+          if (!r.success) { showMsg('wtMsg', r.error || 'Error'); setBusy('wtCreate', false); WT.items = items.slice(i - 1); return; }
+          made++;
+          if (!it.file) { next(); return; }
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            server(function() { next(); }, function() { next(); }).savePhoto(r.taskId, '', e.target.result.split(',')[1], it.file.name, it.file.type || 'image/jpeg', '', it.title, '', it.gps);
+          };
+          reader.onerror = next;
+          reader.readAsDataURL(it.file);
+        }, function(m) { showMsg('wtMsg', m); setBusy('wtCreate', false); WT.items = items.slice(i - 1); }).createTask(it.title, '', WT.assignee, WT.priority, '', WT.due, '', 'None', '', {});
+      };
+      next();
+    }
+
+    // ── Search: comments + archive ──────────────
+    S.commentHits = {}; S.archived = {}; S.archHits = [];
+    var searchTimer = null, lastRemoteQ = '';
+    function remoteSearch() {
+      var q = $('searchInput').value.trim();
+      clearTimeout(searchTimer);
+      if (q.length < 2) { S.commentHits = {}; S.archHits = []; lastRemoteQ = ''; return; }
+      searchTimer = setTimeout(function() {
+        if (q === lastRemoteQ) return;
+        lastRemoteQ = q;
+        server(function(ids) { if ($('searchInput').value.trim() !== q) return; S.commentHits = {}; S.commentHitsQ = q; (Array.isArray(ids) ? ids : []).forEach(function(id) { S.commentHits[id] = true; }); renderSearchResults(); }, function() {}).searchCommentsJSON(q);
+        if (lsGet('ssl_search_arch', '') === '1') server(function(list) {
+          if ($('searchInput').value.trim() !== q) return;
+          S.archHits = Array.isArray(list) ? list : []; S.archHitsQ = q; S.archHits.forEach(function(x) { S.archived[x['Task ID']] = x; });
+          renderSearchResults();
+        }, function() {}).searchArchiveJSON(q);
+      }, 450);
+    }
+
+    // ── Admin: team (PINs, admin rights, removal; no password) ──
+    function openTeam2() {
+      adminSheet(t('teamMembers'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        teamCache = r.members.sort(function(a, b) { return a.name.localeCompare(b.name); });
+        var opts = teamCache.map(function(m) { return opt(m.name, m.name, ''); }).join('');
+        var list = teamCache.map(function(m) {
+          var tags = []; if (m.admin) tags.push(t('admin')); tags.push(m.hasPin ? 'PIN ✓' : t('noPin'));
+          if (m.lang) tags.push(LANG_LABELS[m.lang] + (m.lang === 'blend' && m.primary ? ' (' + LANG_LABELS[m.primary] + ')' : ''));
+          return '<div class="lbtn">' + avatar(m.name, 'sm') + '<span class="grow">' + escHtml(m.name) + '</span><span class="muted" style="font-size:.85rem">' + escHtml(tags.join(' · ')) + '</span></div>';
+        }).join('');
+        $('adminBody').innerHTML = '<div class="card" style="margin:0 0 1rem">' + list + '<div class="addline"><input class="input" id="newMember" placeholder="' + t('addMember') + '"><button class="btn" data-act="admin" data-fn="addMember">' + t('add') + '</button></div></div>' +
+          '<div class="card" style="margin:0 0 1rem"><h3>' + t('langSettings') + '</h3><div class="field"><label>' + t('member') + '</label><select id="langMember" data-change="fillLang">' + opts + '</select></div>' +
+          '<div class="two"><div class="field"><label>' + t('language') + '</label><select id="langSetting"><option value="">' + t('notSetTheirs') + '</option><option value="en">🇺🇸 English</option><option value="blend">Blend</option><option value="es">🇲🇽 Español</option></select></div>' +
+          '<div class="field"><label>' + t('showFirst') + '</label><select id="primarySetting"><option value="">' + t('notSetTheirs') + '</option><option value="en">🇺🇸 English</option><option value="es">🇲🇽 Español</option></select></div></div>' +
+          '<div id="langMsg"></div><button class="btn block" id="langSave" data-act="admin" data-fn="saveLang">' + t('saveLang') + '</button></div>' +
+          '<div class="card" style="margin:0"><h3>' + t('pinAdmin') + '</h3><div class="field"><label>' + t('member') + '</label><select id="pinMember" data-change="pinMember">' + opts + '</select></div>' +
+          '<div class="field"><label>' + t('newPin') + '</label><input type="password" id="pinNew" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></div><div id="pinAdminMsg"></div>' +
+          '<button class="btn block" id="setPinBtn" data-act="admin" data-fn="setPin">' + t('setPin') + '</button>' +
+          '<div class="two" style="margin-top:.6rem"><button class="btn ghost" id="adminToggleBtn" data-act="admin" data-fn="toggleAdmin"></button><button class="btn danger" id="removeBtn" data-act="admin" data-fn="removeMember">' + t('remove') + '</button></div></div>';
+        fillLang(); fillPinMember();
+      }, function(m) { showMsg('adminBody', m); }).getTeamAdminJSON();
+    }
+    function fillPinMember() {
+      var m = teamCache.filter(function(x) { return x.name === $('pinMember').value; })[0] || {};
+      $('adminToggleBtn').textContent = m.admin ? t('removeAdmin') : t('makeAdmin');
+      $('pinAdminMsg').innerHTML = '';
+    }
+
+    // ── Admin: dashboard ────────────────────────
+    function openDashboard() {
+      adminSheet(t('dashboard'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        var rows = r.people.map(function(p) {
+          return '<tr><td>' + escHtml(p.name) + (p.admin ? '<br><span class="muted" style="font-size:.75rem">' + t('admin') + '</span>' : '') + '</td><td>' + (p.lastSeen ? escHtml(stampLabel(p.lastSeen)) : '<span class="muted">' + t('never2') + '</span>') + '</td><td>' + p.completed30 + '</td><td>' + p.open + '</td><td' + (p.overdue ? ' class="red"' : '') + '>' + p.overdue + '</td></tr>';
+        }).join('');
+        $('adminBody').innerHTML = '<div class="card" style="margin:0 0 1rem">' +
+          '<div class="kv"><span>' + t('teamTasksLine') + '</span><b>' + r.teamTasks.open + ' ' + t('open').toLowerCase() + (r.teamTasks.overdue ? ' · <span class="red">' + r.teamTasks.overdue + ' ' + t('overdue').toLowerCase() + '</span>' : '') + '</b></div>' +
+          '<div class="kv" data-act="openLoginLog" style="cursor:pointer"><span>' + t('failedPins') + '</span><b class="' + (r.failedPins7 ? 'red' : '') + '">' + r.failedPins7 + '</b></div>' +
+          '<div class="kv" data-act="openTranslations" style="cursor:pointer"><span>' + t('openFlags') + '</span><b class="' + (r.openFlags ? 'red' : '') + '">' + r.openFlags + '</b></div></div>' +
+          (r.needHelp.length ? '<h3 class="red" style="margin:.2rem 0 .5rem">🔴 ' + t('needsHelpNow') + '</h3><div class="card" style="margin:0 0 1rem">' + r.needHelp.map(function(h) {
+            return '<button class="lbtn" data-act="openTask" data-arg="' + escHtml(h.id) + '"><span class="grow">' + escHtml(h.title) + '<small>' + escHtml(h.by) + '</small></span><span class="chev">' + ICON.chev + '</span></button>';
+          }).join('') + '</div>' : '') +
+          '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('lastSeen') + '</th><th>' + t('done30') + '</th><th>' + t('open') + '</th><th>' + t('overdue') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      }, function(m) { showMsg('adminBody', m); }).getDashboardJSON();
+    }
+
+    // ── Admin: team goal + points ───────────────
+    S.goalMonth = '';
+    function monthStr(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1); }
+    function monthLabel(m) { var p = m.split('-'); return MONTHS_LONG[uiLang()][+p[1] - 1] + ' ' + p[0]; }
+    function openGoal(month) {
+      S.goalMonth = month || S.goalMonth || monthStr(new Date());
+      adminSheet(t('goalPoints'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        var tg = r.target || {}, a = r.actual, pr = r.progress;
+        var bar = function(label, actual, goal, p, suffix) {
+          return '<div class="kv" style="border:0;padding-bottom:0"><span>' + label + '</span><b>' + (actual === null ? '—' : actual + (suffix || '')) + (goal ? ' / ' + goal + (suffix || '') : '') + '</b></div><div class="bar"><i style="width:' + (p || 0) + '%"></i></div>';
+        };
+        var d = parseLocalDate(S.goalMonth + '-01'), prev = monthStr(new Date(d.getFullYear(), d.getMonth() - 1, 1)), next = monthStr(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+        $('adminBody').innerHTML = '<div class="weeknav" style="padding:0 0 .6rem"><button class="pillbtn" data-act="goalMonth" data-arg="' + prev + '">' + ICON.back + '</button><b>' + escHtml(monthLabel(S.goalMonth)) + '</b><button class="pillbtn" data-act="goalMonth" data-arg="' + next + '">' + ICON.chev + '</button></div>' +
+          '<div class="card" style="margin:0 0 1rem">' + (r.met ? '<div class="pushon">' + t('goalMet') + '</div>' : '') +
+          bar(t('goalTasks'), a.tasks, tg.tasks, pr[0]) + bar(t('goalPts'), a.points, tg.points, pr[1]) + bar(t('goalOnTime'), a.ontime, tg.ontime, pr[2], '%') +
+          '<div class="kv"><span>' + t('overall') + '</span><b>' + (r.overall === null ? '—' : r.overall + '%') + '</b></div>' + (tg.reward ? '<div class="kv"><span>' + t('reward') + '</span><b>' + escHtml(tg.reward) + '</b></div>' : '') +
+          '<p class="muted" style="font-size:.8rem;margin:.5rem 0 0">' + t('goalHidden') + '</p></div>' +
+          '<div class="card" style="margin:0 0 1rem"><h3>' + t('setTargets') + '</h3><div class="two"><div class="field"><label>' + t('goalTasks') + '</label><input id="gTasks" type="number" min="0" value="' + escHtml(tg.tasks || '') + '"></div>' +
+          '<div class="field"><label>' + t('goalPts') + '</label><input id="gPts" type="number" min="0" value="' + escHtml(tg.points || '') + '"></div></div>' +
+          '<div class="two"><div class="field"><label>' + t('goalOnTime') + '</label><input id="gOnTime" type="number" min="0" max="100" value="' + escHtml(tg.ontime || '') + '"></div>' +
+          '<div class="field"><label>' + t('reward') + '</label><input id="gReward" value="' + escHtml(tg.reward || '') + '"></div></div><div id="goalMsg"></div>' +
+          '<button class="btn block" id="goalSave" data-act="admin" data-fn="saveGoal">' + t('save') + '</button></div>' +
+          '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('thisMonth') + '</th><th>' + t('pointsCap') + '</th><th>🔥</th><th>✓</th><th>%</th></tr></thead><tbody>' +
+          r.people.map(function(p) { return '<tr><td>' + escHtml(p.name) + '</td><td>' + p.monthPoints + '</td><td>' + p.points + '</td><td>' + p.streak + '</td><td>' + p.completed + '</td><td>' + (p.onTime === null ? '—' : p.onTime + '%') + '</td></tr>'; }).join('') +
+          '</tbody></table><button class="btn ghost block" style="margin-top:1rem" data-act="openPointsLog">' + t('pointsLog') + '</button>';
+      }, function(m) { showMsg('adminBody', m); }).getTeamGoalJSON(S.goalMonth);
+    }
+    var pointsLog = [];
+    function openPointsLog() {
+      adminSheet(t('pointsLog'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        pointsLog = r.entries;
+        $('adminBody').innerHTML = '<table class="stats"><thead><tr><th>' + t('when') + '</th><th>' + t('who') + '</th><th></th><th>±</th><th></th></tr></thead><tbody>' + pointsLog.map(function(e, i) {
+          var task = taskById(e['Task ID']), what = e.Kind + (task ? ': ' + titleOf(task).primary : '');
+          var rev = isTrue(e.Revoked);
+          return '<tr' + (rev ? ' class="muted"' : '') + '><td>' + escHtml(fmtShort(e.Date)) + '</td><td>' + escHtml(e.Name) + '</td><td style="font-size:.82rem">' + escHtml(what) + (rev ? '<br>' + t('revoked') + ': ' + escHtml(e['Revoke Reason']) : '') + '</td><td>' + (rev ? '<s>' + e.Points + '</s>' : e.Points) + '</td>' +
+            '<td>' + (rev ? '' : '<button class="textbtn" style="color:var(--red);min-height:0;padding:.2rem" data-act="admin" data-fn="revoke" data-arg="' + i + '">' + t('revoke') + '</button>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      }, function(m) { showMsg('adminBody', m); }).getPointsLogJSON(300);
+    }
+
+    // ── Admin: glossary + translation problems ──
+    var glossary = [], flags = [];
+    function openTranslations() {
+      adminSheet(t('translations'), '<div class="loading">' + t('loading') + '</div>');
+      var parts = 2, draw = function() {
+        if (--parts) return;
+        $('adminBody').innerHTML = '<h3 style="margin:0 0 .6rem">' + t('openFlags') + '</h3>' + (flags.length ? '<div class="card" style="margin:0 0 1rem">' + flags.map(function(f, i) {
+          return '<div style="padding:.6rem 0' + (i ? ';border-top:1px solid var(--border)' : '') + '"><b>' + escHtml(f.taskTitle || '') + '</b><div class="muted" style="font-size:.85rem">' + escHtml(f['Reported By']) + ' · ' + escHtml(fmtShort(f.Date)) + '</div>' +
+            '<div class="act-quote">' + escHtml(f['Shown Text']) + '</div><div style="margin:.4rem 0">💬 ' + escHtml(f.Comment) + '</div>' +
+            '<div class="d-row"><button class="pillbtn" data-act="openTask" data-arg="' + escHtml(f['Task ID']) + '">' + t('openTask2') + '</button><button class="pillbtn" data-act="admin" data-fn="closeFlag" data-arg="' + i + '">' + t('closeFlag') + '</button></div></div>';
+        }).join('') + '</div>' : '<p class="ok-msg">' + t('noFlags') + '</p>') +
+          '<h3 style="margin:.6rem 0 .3rem">' + t('glossary') + '</h3><p class="muted" style="margin:0 0 .6rem;font-size:.88rem">' + t('glossaryHint') + '</p>' +
+          '<div class="card" style="margin:0 0 1rem">' + glossary.map(function(g, i) {
+            return '<div class="lbtn locrow"><span class="grow">🇺🇸 ' + escHtml(g.en) + ' → 🇲🇽 ' + escHtml(g.es) + (g.notes ? '<small>' + escHtml(g.notes) + '</small>' : '') + '</span>' +
+              '<button class="iconbtn" data-act="admin" data-fn="editTerm" data-arg="' + i + '">' + ICON.pencil + '</button><button class="iconbtn" style="color:var(--red)" data-act="admin" data-fn="deleteTerm" data-arg="' + i + '">' + ICON.trash + '</button></div>';
+          }).join('') +
+          '<input type="hidden" id="gOld"><div class="two" style="margin-top:.6rem"><div class="field"><label>🇺🇸 ' + t('english') + '</label><input id="gEn"></div><div class="field"><label>🇲🇽 ' + t('spanish') + '</label><input id="gEs"></div></div>' +
+          '<div class="field"><label>' + t('note') + '</label><input id="gNotes"></div><div id="glossMsg"></div><button class="btn block" id="glossSave" data-act="admin" data-fn="saveTerm">' + t('save') + '</button></div>';
+      };
+      server(function(r) { glossary = r.success ? r.terms : []; draw(); }, function() { glossary = []; draw(); }).getGlossaryJSON();
+      server(function(r) { flags = r.success ? r.flags : []; draw(); }, function() { flags = []; draw(); }).getFlagsJSON('Open');
+    }
+
+    // ── Admin: archive + export ─────────────────
+    function openArchive() {
+      var td = ymd(todayDate()), first = ymd(new Date(todayDate().getFullYear(), todayDate().getMonth(), 1));
+      adminSheet(t('archiveExport'), '<div class="card" style="margin:0 0 1rem"><div class="field"><label>' + t('archiveOlder') + '</label><input id="archDays" type="number" min="7" value="60"></div><div id="archMsg"></div>' +
+        '<button class="btn block" id="archBtn" data-act="admin" data-fn="archive">' + t('archiveBtn') + '</button></div>' +
+        '<div class="card" style="margin:0"><h3>' + t('exportCsv') + '</h3><div class="field"><select id="csvKind"><option value="tasks">' + t('csvTasks') + '</option><option value="time">' + t('csvTime') + '</option><option value="points">' + t('csvPoints') + '</option></select></div>' +
+        '<div class="two"><div class="field"><label>' + t('from') + '</label><input type="date" id="csvFrom" value="' + first + '"></div><div class="field"><label>' + t('to') + '</label><input type="date" id="csvTo" value="' + td + '"></div></div>' +
+        '<div id="csvMsg"></div><button class="btn block" id="csvBtn" data-act="admin" data-fn="exportCsv">' + t('download') + '</button></div>');
+    }
+    function downloadText(name, text) {
+      var blob = new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function() { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
+    }
+
+    // ── Admin: health check + backup ────────────
+    function openHealth() {
+      adminSheet(t('health'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        var orph = r.orphanComments + r.orphanPhotos + r.orphanSubtasks, ub = r.uploadedBy.reduce(function(s, x) { return s + x.count; }, 0);
+        var line = function(label, n, kind, sub) {
+          return '<div class="lbtn locrow"><span class="grow">' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span><b class="' + (n ? 'red' : 'green') + '">' + n + '</b>' +
+            (n ? '<button class="textbtn" data-act="admin" data-fn="fixHealth" data-arg="' + kind + '">' + t('fix') + '</button>' : '') + '</div>';
+        };
+        $('adminBody').innerHTML = '<div class="card" style="margin:0 0 1rem">' +
+          line(t('hBlank'), r.blankRows, 'blank') +
+          line(t('hDup'), r.duplicates.length, 'duplicates', r.duplicates.slice(0, 3).map(function(d) { return escHtml(d.title + ' · ' + d.assignee); }).join('<br>')) +
+          line(t('hMissing'), r.missingTranslations, 'translations') + line(t('hOrphans'), orph, 'orphans') +
+          line(t('hUploaded'), ub, 'uploadedBy', r.uploadedBy.map(function(x) { return escHtml(x.value + (x.suggest ? ' → ' + x.suggest : '')); }).join('<br>')) +
+          '</div><div id="healthMsg"></div><div class="card" style="margin:0"><p class="muted" style="margin:0 0 .8rem;font-size:.9rem">' + t('backupNote') + '</p>' +
+          '<button class="btn block" id="backupBtn" data-act="admin" data-fn="backup">' + t('backupNow') + '</button></div>';
+      }, function(m) { showMsg('adminBody', m); }).healthCheckJSON();
+    }
+
+    Object.assign(ADMIN, {
+      setPin: function() {
+        var name = $('pinMember').value, pin = $('pinNew').value.trim();
+        if (!name || !pin) { fieldError('pinNew', t('allRequired')); return; }
+        setBusy('setPinBtn', true);
+        server(function(r) {
+          setBusy('setPinBtn', false);
+          if (!r.success) { showMsg('pinAdminMsg', r.error || 'Error'); return; }
+          $('pinNew').value = ''; okMsg('pinAdminMsg', t('saved') + ': ' + name);
+        }, function(m) { setBusy('setPinBtn', false); showMsg('pinAdminMsg', m); }).setMemberPin(name, pin);
+      },
+      toggleAdmin: function() {
+        var name = $('pinMember').value, m = teamCache.filter(function(x) { return x.name === name; })[0]; if (!m) return;
+        setBusy('adminToggleBtn', true);
+        server(function(r) {
+          setBusy('adminToggleBtn', false);
+          if (!r.success) { showMsg('pinAdminMsg', r.error || 'Error'); return; }
+          loadAll(true); openTeam2();
+        }, function(e) { setBusy('adminToggleBtn', false); showMsg('pinAdminMsg', e); }).setMemberAdmin(name, !m.admin);
+      },
+      removeMember: function() {
+        var name = $('pinMember').value; if (!name) return;
+        openAsk(t('remove'), '<p class="ask-body">' + escHtml(t('removeQ', { name: name })) + '</p>', [
+          { label: t('remove'), cls: 'btn danger', fn: function() {
+            setBusy('askBtn0', true);
+            server(function(r) {
+              setBusy('askBtn0', false);
+              if (!r.success) { showMsg('askMsg', r.error || 'Error'); return; }
+              closeTopSheet(); loadLists(); openTeam2();
+            }, function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).removeTeamMember(name);
+          } },
+          { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+        ]);
+      },
+      saveGoal: function() {
+        setBusy('goalSave', true);
+        server(function(r) { setBusy('goalSave', false); if (!r.success) { showMsg('goalMsg', r.error || 'Error'); return; } openGoal(); },
+          function(m) { setBusy('goalSave', false); showMsg('goalMsg', m); }).setTeamGoal(S.goalMonth, $('gTasks').value, $('gPts').value, $('gOnTime').value, $('gReward').value.trim());
+      },
+      revoke: function(i) {
+        var e = pointsLog[+i]; if (!e) return;
+        openAsk(t('revoke'), '<p class="ask-body">' + escHtml(t('revokeQ', { n: e.Points, name: e.Name })) + '</p><div class="field"><label>' + t('reasonLabel') + '</label><textarea id="revReason"></textarea></div>', [
+          { label: t('revoke'), cls: 'btn danger', fn: function() {
+            var reason = $('revReason').value.trim(); if (!reason) { fieldError('revReason', t('reasonRequired')); return; }
+            setBusy('askBtn0', true);
+            server(function(r) { setBusy('askBtn0', false); if (!r.success) { showMsg('askMsg', r.error || 'Error'); return; } closeTopSheet(); openPointsLog(); },
+              function(m) { setBusy('askBtn0', false); showMsg('askMsg', m); }).revokePoints(e.ID, reason);
+          } },
+          { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+        ]);
+      },
+      editTerm: function(i) { var g = glossary[+i]; if (!g) return; $('gOld').value = g.en; $('gEn').value = g.en; $('gEs').value = g.es; $('gNotes').value = g.notes || ''; $('gEn').focus(); },
+      saveTerm: function() {
+        var en = $('gEn').value.trim(), es = $('gEs').value.trim();
+        if (!en) { fieldError('gEn', t('allRequired')); return; } if (!es) { fieldError('gEs', t('allRequired')); return; }
+        setBusy('glossSave', true);
+        server(function(r) { setBusy('glossSave', false); if (!r.success) { showMsg('glossMsg', r.error || 'Error'); return; } openTranslations(); },
+          function(m) { setBusy('glossSave', false); showMsg('glossMsg', m); }).saveGlossaryTerm($('gOld').value, en, es, $('gNotes').value.trim());
+      },
+      deleteTerm: function(i) {
+        var g = glossary[+i]; if (!g) return;
+        openAsk(t('del'), '<p class="ask-body">' + escHtml(g.en + ' → ' + g.es) + '</p>', [
+          { label: t('del'), cls: 'btn danger', fn: function() { server(function() { closeTopSheet(); openTranslations(); }).deleteGlossaryTerm(g.en); } },
+          { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+        ]);
+      },
+      closeFlag: function(i) { var f = flags[+i]; if (!f) return; server(function() { openTranslations(); }).resolveFlag(f['Flag ID']); },
+      archive: function() {
+        var n = Math.max(7, parseInt($('archDays').value, 10) || 60);
+        openAsk(t('archiveBtn'), '<p class="ask-body">' + escHtml(t('archiveQ', { n: n })) + '</p>', [
+          { label: t('archiveBtn'), cls: 'btn', fn: function() {
+            setBusy('askBtn0', true);
+            server(function(r) {
+              setBusy('askBtn0', false); closeTopSheet();
+              if (!r.success) { showMsg('archMsg', r.error || 'Error'); return; }
+              okMsg('archMsg', t('archivedN', { n: r.archived })); loadAll(false);
+            }, function(m) { setBusy('askBtn0', false); closeTopSheet(); showMsg('archMsg', m); }).archiveTasks(n);
+          } },
+          { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+        ]);
+      },
+      exportCsv: function() {
+        setBusy('csvBtn', true);
+        server(function(r) {
+          setBusy('csvBtn', false);
+          if (!r.success) { showMsg('csvMsg', r.error || 'Error'); return; }
+          downloadText(r.filename, r.csv); okMsg('csvMsg', t('exported', { n: r.count }));
+        }, function(m) { setBusy('csvBtn', false); showMsg('csvMsg', m); }).exportCSV($('csvKind').value, $('csvFrom').value, $('csvTo').value);
+      },
+      fixHealth: function(kind) {
+        server(function(r) { if (!r.success) { showToast(r.error || 'Error'); return; } showToast(t('fixedN', { n: r.fixed })); openHealth(); if (kind === 'blank' || kind === 'duplicates') loadAll(false); }).fixHealth(kind);
+      },
+      backup: function() {
+        setBusy('backupBtn', true);
+        server(function(r) { setBusy('backupBtn', false); if (!r.success) { showMsg('healthMsg', r.error || 'Error'); return; } okMsg('healthMsg', r.message); },
+          function(m) { setBusy('backupBtn', false); showMsg('healthMsg', m); }).runBackupNow();
+      },
+      deleteTemplate: function(i) {
+        var tp = (S.templates || [])[+i]; if (!tp) return;
+        openAsk(t('del'), '<p class="ask-body">' + escHtml(t('deleteTemplateQ', { name: tp.name })) + '</p>', [
+          { label: t('del'), cls: 'btn danger', fn: function() { server(function() { closeTopSheet(); openTemplates(); }).deleteTemplate(tp.id); } },
+          { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
+        ]);
+      }
+    });
+
+    // ── Quick-start (Spanish first), shown once to the crew; anyone can reopen it from Account ──
+    var TOUR = [['📋', 'tour1t', 'tour1'], ['🔴', 'tour2t', 'tour2'], ['📷', 'tour3t', 'tour3']], tourStep = 0;
+    function tourText(key) { return STR[key]; }
+    function showTour(step) {
+      tourStep = step || 0;
+      var s = TOUR[tourStep], last = tourStep === TOUR.length - 1, title = tourText(s[1]), body = tourText(s[2]);
+      $('tour').innerHTML = '<div class="tourcard"><div class="big">' + s[0] + '</div><h2>' + escHtml(title[1]) + '</h2><p>' + escHtml(body[1]) + '</p><p class="en">🇺🇸 ' + escHtml(title[0]) + ' — ' + escHtml(body[0]) + '</p>' +
+        '<div class="tourdots">' + TOUR.map(function(x, i) { return '<i class="' + (i === tourStep ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<button class="btn block" style="padding:1rem;font-size:1.1rem" data-act="tourNext">' + (last ? STR.gotIt[1] + ' / ' + STR.gotIt[0] : STR.next[1] + ' / ' + STR.next[0]) + '</button></div>';
+      $('tour').classList.add('on');
+    }
+    function tourNext() {
+      if (tourStep < TOUR.length - 1) { showTour(tourStep + 1); return; }
+      $('tour').classList.remove('on'); lsSet('ssl_tour_done:' + getUserName(), '1');
+    }
+    function maybeShowTour() { if (getUserName() && !isAdmin() && !lsGet('ssl_tour_done:' + getUserName(), '')) showTour(0); }
+
+    // ── Sign-in: tap your name, then the PIN on a big keypad ──
+    var SIGN = { name: '', pin: '', names: lsJSON('ssl_names', []) };
+    function renderSignIn(msg) {
+      var body;
+      if (!SIGN.name && SIGN.names.length) {
+        body = '<h2>' + escHtml(STR.whoAreYou[0]) + '</h2><p>' + escHtml(STR.whoAreYou[1]) + '</p><div class="who">' +
+          SIGN.names.map(function(n, i) { return '<button data-act="signName" data-arg="' + i + '">' + avatar(n) + escHtml(n) + '</button>'; }).join('') + '</div>';
+      } else {
+        var dots = '';
+        for (var i = 0; i < Math.max(4, SIGN.pin.length); i++) dots += '<i class="' + (i < SIGN.pin.length ? 'on' : '') + '"></i>';
+        var keys = ['1','2','3','4','5','6','7','8','9','del','0','ok'];
+        body = (SIGN.name ? '<h2 id="signName">' + escHtml(SIGN.name) + '</h2>' : '') + '<p>' + escHtml(STR.enterPin[0]) + ' / ' + escHtml(STR.enterPin[1]) + '</p>' +
+          '<div class="pindots" id="pinDots">' + dots + '</div><div class="keypad">' + keys.map(function(k) {
+            if (k === 'del') return '<button class="del" data-act="pinKey" data-arg="del" aria-label="Delete">⌫</button>';
+            if (k === 'ok') return '<button class="ok" id="pinBtn" data-act="pinKey" data-arg="ok" aria-label="Sign in">✓</button>';
+            return '<button data-act="pinKey" data-arg="' + k + '">' + k + '</button>';
+          }).join('') + '</div>' +
+          (SIGN.names.length ? '<button class="linkish" data-act="signName" data-arg="">' + escHtml(STR.notYou[0] + ' / ' + STR.notYou[1]) + '</button>' : '');
+      }
+      $('signinBody').innerHTML = body + '<div id="pinMsg">' + (msg ? '<div class="error-msg">' + escHtml(msg) + '</div>' : '') + '</div>' +
+        '<div class="forgot">' + escHtml(STR.forgotPin[0]) + '<br>' + escHtml(STR.forgotPin[1]) + '</div>';
+    }
+    function loadSignInNames() {
+      callApi('getSignInNames', [], function(result) {
+        var names = []; try { names = JSON.parse(result); } catch(e) {}
+        if (!Array.isArray(names) || !names.length) return;
+        var changed = JSON.stringify(names) !== JSON.stringify(SIGN.names);
+        SIGN.names = names; lsSet('ssl_names', JSON.stringify(names));
+        if (changed && $('signin').classList.contains('on') && !SIGN.pin) renderSignIn();
+      }, function() {}, '-');
+    }
+    function signName(i) {
+      SIGN.name = i === '' || i === null ? '' : (SIGN.names[+i] || ''); SIGN.pin = '';
+      if (SIGN.name) lsSet('ssl_last_name', SIGN.name);
+      renderSignIn();
+    }
+    function pinKey(k) {
+      if (k === 'ok') { submitPin(); return; }
+      if (k === 'del') SIGN.pin = SIGN.pin.slice(0, -1);
+      else if (SIGN.pin.length < 8) SIGN.pin += k;
+      var msgEl = $('pinMsg'); if (msgEl) msgEl.innerHTML = '';
+      var dots = '';
+      for (var i = 0; i < Math.max(4, SIGN.pin.length); i++) dots += '<i class="' + (i < SIGN.pin.length ? 'on' : '') + '"></i>';
+      if ($('pinDots')) $('pinDots').innerHTML = dots;
+    }
+    document.addEventListener('keydown', function(e) {
+      if (!$('signin').classList.contains('on') || !$('pinDots')) return;
+      if (/^[0-9]$/.test(e.key)) { pinKey(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { pinKey('del'); e.preventDefault(); }
+      else if (e.key === 'Enter') { submitPin(); e.preventDefault(); }
+    });
+
+    // ── Double-tap guard: the same button twice within half a second counts once ──
+    var lastTap = { key: '', at: 0 };
+    function tapAllowed(el) {
+      var key = (el.getAttribute('data-act') || '') + '|' + (el.getAttribute('data-arg') || '') + '|' + (el.getAttribute('data-fn') || '');
+      var now = Date.now();
+      // Only buttons that save something; taps that just move around the app are never held back
+      if (!/^(postComment|saveForm|chip|workStatus|claim|completeTask|reopenTask|askBtn|admin|wtCreate|addSub|toggleSub|menu\w+|pushEnable|pushTest|confirmDelete|saveGps|signName)\|/.test(key)) return true;
+      if (key === lastTap.key && now - lastTap.at < 500) return false;
+      lastTap = { key: key, at: now };
+      return true;
+    }
+
+    Object.assign(ACT, {
+      signName: signName, pinKey: pinKey,
+      hideBanner: function(sig) { lsSet('ssl_banner_x:' + getUserName(), sig); renderHome(); },
+      markAllSeen: function() { S.tasks.forEach(function(x) { if (newState(x)) seenState().tasks[x['Task ID']] = taskStamp(x); }); saveSeen(); renderAll(); },
+      openMyPoints: openMyPoints,
+      workStatus: setWorkStatus, claim: claimTask, openHours: openHours,
+      toggleHist: function() { S.histOpen = !S.histOpen; renderTaskSheet(); },
+      toggleOrig: function(i) { var x = TR[+i]; if (!x) return; S.showOrig[x.key] = !S.showOrig[x.key]; renderTaskSheet(); },
+      reportTr: reportTr, editTr: editTr, chip: postChip,
+      menuTemplate: function() { closeMenu(); saveAsTemplate(); },
+      menuRestore: function() {
+        closeMenu(); var id = S.taskId;
+        server(function(r) { if (!r.success) { showToast(r.error || 'Error'); return; } delete S.archived[id]; closeTopSheet(); showToast(t('restored2')); loadAll(false); }).restoreTask(id);
+      },
+      openViewPicker: openViewPicker, week: function(n) { S.weekOffset = n === '0' ? 0 : S.weekOffset + (+n); renderTasks(); },
+      openWalkthrough: openWalkthrough, wtAdd: wtAdd, wtCreate: wtCreate,
+      wtRemove: function(i) { WT.items.splice(+i, 1); renderWalkthrough(); },
+      searchArch: function() { lsSet('ssl_search_arch', lsGet('ssl_search_arch', '') === '1' ? '' : '1'); lastRemoteQ = ''; S.archHits = []; remoteSearch(); renderSearchResults(); },
+      openDashboard: openDashboard, openGoal: function() { openGoal(); }, goalMonth: function(m) { openGoal(m); }, openPointsLog: openPointsLog,
+      openTranslations: openTranslations, openArchive: openArchive, openHealth: openHealth, openTemplates: openTemplates,
+      openTour: function() { showTour(0); }, tourNext: tourNext
     });
 
     // ═══════════════════════════════════════════
