@@ -161,6 +161,17 @@
     .seg { display:flex; background:var(--surface2); border-radius:.65rem; padding:.2rem; gap:.2rem; }
     .seg button { flex:1; border:0; background:none; color:var(--text); padding:.55rem .3rem; border-radius:.5rem; font-size:.94rem; }
     .seg button.on { background:var(--seg-on); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+    .pushcard p { margin:.2rem 0 .8rem; }
+    .pushcard ol { margin:.2rem 0 .8rem; padding-left:1.3rem; }
+    .pushcard ol li { margin:.35rem 0; }
+    .pushcard .btn + .btn { margin-top:.6rem; }
+    .pushon { color:var(--green-text); font-weight:700; font-size:1.05rem; margin:.1rem 0 .8rem; }
+    .pushnag { display:flex; align-items:center; gap:.6rem; }
+    .pushnag .grow { flex:1; min-width:0; font-weight:600; }
+    .pushnag .iconbtn { width:2rem; height:2rem; color:var(--muted); }
+    .lbtn.pushrow .grow { white-space:normal; overflow-wrap:anywhere; }
+    .pushrow .grow small { display:block; color:var(--muted); font-size:.82rem; }
+    .pushrow .red small { color:var(--red); }
     .signout { display:block; width:calc(100% - 2rem); margin:0 1rem 1rem; padding:.85rem; border-radius:.8rem; border:1px solid var(--border); background:var(--surface); color:var(--red); font-size:1.02rem; font-weight:600; }
 
     /* ── SHEETS ────────────────────────────────── */
@@ -392,7 +403,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-11-26.1';
+    var BUILD = 'BUILD_ID:2026-12-03.1';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -400,7 +411,8 @@
       'changeDeletePassword','auditOrphansJSON','deleteOrphansJSON',
       'getTeamAdminJSON','setMemberLanguage','getLoginLogJSON',
       'getSubtasksJSON','addSubtask','updateSubtask','deleteSubtask','toggleSubtask',
-      'getActivityJSON','markActivitySeen','getBootJSON','getTaskDetailsJSON','getPlacesJSON','setLocationMap'];
+      'getActivityJSON','markActivitySeen','getBootJSON','getTaskDetailsJSON','getPlacesJSON','setLocationMap',
+      'savePushDevice','removePushDevice','sendTestPush','sendTestPushTo','getPushStatusJSON'];
 
     // Short device label for the login log, e.g. "iPhone - Safari (Home Screen)"
     function deviceLabel() {
@@ -423,7 +435,8 @@
     // automatically, because the first try may have gone through.
     var READ_FNS = { signIn: 1, whoAmI: 1, getTasksJSON: 1, getLocationsJSON: 1, getTeamJSON: 1, getCommentsJSON: 1, getPhotosJSON: 1,
       getSubtasksJSON: 1, getActivityJSON: 1, markActivitySeen: 1, getTeamAdminJSON: 1, getLoginLogJSON: 1,
-      getBootJSON: 1, getTaskDetailsJSON: 1, getPlacesJSON: 1, completeTask: 1, reopenTask: 1, toggleSubtask: 1 };
+      getBootJSON: 1, getTaskDetailsJSON: 1, getPlacesJSON: 1, completeTask: 1, reopenTask: 1, toggleSubtask: 1,
+      savePushDevice: 1, getPushStatusJSON: 1 };
     var READ_TIMEOUT_MS = 15000, READ_RETRIES = 2;
     var apiQueue = [], apiBusy = false;
     function callApi(fn, args, onOk, onFail, pinOverride) {
@@ -662,7 +675,24 @@
       skipNote: ['{n} open subtask(s) will be marked Skipped.', '{n} subtarea(s) pendiente(s) se marcarán como Omitidas.'],
       skipped: ['Skipped', 'Omitida'], allSubsDoneQ: ['All subtasks are done. Mark this task complete?', 'Todas las subtareas están listas. ¿Marcar esta tarea como completa?'],
       notYet: ['Not yet', 'Todavía no'], subNote: ['Comment or photo on this subtask', 'Comentario o foto en esta subtarea'],
-      aboutSub: ['About: {text}', 'Sobre: {text}']
+      aboutSub: ['About: {text}', 'Sobre: {text}'],
+      notifications: ['Notifications', 'Notificaciones'], pushTurnOn: ['Turn on notifications', 'Activar notificaciones'],
+      pushWhy: ['Get a notification on this phone when you get a task or someone comments on yours.', 'Reciba una notificación en este teléfono cuando le asignen una tarea o comenten en la suya.'],
+      pushAllow: ['When your phone asks, tap Allow.', 'Cuando el teléfono pregunte, toque Permitir.'],
+      pushOn: ['✓ On for this phone', '✓ Activadas en este teléfono'], pushTest: ['Send me a test', 'Enviarme una prueba'],
+      pushOff: ['Turn off on this phone', 'Desactivar en este teléfono'], pushTestSent: ['Test sent. It should arrive in a few seconds.', 'Prueba enviada. Debe llegar en unos segundos.'],
+      pushInstallTitle: ['To get notifications on iPhone:', 'Para recibir notificaciones en iPhone:'],
+      pushStep1: ['Open this page in Safari.', 'Abra esta página en Safari.'],
+      pushStep2: ['Tap the Share button, then Add to Home Screen.', 'Toque el botón Compartir y luego Agregar a pantalla de inicio.'],
+      pushStep3: ['Open SSG Tasks from the new icon and sign in.', 'Abra SSG Tasks desde el nuevo ícono e inicie sesión.'],
+      pushStep4: ['Come back here and tap Turn on notifications.', 'Vuelva aquí y toque Activar notificaciones.'],
+      pushBlocked: ['Notifications are blocked for this app. iPhone: Settings → Notifications → SSG Tasks → Allow Notifications. Android: hold the app icon → App info → Notifications.', 'Las notificaciones están bloqueadas. iPhone: Ajustes → Notificaciones → SSG Tasks → Permitir notificaciones. Android: mantenga presionado el ícono → Información de la app → Notificaciones.'],
+      pushUnsupported: ['This phone or browser can\'t receive notifications. On iPhone, update to iOS 16.4 or later.', 'Este teléfono o navegador no puede recibir notificaciones. En iPhone, actualice a iOS 16.4 o posterior.'],
+      pushNotReady: ['Notifications are not set up on the server yet.', 'Las notificaciones aún no están configuradas en el servidor.'],
+      pushFailed: ['Could not turn on notifications: {msg}', 'No se pudieron activar las notificaciones: {msg}'],
+      pushNag: ['Turn on notifications', 'Active las notificaciones'],
+      pushNone: ['Not turned on', 'No activadas'], pushPhones: ['{n} phones · last opened {when}', '{n} teléfonos · abierto {when}'], pushPhone1: ['1 phone · last opened {when}', '1 teléfono · abierto {when}'],
+      sendTest: ['Send test', 'Enviar prueba'], pushQuiet: ['Quiet hours 7 PM–6 AM. Weekends: Urgent only.', 'Silencio de 7 PM a 6 AM. Fines de semana: solo urgentes.']
     };
 
     // Shown in both languages no matter the language setting (approved wording)
@@ -767,6 +797,7 @@
       search: { mode: '', arg: '', label: '' },
       taskId: null, subtasks: [], photos: [], comments: [], detailLoaded: false, fromCache: false,
       places: {},   // location name -> {lat, lng} or {url}: map spots an admin has set for locations
+      vapidKey: '',  // public push key from the server ('' = notifications not set up yet)
       admins: [],   // names of admins (sent to admins only): used for Private and to leave admin tasks out of stats
       commentSub: '',  // subtask the next comment / photo is about ('' = the task itself)
       pending: {}   // task id -> {done}: complete / reopen taps the server hasn't confirmed yet
@@ -807,8 +838,9 @@
       lsSet('ssl_lang_applied', key);
     }
     function showSignIn(msg) {
-      ['ssl_pin','ssl_user','ssl_admin','ssl_lang_applied','ssl_signed_at','ssl_cache'].forEach(lsDel);
-      S.tasks = []; S.team = []; S.locations = []; S.admins = []; S.loaded = false; S.loadError = ''; S.fromCache = false;
+      ['ssl_pin','ssl_user','ssl_admin','ssl_lang_applied','ssl_signed_at','ssl_cache','ssl_push_nag'].forEach(lsDel);
+      pushChecked = false;
+      S.tasks = []; S.team = []; S.locations = []; S.admins = []; S.vapidKey = ''; S.loaded = false; S.loadError = ''; S.fromCache = false;
       // Forget the previous person's Activity state so the next person starts fresh
       S.activity = []; S.seen = ''; S.viewSeen = null; S.activityLoaded = false;
       $('pinInput').value = '';
@@ -832,7 +864,12 @@
         showMsg('pinMsg', err.message);
       }, pin);
     }
-    function signOut(msg) { callApi('signOut', [], null, null); showSignIn(msg || ''); }
+    // keepPush: the automatic 18-hour sign-out keeps this phone's notifications on, so the 6 AM summary
+    // still arrives. Tapping Sign out turns them off for this phone.
+    function signOut(msg, keepPush) {
+      if (!keepPush) pushForget();
+      callApi('signOut', [], null, null); showSignIn(msg || '');
+    }
     // Everyone is signed out 18 hours after signing in. Checked when the app opens, when it comes
     // back to the screen, and every 2 minutes while it's open.
     var SESSION_MS = 18 * 60 * 60 * 1000;
@@ -843,7 +880,7 @@
       if (Date.now() - at < SESSION_MS) return false;
       if (sheetStack.length) closeSheets(sheetStack.length);
       closeMenu();
-      signOut(t('sessionExpired'));
+      signOut(t('sessionExpired'), true);
       return true;
     }
 
@@ -856,13 +893,14 @@
     }
     // A copy of the last-loaded tasks and lists is kept on this device, so the app can show them the
     // instant it opens and then refresh. It's erased on sign-out.
-    function saveCache() { lsSet('ssl_cache', JSON.stringify({ tasks: S.tasks, team: S.team, locations: S.locations, places: S.places, admins: S.admins })); }
+    function saveCache() { lsSet('ssl_cache', JSON.stringify({ tasks: S.tasks, team: S.team, locations: S.locations, places: S.places, admins: S.admins, vapidKey: S.vapidKey })); }
     function restoreCache() {
       var c = lsJSON('ssl_cache', null);
       if (!c || !Array.isArray(c.tasks)) return;
       S.tasks = c.tasks; S.team = Array.isArray(c.team) ? c.team : []; S.locations = Array.isArray(c.locations) ? c.locations : [];
       S.places = c.places && typeof c.places === 'object' ? c.places : {};
       S.admins = Array.isArray(c.admins) ? c.admins : [];
+      S.vapidKey = typeof c.vapidKey === 'string' ? c.vapidKey : '';
       S.loaded = true; S.fromCache = true;
     }
     function applyTasks(tasks) {
@@ -906,7 +944,9 @@
       if (!S.loaded && S.loadError) { S.loadError = ''; renderLists(); }  // back to "Loading..." while it tries again
       server(function(r) {
         if (!r.success) { loadFailed(r.error || 'Error'); return; }
+        if (typeof r.vapidKey === 'string' && r.vapidKey !== S.vapidKey) { S.vapidKey = r.vapidKey; saveCache(); if (S.tab === 'account') renderAccount(); }
         applyTasks(r.tasks);
+        pushRefresh();
         if (withLists) applyLists(r.team, r.locations, r.places, r.admins);
         renderLists();
         applyActivity(r.activity);
@@ -1184,6 +1224,10 @@
         '<button class="tile' + (g.overdue.length ? ' red' : '') + '" data-act="goSection" data-arg="overdue"><b>' + g.overdue.length + '</b><span>' + t('overdue') + '</span></button>' +
         '<button class="tile green" data-act="goSection" data-arg="today"><b>' + g.today.length + '</b><span>' + t('dueToday') + '</span></button>' +
         '<button class="tile" data-act="goSection" data-arg="week"><b>' + g.week.length + '</b><span>' + t('thisWeek') + '</span></button></div></div>';
+      var ps = pushState();
+      if ((ps === 'default' || ps === 'needs-install' || ps === 'register') && lsGet('ssl_push_nag', '') !== 'off') {
+        html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
+      }
       // Recents: tasks opened on this device
       var rec = lsJSON('ssl_recents', []).map(taskById).filter(Boolean).slice(0, 6);
       html += '<div class="card"><h3>' + t('recents') + '</h3>' + (rec.length ? rec.map(function(task) {
@@ -1316,6 +1360,7 @@
     function renderAccount() {
       var name = getUserName(), admin = isAdmin();
       var html = '<div class="profile">' + avatar(name, 'lg') + '<h2>' + escHtml(name) + '</h2><p>' + (admin ? t('admin') : t('teamMember')) + '</p></div>';
+      html += pushCardHtml();
       html += '<div class="card"><h3>' + t('settings') + '</h3>' +
         '<div class="setlabel">' + t('language') + '</div>' + seg('setLang', [['en','English'],['blend',t('blend')],['es','Español']], getLang()) +
         (getLang() === 'blend' ? '<div class="setlabel">' + t('showFirst') + '</div>' + seg('setPref', [['en','English'],['es','Español']], getPrefLang()) : '') +
@@ -1324,7 +1369,7 @@
       if (admin) {
         var ab = function(act, label) { return '<button class="lbtn" data-act="' + act + '"><span class="grow">' + label + '</span><span class="chev">' + ICON.chev + '</span></button>'; };
         html += '<div class="card"><h3>' + t('adminTools') + '</h3>' + ab('openTeam', t('teamMembers')) + ab('openLocations', t('locations')) + ab('openLoginLog', t('loginLog')) +
-          ab('openStats', t('stats')) + ab('openPassword', t('changePw')) + ab('openAudit', t('audit')) + '</div>';
+          ab('openStats', t('stats')) + ab('openPushStatus', t('notifications')) + ab('openPassword', t('changePw')) + ab('openAudit', t('audit')) + '</div>';
       }
       html += '<button class="signout" data-act="signOut">' + t('signOut') + '</button>';
       $('view-account').innerHTML = html;
@@ -1953,6 +1998,127 @@
     }
 
     // ═══════════════════════════════════════════
+    // PUSH NOTIFICATIONS (same method as ChoreTrek: web push to the Home Screen app, sw.js shows them)
+    // ═══════════════════════════════════════════
+    // On iPhone, notifications only work in the app opened from the Home Screen icon (iOS 16.4+), and
+    // permission can only be asked for from a tap.
+    function isIOSDevice() { var ua = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
+    function isStandaloneApp() { return !!(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); }
+    // not-configured | needs-install | unsupported | default | denied | register (allowed, but this phone isn't saved) | on
+    function pushState() {
+      if (!S.vapidKey) return 'not-configured';
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return isIOSDevice() && !isStandaloneApp() ? 'needs-install' : 'unsupported';
+      if (Notification.permission === 'denied') return 'denied';
+      if (Notification.permission !== 'granted') return 'default';
+      return lsGet('ssl_push_ep', '') && lsGet('ssl_push_key', '') === S.vapidKey ? 'on' : 'register';
+    }
+    function pushKeyBytes(b64url) {
+      var pad = b64url.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64url.length + 3) % 4);
+      return Uint8Array.from(atob(pad), function(c) { return c.charCodeAt(0); });
+    }
+    // Subscribes this phone (a new push key from the server replaces the old subscription) and saves it
+    function pushSubscribe() {
+      var key = S.vapidKey;
+      return navigator.serviceWorker.register('sw.js', { scope: './' }).then(function() { return navigator.serviceWorker.ready; }).then(function(reg) {
+        return reg.pushManager.getSubscription().then(function(sub) {
+          if (sub && lsGet('ssl_push_key', '') && lsGet('ssl_push_key', '') !== key) return sub.unsubscribe().then(function() { return null; });
+          return sub;
+        }).then(function(sub) {
+          return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes(key) });
+        });
+      }).then(function(sub) {
+        var j = sub.toJSON();
+        return new Promise(function(resolve, reject) {
+          server(function(r) {
+            if (!r.success) { reject(new Error(r.error || 'Error')); return; }
+            lsSet('ssl_push_ep', j.endpoint); lsSet('ssl_push_key', key); resolve(j.endpoint);
+          }, function(m) { reject(new Error(m)); }).savePushDevice(j.endpoint, j.keys.p256dh, j.keys.auth, deviceLabel());
+        });
+      });
+    }
+    // On each refresh with permission already given: keep this phone's registration current. Never asks.
+    var pushChecked = false;
+    function pushRefresh() {
+      if (pushChecked) return;
+      var st = pushState();
+      if (st !== 'on' && st !== 'register') return;
+      pushChecked = true;
+      pushSubscribe().then(function() { if (S.tab === 'account') renderAccount(); }, function() {});
+    }
+    // Must run straight from the tap (Safari only allows asking then)
+    function pushEnable() {
+      var st = pushState();
+      if (st !== 'default' && st !== 'register') { renderAccount(); return; }
+      setBusy('pushBtn', true);
+      var ask = st === 'register' ? Promise.resolve('granted') : Promise.resolve(Notification.requestPermission());
+      ask.then(function(perm) {
+        if (perm !== 'granted') { renderAccount(); return; }
+        return pushSubscribe().then(function() { renderAccount(); if (S.tab === 'home') renderHome(); });
+      }).catch(function(e) {
+        renderAccount();
+        showMsg('pushMsg', t('pushFailed', { msg: e && e.message ? e.message : String(e) }));
+      });
+    }
+    // Turn off on this phone / Sign out: forget the subscription here and on the server
+    function pushForget() {
+      var ep = lsGet('ssl_push_ep', '');
+      if (ep && getPin()) callApi('removePushDevice', [ep], null, null);
+      lsDel('ssl_push_ep'); lsDel('ssl_push_key'); pushChecked = false;
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function(reg) {
+          return reg && reg.pushManager ? reg.pushManager.getSubscription() : null;
+        }).then(function(sub) { if (sub) return sub.unsubscribe(); }).catch(function() {});
+      }
+    }
+    function pushTest() {
+      setBusy('pushTestBtn', true);
+      server(function(r) {
+        setBusy('pushTestBtn', false);
+        if (r.success) okMsg('pushMsg', t('pushTestSent')); else showMsg('pushMsg', r.error || 'Error');
+      }, function(m) { setBusy('pushTestBtn', false); showMsg('pushMsg', m); }).sendTestPush();
+    }
+    function pushCardHtml() {
+      var st = pushState(), body = '';
+      if (st === 'not-configured') { if (!isAdmin()) return ''; body = '<p class="muted">' + t('pushNotReady') + '</p>'; }
+      else if (st === 'unsupported') body = '<p class="muted">' + t('pushUnsupported') + '</p>';
+      else if (st === 'needs-install') body = '<p><b>' + t('pushInstallTitle') + '</b></p><ol><li>' + t('pushStep1') + '</li><li>' + t('pushStep2') + '</li><li>' + t('pushStep3') + '</li><li>' + t('pushStep4') + '</li></ol>';
+      else if (st === 'denied') body = '<p>' + t('pushBlocked') + '</p>';
+      else if (st === 'on') body = '<div class="pushon">' + t('pushOn') + '</div><p class="muted">' + t('pushQuiet') + '</p>' +
+        '<button class="btn block" id="pushTestBtn" data-act="pushTest">' + t('pushTest') + '</button><button class="btn ghost block" data-act="pushOff">' + t('pushOff') + '</button>';
+      else body = '<p>' + t('pushWhy') + '</p><button class="btn block" id="pushBtn" data-act="pushEnable" style="padding:1rem">🔔 ' + t('pushTurnOn') + '</button><p class="muted" style="margin:.6rem 0 0">' + t('pushAllow') + '</p>';
+      return '<div class="card pushcard" id="pushCard"><h3>' + t('notifications') + '</h3>' + body + '<div id="pushMsg"></div></div>';
+    }
+    // Tapped notification while the app is open: go to that task
+    function openFromPush(url) {
+      var m = /[?&]task=([^&#]+)/.exec(url || '');
+      var go = function() {
+        if (sheetStack.length) closeSheets(sheetStack.length);
+        if (!m) { switchTab('home'); return; }
+        var id = decodeURIComponent(m[1]);
+        setTimeout(function() { if (taskById(id)) openTask(id); }, sheetStack.length ? 0 : 350);
+      };
+      if (!getPin()) return;
+      loadAll(false, go);
+    }
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'navigate') openFromPush(e.data.url);
+    });
+    // Admin: who has notifications on
+    function openPushStatus() {
+      adminSheet(t('notifications'), '<div class="loading">' + t('loading') + '</div>');
+      server(function(r) {
+        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
+        $('adminBody').innerHTML = (r.configured ? '' : '<div class="error-msg">' + t('pushNotReady') + '</div>') +
+          '<p class="muted" style="margin-top:0">' + t('pushQuiet') + '</p><div class="card" style="margin:0 0 1rem">' + r.members.map(function(m) {
+            var on = m.devices.length > 0;
+            return '<div class="lbtn pushrow">' + avatar(m.name, 'sm') + '<span class="grow' + (on ? '' : ' red') + '">' + escHtml(m.name) +
+              '<small>' + (on ? escHtml(t(m.devices.length === 1 ? 'pushPhone1' : 'pushPhones', { n: m.devices.length, when: stampLabel(m.lastSeen) })) : t('pushNone')) + '</small></span>' +
+              (on ? '<button class="textbtn" data-act="admin" data-fn="pushTestTo" data-arg="' + escHtml(m.name) + '">' + t('sendTest') + '</button>' : '') + '</div>';
+          }).join('') + '</div><div id="pushAdminMsg"></div>';
+      }, function(m) { showMsg('adminBody', m); }).getPushStatusJSON();
+    }
+
+    // ═══════════════════════════════════════════
     // ADMIN SCREENS
     // ═══════════════════════════════════════════
     function adminSheet(title, body) {
@@ -1990,6 +2156,10 @@
       $('langSetting').value = m.lang || ''; $('primarySetting').value = m.primary || ''; $('langMsg').innerHTML = '';
     }
     var ADMIN = {
+      pushTestTo: function(name) {
+        server(function(r) { if (r.success) okMsg('pushAdminMsg', t('pushTestSent') + ' (' + name + ')'); else showMsg('pushAdminMsg', r.error || 'Error'); },
+          function(m) { showMsg('pushAdminMsg', m); }).sendTestPushTo(name);
+      },
       addMember: function() {
         var n = $('newMember').value.trim(); if (!n) return;
         server(function(r) { if (!r.success) { showToast(r.error || 'Error'); return; } loadLists(); openTeam(); }).addTeamMember(n);
@@ -2178,7 +2348,7 @@
     // CLICK HANDLING (one listener; elements say what to do with data-act / data-arg)
     // ═══════════════════════════════════════════
     var ACT = {
-      signIn: submitPin, signOut: signOut,
+      signIn: submitPin, signOut: function() { signOut(''); },
       // Tapping Tasks in the tab bar always shows the full, unfiltered list
       tab: function(tab) {
         if (tab === 'tasks' && filterCount()) { resetFilters(); if (S.tab === 'tasks') { renderFloatbar(); renderTasks(); } }
@@ -2206,6 +2376,10 @@
       setTheme: function(v) { lsSet('ssl_theme', v); applyTheme(); renderAccount(); },
       setSize: function(v) { lsSet('ssl_fs', v); applyFontSize(); renderAccount(); },
       openTeam: openTeam, openLocations: openLocations, openLoginLog: openLoginLog, openPassword: openPassword, openAudit: openAudit, openStats: openStats,
+      openPushStatus: openPushStatus, pushEnable: pushEnable, pushTest: pushTest,
+      pushOff: function() { pushForget(); renderAccount(); },
+      goPush: function() { switchTab('account'); setTimeout(function() { var c = $('pushCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); },
+      hidePushNag: function() { lsSet('ssl_push_nag', 'off'); renderHome(); },
       admin: function(arg, el) { ADMIN[el.getAttribute('data-fn')](arg); },
       pickAssignee: function() {
         var me = getUserName();
