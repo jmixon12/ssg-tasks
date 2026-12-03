@@ -1,0 +1,10 @@
+{
+  // Soundslinger Tasks push sender. Deploy with: node setup.mjs (first time) or npx wrangler@4 deploy
+  "name": "ssg-tasks-push",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "VAPID_SUBJECT": "mailto:jd@soundslinger.com"
+  }
+}
