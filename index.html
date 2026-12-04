@@ -509,7 +509,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-03.2';
+    var BUILD = 'BUILD_ID:2026-12-03.3';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -3262,14 +3262,16 @@
       server(function(r) {
         if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
         var tg = r.target || {}, a = r.actual, pr = r.progress;
+        // Only the targets that are set are shown (a goal can be on-time % alone)
         var bar = function(label, actual, goal, p, suffix) {
+          if (!Number(goal)) return '';
           return '<div class="kv" style="border:0;padding-bottom:0"><span>' + label + '</span><b>' + (actual === null ? '—' : actual + (suffix || '')) + (goal ? ' / ' + goal + (suffix || '') : '') + '</b></div><div class="bar"><i style="width:' + (p || 0) + '%"></i></div>';
         };
         var d = parseLocalDate(S.goalMonth + '-01'), prev = monthStr(new Date(d.getFullYear(), d.getMonth() - 1, 1)), next = monthStr(new Date(d.getFullYear(), d.getMonth() + 1, 1));
         $('adminBody').innerHTML = '<div class="weeknav" style="padding:0 0 .6rem"><button class="pillbtn" data-act="goalMonth" data-arg="' + prev + '">' + ICON.back + '</button><b>' + escHtml(monthLabel(S.goalMonth)) + '</b><button class="pillbtn" data-act="goalMonth" data-arg="' + next + '">' + ICON.chev + '</button></div>' +
           '<div class="card" style="margin:0 0 1rem">' + (r.met ? '<div class="pushon">' + t('goalMet') + '</div>' : '') +
           bar(t('goalTasks'), a.tasks, tg.tasks, pr[0]) + bar(t('goalPts'), a.points, tg.points, pr[1]) + bar(t('goalOnTime'), a.ontime, tg.ontime, pr[2], '%') +
-          '<div class="kv"><span>' + t('overall') + '</span><b>' + (r.overall === null ? '—' : r.overall + '%') + '</b></div>' + (tg.reward ? '<div class="kv"><span>' + t('reward') + '</span><b>' + escHtml(tg.reward) + '</b></div>' : '') +
+          (pr.filter(function(x) { return x !== null; }).length > 1 ? '<div class="kv"><span>' + t('overall') + '</span><b>' + (r.overall === null ? '—' : r.overall + '%') + '</b></div>' : '') + (tg.reward ? '<div class="kv"><span>' + t('reward') + '</span><b>' + escHtml(tg.reward) + '</b></div>' : '') +
           '<p class="muted" style="font-size:.8rem;margin:.5rem 0 0">' + t('goalHidden') + '</p></div>' +
           '<div class="card" style="margin:0 0 1rem"><h3>' + t('setTargets') + '</h3><div class="two"><div class="field"><label>' + t('goalTasks') + '</label><input id="gTasks" type="number" min="0" value="' + escHtml(tg.tasks || '') + '"></div>' +
           '<div class="field"><label>' + t('goalPts') + '</label><input id="gPts" type="number" min="0" value="' + escHtml(tg.points || '') + '"></div></div>' +
