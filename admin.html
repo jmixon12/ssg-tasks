@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BUILD_ID:2026-12-04.1  (bump with every release; the app reloads itself when this changes) -->
+  <title>SSG Admin</title>
+  <meta name="apple-mobile-web-app-title" content="SSG Admin">
+  <meta name="theme-color" content="#16171a">
+  <link rel="apple-touch-icon" sizes="180x180" href="ssg-admin-icon-180.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="ssg-admin-icon-512.png">
+  <link rel="manifest" href="admin.webmanifest">
+  <script>
+    // Set the theme before anything paints, so a dark Mac doesn't flash white
+    (function() {
+      var t = 'auto';
+      try { t = localStorage.getItem('ssa_theme') || 'auto'; } catch (e) {}
+      if (t === 'auto') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="admin.css?v=2026-12-04.1">
+</head>
+<body>
+  <!-- Sign in -->
+  <div class="signin" id="signin" hidden>
+    <form class="signin-card" id="signinForm">
+      <img src="logo.png" alt="Soundslinger" class="signin-logo">
+      <h1>Admin</h1>
+      <p>Enter your PIN</p>
+      <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN" autofocus>
+      <button type="submit" class="btn primary" id="pinBtn">Sign in</button>
+      <div id="pinMsg" class="msg" role="alert"></div>
+    </form>
+  </div>
+
+  <div class="shell" id="shell" hidden>
+    <nav class="sidebar" aria-label="Main">
+      <div class="brand"><img src="logo.png" alt="Soundslinger"><span>ADMIN</span></div>
+      <button type="button" class="nav" data-view="tasks"><span class="ico" data-icon="list"></span>Tasks<kbd>1</kbd></button>
+      <button type="button" class="nav" data-view="calendar"><span class="ico" data-icon="cal"></span>Calendar<kbd>2</kbd></button>
+      <button type="button" class="nav" data-view="board"><span class="ico" data-icon="board"></span>Board<kbd>3</kbd></button>
+      <button type="button" class="nav" data-view="reports"><span class="ico" data-icon="chart"></span>Reports<kbd>4</kbd></button>
+      <div class="side-spacer"></div>
+      <a class="nav sub" href="./" target="_blank" rel="noopener"><span class="ico" data-icon="phone"></span>Phone app</a>
+      <div class="side-foot">
+        <div class="who" id="whoName"></div>
+        <div class="seg small" id="themeSeg" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+        </div>
+        <button type="button" class="linkbtn" id="signOutBtn">Sign out</button>
+      </div>
+    </nav>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <h1 id="viewTitle">Tasks</h1>
+        <div class="search"><span class="ico" data-icon="search"></span><input type="search" id="searchInput" placeholder="Search tasks" aria-label="Search tasks"><kbd>/</kbd></div>
+        <div class="top-actions">
+          <span class="sync" id="syncStatus" role="status"></span>
+          <button type="button" class="iconbtn" id="refreshBtn" title="Refresh (R)" aria-label="Refresh"><span class="ico" data-icon="refresh"></span></button>
+          <button type="button" class="btn primary" id="newTaskBtn" title="New task (N)"><span class="ico" data-icon="plus"></span>New task</button>
+        </div>
+      </header>
+      <div class="filters" id="filters"></div>
+      <section class="view" id="view-tasks" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-calendar" aria-labelledby="viewTitle" hidden></section>
+      <section class="view" id="view-board" aria-labelledby="viewTitle" hidden></section>
+      <section class="view" id="view-reports" aria-labelledby="viewTitle" hidden></section>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="Task details" hidden></aside>
+  </div>
+
+  <!-- Bulk action bar (Tasks view) -->
+  <div class="bulkbar" id="bulkbar" hidden></div>
+
+  <!-- One reusable modal dialog for forms and confirmations -->
+  <dialog id="dlg" aria-labelledby="dlgTitle" closedby="any">
+    <form method="dialog" id="dlgForm">
+      <h1 id="dlgTitle"></h1>
+      <div id="dlgBody"></div>
+      <div class="dlg-msg msg" id="dlgMsg" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="dlgCancel" value="cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="dlgOk" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastBtn" hidden></button></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="sr-only" id="srStatus" role="status"></div>
+
+  <script src="admin.js?v=2026-12-04.1"></script>
+  <script src="admin-views.js?v=2026-12-04.1"></script>
+  <script src="admin-reports.js?v=2026-12-04.1"></script>
+</body>
+</html>
