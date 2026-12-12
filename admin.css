@@ -249,7 +249,7 @@ table.rt tfoot td { font-weight: 700; border-top: 1px solid var(--border-strong)
 .print-head { display: none; }
 
 /* Dialog */
-dialog { border: 1px solid var(--border-strong); border-radius: 12px; padding: 18px 20px; background: var(--surface); color: var(--text); width: min(520px, calc(100vw - 40px)); box-shadow: var(--shadow); }
+dialog { max-height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--border-strong); border-radius: 12px; padding: 18px 20px; background: var(--surface); color: var(--text); width: min(520px, calc(100vw - 40px)); box-shadow: var(--shadow); }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgba(0, 0, 0, .35); overflow: hidden; overscroll-behavior: contain; }
 dialog h1 { font-size: 17px; margin: 0 0 12px; }
@@ -281,6 +281,20 @@ dialog.wide { width: min(620px, calc(100vw - 40px)); }
   .cards2 { display: block; }
   .rcard { margin-bottom: 12px; border-color: #ccc; }
 }
+
+/* Photo upload */
+.dropzone { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1.5px dashed var(--border-strong); border-radius: 9px; padding: 10px 12px; }
+.filedrop .dropzone { border-color: var(--blue); background: var(--sel); }
+.panel.filedrop { box-shadow: inset 0 0 0 2px var(--blue); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.picks:not(:empty) { width: 100%; }
+.pick { position: relative; width: 72px; height: 72px; }
+.pick img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; background: var(--surface2); display: block; }
+.pick button { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); padding: 0; }
+.pick button .ico { width: 11px; height: 11px; }
+label.btn, label.linkbtn { position: relative; cursor: pointer; }
+label:has(> input[type="file"]:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.panel h2 .addphotos { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; }
 
 .tview { margin-top: 8px; }
 .tview summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 500; }

@@ -2,7 +2,7 @@
 // Views (table, calendar, board) are in admin-views.js; reports and charts in admin-reports.js.
 'use strict';
 
-const BUILD = 'BUILD_ID:2026-12-04.1';
+const BUILD = 'BUILD_ID:2026-12-12.1';
 const API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
 const LOC_SEP = ' | ';
 const SESSION_MS = 18 * 60 * 60 * 1000;   // same rule as the phone app: sign in again after 18 hours
@@ -436,14 +436,15 @@ function renderPanelDetails() {
   }).join('') + '</ul>' : '<div class="faint">No subtasks</div>';
   h += '<form class="addline" data-form="addSub"><input class="input" id="newSub" placeholder="Add a subtask" aria-label="New subtask"><button class="btn">Add</button></form>';
 
-  h += '<h2>Photos <span class="count">' + d.photos.length + '</span></h2>';
+  h += '<h2>Photos <span class="count">' + d.photos.length + '</span><span class="faint" id="photoStatus" role="status"></span>' +
+    '<label class="linkbtn addphotos">Add photos<input type="file" id="panelPhotos" class="sr-only" accept="' + PHOTO_ACCEPT + '" multiple></label></h2>';
   h += d.photos.length ? '<div class="photos">' + d.photos.map((ph) => {
     const fid = ph['File ID'] || '', big = fid ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w2000' : (ph['File URL'] || '');
     const thumb = fid ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w400' : big;
     const map = coordsUrl(ph.Latitude, ph.Longitude);
     return '<a href="' + esc(big) + '" target="_blank" rel="noopener" title="' + esc((ph['Uploaded By'] || '') + ' ' + (ph['Uploaded Date'] || '')) + '"><img src="' + esc(thumb) + '" alt="Photo" loading="lazy">' +
       (map ? '<span class="pin" data-href="' + esc(map) + '">Map</span>' : '') + '</a>';
-  }).join('') + '</div>' : '<div class="faint">No photos. Add them from the phone app.</div>';
+  }).join('') + '</div>' : '<div class="faint">No photos yet. Drag one here or click Add photos.</div>';
 
   const comments = d.comments.slice().sort((a, b) => String(b.Date + b.Time).localeCompare(String(a.Date + a.Time)));
   h += '<h2>Comments <span class="count">' + comments.length + '</span></h2>';
@@ -472,6 +473,89 @@ async function saveTask() {
     await loadAll(true);
     if (S.panelId === t._id) loadDetails(t._id);   // location subtasks may have changed
   } catch (e) { $('pMsg').textContent = e.message; $('pSave').disabled = false; }
+}
+
+// ─── Photos ───────────────────────────────────────────────────────
+// Same limits as the phone app and server: images only, 10 MB each, 5 at a time
+const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/heic': 'heic', 'image/heif': 'heif', 'image/webp': 'webp' };
+const MAX_PHOTO_MB = 10, MAX_PHOTOS = 5;
+let picks = [];   // photos chosen in the New task dialog, not uploaded yet: [{ file, url }]
+function clearPicks() { picks.forEach((p) => URL.revokeObjectURL(p.url)); picks = []; }
+// Returns { files, problems }. Image types the server doesn't take (e.g. a pasted TIFF) become JPEGs.
+async function preparePhotos(list) {
+  const files = [], problems = [];
+  for (const f of list) {
+    let file = f, type = (f.type || '').toLowerCase();
+    if (!type) {   // some files arrive without a type; go by the extension
+      const ext = (/\.([a-z]+)$/i.exec(f.name) || [])[1] || '';
+      type = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp' }[ext.toLowerCase()] || '';
+      if (type) file = new File([f], f.name, { type });
+    }
+    if (!PHOTO_TYPES[type]) {
+      try {
+        if (!type.startsWith('image/')) throw new Error('not an image');
+        const bmp = await createImageBitmap(f), c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+        const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
+        file = new File([blob], f.name.replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' });
+      } catch (e) { problems.push(f.name + ' is not a photo (use JPEG, PNG, HEIC, or WebP).'); continue; }
+    }
+    if (file.size > MAX_PHOTO_MB * 1048576) { problems.push(f.name + ' is too large (' + (file.size / 1048576).toFixed(1) + ' MB; the limit is ' + MAX_PHOTO_MB + ' MB).'); continue; }
+    files.push(file);
+  }
+  return { files, problems };
+}
+const readBase64 = (file) => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(String(r.result).split(',')[1] || '');
+  r.onerror = () => reject(new Error('Could not read ' + file.name));
+  r.readAsDataURL(file);
+});
+// Uploads one at a time and keeps going if one fails. Returns the messages for any that failed.
+async function uploadPhotos(taskId, taskTitle, files, onProgress) {
+  const failed = [];
+  for (let i = 0; i < files.length; i++) {
+    if (onProgress) onProgress(i, files.length);
+    try { ok(await api('savePhoto', taskId, '', await readBase64(files[i]), files[i].name, files[i].type, '', taskTitle || '', '')); }
+    catch (e) { failed.push(files[i].name + ': ' + e.message); }
+  }
+  if (onProgress) onProgress(files.length, files.length);
+  return failed;
+}
+const PHOTO_ACCEPT = 'image/jpeg,image/png,image/heic,image/heif,image/webp,.heic,.heif';
+function photoPickerHtml() {
+  return '<div class="field"><span>Photos (optional)</span><div class="dropzone" id="nDrop"><div class="picks" id="nPicks"></div>' +
+    '<label class="btn">' + icon('plus') + 'Add photos<input type="file" id="nPhotos" class="sr-only" accept="' + PHOTO_ACCEPT + '" multiple></label>' +
+    '<span class="faint">or drag them here, or paste with ⌘V</span></div></div>';
+}
+function renderPicks() {
+  const box = $('nPicks'); if (!box) return;
+  box.innerHTML = picks.map((p, i) => '<span class="pick"><img src="' + p.url + '" alt="' + esc(p.file.name) + '" title="' + esc(p.file.name) + '">' +
+    '<button type="button" data-act="removePick" data-arg="' + i + '" aria-label="Remove ' + esc(p.file.name) + '">' + icon('close') + '</button></span>').join('');
+}
+async function addPicks(list) {
+  const { files, problems } = await preparePhotos(list);
+  if (!$('nPicks')) return;   // the dialog was closed meanwhile
+  const room = MAX_PHOTOS - picks.length;
+  if (files.length > room) problems.push('Up to ' + MAX_PHOTOS + ' photos per task here. You can add more after it’s created.');
+  files.slice(0, room).forEach((file) => picks.push({ file, url: URL.createObjectURL(file) }));
+  $('dlgMsg').textContent = problems.join(' ');
+  renderPicks();
+}
+// Add photos to the task that's open in the panel: uploads right away
+async function addPanelPhotos(list) {
+  const t = taskById(S.panelId); if (!t || S.uploading) return;
+  const { files, problems } = await preparePhotos(list);
+  if (files.length > MAX_PHOTOS) problems.push('Only the first ' + MAX_PHOTOS + ' were added. Add the rest next.');
+  S.uploading = true;
+  let failed = [];
+  try {
+    failed = await uploadPhotos(t._id, t.Title, files.slice(0, MAX_PHOTOS), (n, total) => { const s = $('photoStatus'); if (s && S.panelId === t._id) s.textContent = n < total ? 'Uploading ' + (n + 1) + ' of ' + total + '…' : ''; });
+  } finally { S.uploading = false; }
+  const msgs = problems.concat(failed);
+  if (msgs.length) toast(msgs.join(' ')); else if (files.length) toast(files.length === 1 ? 'Photo added' : files.length + ' photos added');
+  if (files.length && S.panelId === t._id) await loadDetails(t._id);
+  if (files.length) loadAll(true);   // a new photo can give the task a map location
 }
 
 // ─── Dialog ───────────────────────────────────────────────────────
@@ -503,11 +587,11 @@ async function dialogSubmit(ev) {
   } catch (e) { $('dlgMsg').textContent = e.message; }
   finally { $('dlgOk').disabled = false; }
 }
-function setProgress(done, total) {
+function setProgress(done, total, what) {
   let bar = $('dlgProgress');
   if (!bar) { $('dlgBody').insertAdjacentHTML('beforeend', '<div class="progress"><i id="dlgProgress"></i></div><div class="faint" id="dlgProgressText" style="margin-top:6px"></div>'); bar = $('dlgProgress'); }
   bar.style.width = Math.round((done / Math.max(total, 1)) * 100) + '%';
-  $('dlgProgressText').textContent = done + ' of ' + total;
+  $('dlgProgressText').textContent = done + ' of ' + total + (what ? ' ' + what : '');
 }
 
 // ─── Toast ────────────────────────────────────────────────────────
@@ -600,15 +684,20 @@ function deleteFlow(ids) {
   });
 }
 function newTaskDialog(from) {
+  clearPicks();
   const t = from ? Object.assign({}, from, { 'Due Date': from['Due Date'] }) : null;
   openDialog({
     title: from ? 'Duplicate task' : 'New task', wide: true, okText: 'Create',
-    body: '<label class="field"><span>Title</span><input class="input" id="nTitle" value="' + esc(from ? from.Title || from._title : '') + '" autofocus></label>' + taskFormHtml(t, 'n'),
+    body: '<label class="field"><span>Title</span><input class="input" id="nTitle" value="' + esc(from ? from.Title || from._title : '') + '" autofocus></label>' + taskFormHtml(t, 'n') + photoPickerHtml(),
     onOk: async () => {
       const v = readTaskForm('n', 'nTitle');
       const err = validateTask(v); if (err) throw new Error(err);
       const r = ok(await api('createTask', v.title, v.desc, v.assignee, v.pri, v.locs.join(LOC_SEP), v.due, v.time, v.rec, '', { locations: v.locs, private: v.priv }));
-      toast(from ? 'Task duplicated' : 'Task created');
+      // The task exists from here on, so a photo problem must not leave the dialog open (that would invite a second copy)
+      let failed = [];
+      if (picks.length && r.taskId) failed = await uploadPhotos(String(r.taskId), v.title, picks.map((p) => p.file), (n, total) => { if ($('nPicks')) setProgress(n, total, 'photos uploaded'); });
+      clearPicks();
+      toast((from ? 'Task duplicated' : 'Task created') + (failed.length ? ', but a photo didn’t upload. ' + failed.join(' ') : ''));
       await loadAll(true);
       if (r.taskId) openPanel(String(r.taskId));
     },
@@ -687,6 +776,7 @@ const ACT = Object.assign({
   deleteOne: () => deleteFlow([S.panelId]), duplicate: () => newTaskDialog(taskById(S.panelId)),
   revert: () => { S.dirty = false; renderPanel(); },
   saveTask,
+  removePick: (i) => { const p = picks.splice(+i, 1)[0]; if (p) URL.revokeObjectURL(p.url); renderPicks(); $('dlgMsg').textContent = ''; },
   clearSel: () => { S.selected.clear(); renderAll(); },
   clearFilters: () => { Object.assign(S.f, { assignee: '', location: '', priority: '' }); saveFilters(); renderAll(); },
   toggleSub: async (id, el) => {
@@ -731,6 +821,8 @@ function wireEvents() {
   });
   document.addEventListener('change', (e) => {
     const el = e.target;
+    if (el.id === 'nPhotos') { const l = [...el.files]; el.value = ''; addPicks(l); return; }
+    if (el.id === 'panelPhotos') { const l = [...el.files]; el.value = ''; addPanelPhotos(l); return; }
     if (el.matches('[data-act="toggleSub"]')) { ACT.toggleSub(el.dataset.arg, el); return; }
     if (el.dataset.filter) { S.f[el.dataset.filter] = el.value; saveFilters(); renderAll(); return; }
     if (el.closest('#panelBody') && el.id && el.id.startsWith('p')) {
@@ -765,6 +857,33 @@ function wireEvents() {
     else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); newTaskDialog(); }
     else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); loadAll(); }
     else if (['1', '2', '3', '4'].includes(e.key)) switchView(['tasks', 'calendar', 'board', 'reports'][+e.key - 1]);
+  });
+  // Photos dragged in from Finder or Photos go to the New task dialog if it's open, else to the open task.
+  // Anywhere else the drop is ignored, so a stray drop can't replace the app with the picture.
+  const hasFiles = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  const photoTarget = () => $('dlg').open ? ($('nDrop') ? $('dlg') : null) : S.panelId && S.details ? $('panel') : null;
+  const unmark = () => document.querySelectorAll('.filedrop').forEach((x) => x.classList.remove('filedrop'));
+  document.addEventListener('dragover', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    const box = photoTarget(), hit = box && box.contains(e.target);
+    e.dataTransfer.dropEffect = hit ? 'copy' : 'none';
+    if (hit) box.classList.add('filedrop'); else unmark();
+  });
+  document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) unmark(); });
+  document.addEventListener('drop', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); unmark();
+    const box = photoTarget(); if (!box || !box.contains(e.target)) return;
+    const list = [...e.dataTransfer.files];
+    if (box.id === 'dlg') addPicks(list); else addPanelPhotos(list);
+  });
+  // ⌘V in the New task dialog adds a copied picture. Copied text still pastes as text.
+  document.addEventListener('paste', (e) => {
+    if (!$('dlg').open || !$('nDrop') || !e.clipboardData) return;
+    const list = [...e.clipboardData.files].filter((f) => f.type.startsWith('image/'));
+    if (!list.length || e.clipboardData.getData('text/plain')) return;
+    e.preventDefault(); addPicks(list);
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && checkSession()) { checkForUpdate(); if (Date.now() - S.loadedAt > 60000) loadAll(true); } });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
