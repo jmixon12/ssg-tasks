@@ -509,7 +509,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.1';
+    var BUILD = 'BUILD_ID:2026-12-17.3';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -760,6 +760,8 @@
       notConfirmed: ['The server did not confirm this. Check whether it was saved before trying again.', 'El servidor no confirmó esto. Verifique si se guardó antes de intentar de nuevo.'],
       tryAgain: ['Try again', 'Intentar de nuevo'], timeOptional: ['Time (optional)', 'Hora (opcional)'],
       dueRequired: ['A due date is required', 'La fecha de vencimiento es obligatoria'],
+      openingTask: ['Opening the task…', 'Abriendo la tarea…'], taskNotFound: ['That task could not be found. It may have been deleted.', 'No se encontró esa tarea. Puede que se haya eliminado.'],
+      linkLoadFailed: ['Could not load the task. Check your connection and tap the link again.', 'No se pudo cargar la tarea. Revise su conexión y toque el enlace de nuevo.'],
       savedCopy: ['Could not refresh. Showing the last saved copy.', 'No se pudo actualizar. Se muestra la última copia guardada.'], sessionExpired: ['For security, you are signed out after 90 days. Please sign in again.', 'Por seguridad, la sesión se cierra después de 90 días. Inicie sesión de nuevo.'],
       network: ['Could not reach the server. Check your connection and try again.', 'No se pudo conectar con el servidor. Verifique su conexión e intente de nuevo.'],
       addMember: ['Add member', 'Agregar miembro'], addLocation: ['Add location', 'Agregar ubicación'], remove: ['Remove', 'Quitar'],
@@ -1048,8 +1050,9 @@
       if (S.tab === 'activity') { renderActivity(); markSeen(); }
     }
     function loadFailed(msg) {
+      if (pendingLink) { pendingLink = ''; showToast(t('linkLoadFailed')); }
       if (!S.loaded) { S.loadError = msg; renderLists(); }
-      else if (S.fromCache) showToast(t('savedCopy'));  // still showing the saved copy from last time
+      else if (S.fromCache && !$('toast').classList.contains('on')) showToast(t('savedCopy'));  // still showing the saved copy from last time
     }
     // Servers without getBootJSON / getTaskDetailsJSON answer "Unknown request"; then the app asks
     // for each piece separately instead.
@@ -1112,16 +1115,17 @@
         try { if (sessionStorage.getItem('ssl_reload_to') === m[1]) return; sessionStorage.setItem('ssl_reload_to', m[1]); } catch(e) { return; }
         updating = true;
         // A new URL skips the cached copy; a task link (?task= or ?t=) comes along so the task still opens
-        location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + linkParam().replace(/^\?/, '&'));
+        location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + pendingLink.replace(/^\?/, '&'));
       }).catch(function() {});
     }
     document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') { checkSession(); checkForUpdate(); } });
     window.addEventListener('pageshow', function(e) { if (e.persisted) checkForUpdate(); });
     // The task link in the address, if any: ?task=<full ID> (in-app links, notifications) or ?t=<first 8
     // characters> (the short link the iPhone shortcut puts in WhatsApp messages)
-    function linkParam() { var m = /[?&](task|t)=([^&#]+)/.exec(location.search); return m ? '?' + m[1] + '=' + m[2] : ''; }
-    function linkedTaskId() {
-      var m = /[?&](task|t)=([^&#]+)/.exec(location.search); if (!m) return '';
+    // url: an address or '?task=…' / '?t=…' (default: this page's address)
+    function linkParam(url) { var m = /[?&](task|t)=([^&#]+)/.exec(url === undefined ? location.search : url); return m ? '?' + m[1] + '=' + m[2] : ''; }
+    function linkedTaskId(url) {
+      var m = /[?&](task|t)=([^&#]+)/.exec(url === undefined ? location.search : url); if (!m) return '';
       var v = decodeURIComponent(m[2]);
       if (m[1] === 'task') return v;
       // Short link: the newest task whose ID starts with the code
@@ -1132,7 +1136,16 @@
       }
       return hit ? String(hit['Task ID']) : '';
     }
+    // The task link this page was opened with, kept until the task is shown (or found missing), so an
+    // update reload or a slow first load can't lose it
+    var pendingLink = linkParam();
     if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + linkParam());
+    function openPendingLink(final) {
+      if (!pendingLink) return;
+      var id = linkedTaskId(pendingLink);
+      if (id && taskById(id)) { pendingLink = ''; if (S.taskId !== id) openTask(id); return; }
+      if (final) { pendingLink = ''; showToast(t('taskNotFound')); }
+    }
 
     function startApp() {
       applyTheme(); applyFontSize();
@@ -1140,14 +1153,13 @@
       restoreCache();
       seenState();
       renderAll();
-      var linked = !!linkParam();
+      if (pendingLink) {
+        history.replaceState(null, '', location.pathname);  // so a reload doesn't reopen it
+        openPendingLink(false);                              // right away if it's in the saved copy
+        if (pendingLink) showToast(t('openingTask'));
+      }
       loadAll(true, function() {
-        if (linked) {
-          var id = linkedTaskId();   // after loading, so a short link can be matched to its task
-          linked = false;
-          history.replaceState(null, '', location.pathname);  // so a reload doesn't reopen it
-          if (id && taskById(id)) openTask(id);
-        }
+        openPendingLink(true);   // after loading, so a brand-new task is found too
         maybeShowTour();
       });
       // Pick up changes to this person's name, admin status, or language since they signed in
