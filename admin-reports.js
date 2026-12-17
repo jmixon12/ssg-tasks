@@ -33,7 +33,7 @@ function computeReport() {
   const onTime = (t) => t._due && t._completed <= t._due;
   const withDue = completed.filter((t) => t._due);
   const people = new Map();
-  const person = (name) => { const k = name || ''; if (!people.has(k)) people.set(k, { name: k, completed: 0, onTime: 0, late: 0, days: [], open: 0, overdue: 0, today: 0, week: 0, next: 0, later: 0 }); return people.get(k); };
+  const person = (name) => { const k = name || ''; if (!people.has(k)) people.set(k, { name: k, completed: 0, onTime: 0, late: 0, days: [], open: 0, overdue: 0, today: 0, tomorrow: 0, week: 0, next: 0, later: 0 }); return people.get(k); };
   completed.forEach((t) => {
     const p = person(S.rep.credit === 'completer' ? (t['Completed By'] || t.Assignee) : t.Assignee);
     p.completed++;
@@ -42,12 +42,12 @@ function computeReport() {
   });
   open.forEach((t) => {
     const p = person(t.Assignee);
-    p.open++; p[t._state]++;   // overdue, today, week, next, or later
+    p.open++; p[t._state]++;   // overdue, today, tomorrow, week, next, or later
   });
   const rows = [...people.values()].sort((a, b) => b.completed - a.completed || b.open - a.open || collator.compare(a.name, b.name));
   const locs = new Map();
   open.forEach((t) => (t._locs.length ? t._locs : ['']).forEach((l) => {
-    if (!locs.has(l)) locs.set(l, { name: l, open: 0, overdue: 0, today: 0, week: 0, next: 0, later: 0 });
+    if (!locs.has(l)) locs.set(l, { name: l, open: 0, overdue: 0, today: 0, tomorrow: 0, week: 0, next: 0, later: 0 });
     const x = locs.get(l); x.open++; x[t._state]++;
   }));
   // Trend buckets: days for a month or less, weeks (Sunday to Saturday) beyond that
@@ -149,8 +149,10 @@ function lineChart(buckets, series, width) {
 const legend = (segs) => '<div class="legend">' + segs.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + '</span>').join('') + '</div>';
 const tipRow = (color, label, value) => '<div class="r"><i style="background:' + color + '"></i>' + esc(label) + '<span>' + esc(value) + '</span></div>';
 
-// Open work by timing section (the TIMING order, without Completed); slots 1 to 5 of the validated categorical order
-const WORK_SEGS = TIMING.filter(([k]) => k !== 'done').map(([key, label], i) => ({ key, label, color: 'var(--s' + (i + 1) + ')' }));
+// Open work by timing section (the TIMING order, without Completed). Each section keeps its own color; Tomorrow's
+// purple (--s6) was validated beside every other section, since any of them can be empty
+const WORK_COLOR = { overdue: 1, today: 2, week: 3, next: 4, later: 5, tomorrow: 6 };
+const WORK_SEGS = TIMING.filter(([k]) => k !== 'done').map(([key, label]) => ({ key, label, color: 'var(--s' + WORK_COLOR[key] + ')' }));
 const TREND_SERIES = [{ key: 'created', label: 'Created', color: 'var(--s1)' }, { key: 'completed', label: 'Completed', color: 'var(--s2)' }];
 let R = null;   // the report currently on screen (tooltips and exports read it)
 

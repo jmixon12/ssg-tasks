@@ -571,7 +571,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.7';
+    var BUILD = 'BUILD_ID:2026-12-17.8';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -776,7 +776,7 @@
       locations: ['Locations', 'Ubicaciones'], noLocation: ['No location', 'Sin ubicación'],
       stats: ['Stats', 'Estadísticas'], last30: ['Last 30 Days', 'Últimos 30 días'], lastN: ['Last {n} days', 'Últimos {n} días'], seeAll: ['See all', 'Ver todo'],
       completedN: ['Completed', 'Completadas'], onTime: ['On time', 'A tiempo'], late: ['Late', 'Tarde'], avgLate: ['Avg. days late', 'Prom. días tarde'],
-      secOverdue: ['Overdue', 'Atrasadas'], secToday: ['Today', 'Hoy'], secWeek: ['This Week', 'Esta semana'], secNextWeek: ['Next Week', 'Próxima semana'], secLater: ['Later', 'Más adelante'],
+      secOverdue: ['Overdue', 'Atrasadas'], secToday: ['Today', 'Hoy'], secTomorrow: ['Tomorrow', 'Mañana'], secWeek: ['This Week', 'Esta semana'], secNextWeek: ['Next Week', 'Próxima semana'], secLater: ['Later', 'Más adelante'],
       secCompleted: ['Completed', 'Completadas'],
       today: ['Today', 'Hoy'], tomorrow: ['Tomorrow', 'Mañana'], yesterday: ['Yesterday', 'Ayer'],
       byDate: ['By due date', 'Por fecha'], byLocation: ['By location', 'Por ubicación'], noTasks: ['No tasks here', 'No hay tareas aquí'], noMatch: ['No tasks match your filters', 'Ninguna tarea coincide con los filtros'], clearFilters: ['Clear filters', 'Borrar filtros'],
@@ -1367,10 +1367,10 @@
       return true;
     }
     // Open tasks by when they're due. Weeks run Sunday through Saturday:
-    // Overdue · Today · This Week (after today through Saturday) · Next Week (the following Sunday
-    // through Saturday) · Later (after that, or no due date)
+    // Overdue · Today · Tomorrow · This Week (after tomorrow through Saturday) · Next Week (the following
+    // Sunday through Saturday) · Later (after that, or no due date). On a Saturday, Tomorrow is next week's Sunday.
     function dateGroups(tasks) {
-      var g = { overdue: [], today: [], week: [], nextweek: [], later: [] };
+      var g = { overdue: [], today: [], tomorrow: [], week: [], nextweek: [], later: [] };
       var toSat = 6 - todayDate().getDay();  // days from today to this Saturday
       tasks.forEach(function(task) {
         if (isDone(task)) return;
@@ -1378,6 +1378,7 @@
         if (n === null) g.later.push(task);
         else if (n < 0) g.overdue.push(task);
         else if (n === 0) g.today.push(task);
+        else if (n === 1) g.tomorrow.push(task);
         else if (n <= toSat) g.week.push(task);
         else if (n <= toSat + 7) g.nextweek.push(task);
         else g.later.push(task);
@@ -1411,7 +1412,7 @@
         names.forEach(function(k) { html += sectionHtml('loc:' + k, k || t('hNoLocation'), groups[k].sort(byDue)); });
       } else {
         var g = dateGroups(tasks);
-        html += sectionHtml('overdue', t('secOverdue'), g.overdue, true) + sectionHtml('today', t('secToday'), g.today) +
+        html += sectionHtml('overdue', t('secOverdue'), g.overdue, true) + sectionHtml('today', t('secToday'), g.today) + sectionHtml('tomorrow', t('secTomorrow'), g.tomorrow) +
           sectionHtml('week', t('secWeek'), g.week) + sectionHtml('nextweek', t('secNextWeek'), g.nextweek) + sectionHtml('later', t('secLater'), g.later);
       }
       html += sectionHtml('completed', t('secCompleted'), tasks.filter(isDone).sort(byCompletedDesc).slice(0, 60));
@@ -1471,9 +1472,10 @@
       if (!isAdmin() && !isViewer()) { renderMyDay(html); return; }
       // Admins and view-only people: the whole team's overview
       var g = dateGroups(S.tasks);
-      html += '<div class="card"><div class="tiles">' +
+      html += '<div class="card"><div class="tiles" style="grid-template-columns:repeat(2,1fr)">' +
         '<button class="tile' + (g.overdue.length ? ' red' : '') + '" data-act="goSection" data-arg="overdue"><b>' + g.overdue.length + '</b><span>' + t('overdue') + '</span></button>' +
         '<button class="tile green" data-act="goSection" data-arg="today"><b>' + g.today.length + '</b><span>' + t('dueToday') + '</span></button>' +
+        '<button class="tile" data-act="goSection" data-arg="tomorrow"><b>' + g.tomorrow.length + '</b><span>' + t('tomorrow') + '</span></button>' +
         '<button class="tile" data-act="goSection" data-arg="week"><b>' + g.week.length + '</b><span>' + t('thisWeek') + '</span></button></div></div>';
       html += isAdmin() ? adminHomeCards()
         : bannerHtml() + '<div class="card"><div class="admingrid"><button class="tile" data-act="openDashboard">📊 ' + t('dashboard') + '</button></div></div>';
@@ -3009,7 +3011,7 @@
         html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
       }
       var card = function(cls, title, list) { return list.length ? '<div class="card daycard"><h3 class="' + cls + '"><span>' + title + '</span><span class="muted">' + list.length + '</span></h3><div class="rows">' + list.map(rowHtml).join('') + '</div></div>' : ''; };
-      var body = card('red', t('secOverdue'), g.overdue) + card('', t('secToday'), g.today) + card('', t('secWeek'), g.week) +
+      var body = card('red', t('secOverdue'), g.overdue) + card('', t('secToday'), g.today) + card('', t('secTomorrow'), g.tomorrow) + card('', t('secWeek'), g.week) +
         card('', t('secNextWeek'), g.nextweek) + card('', t('secLater'), g.later);
       html += body || '<div class="card"><div class="empty">' + t('allClear') + '</div></div>';
       $('view-home').innerHTML = html;

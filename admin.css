@@ -12,7 +12,7 @@
   --shadow: 0 10px 30px rgba(15, 20, 30, .14), 0 1px 3px rgba(15, 20, 30, .08);
   /* Chart roles (dataviz reference palette, light) */
   --c-surface: #ffffff; --c-grid: #e7e7e7; --c-axis: #c2c2c2; --c-ink: #191919; --c-ink2: #666666;
-  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #7b2d8e;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -21,7 +21,7 @@
   --blue: #5c9cf0; --red: #f06a6a; --red-bg: rgba(240, 106, 106, .16); --amber: #e8b44a; --amber-bg: rgba(232, 180, 74, .14); --green: #58c46a; --green-bg: rgba(88, 196, 106, .14);
   --shadow: 0 12px 34px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
   --c-surface: #1b1c1f; --c-grid: #303030; --c-axis: #474747; --c-ink: #efefef; --c-ink2: #9c9c9c;
-  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #9a3fb0;
 }
 
 * { box-sizing: border-box; }
@@ -261,7 +261,6 @@ table.rt tfoot td { font-weight: 700; border-top: 1px solid var(--border-strong)
 .print-head { display: none; }
 
 /* Home */
-.tiles.tiles4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile-btn { text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .tile-btn:hover { border-color: var(--border-strong); background: var(--hover); }
 .tile-btn.alert .v { color: var(--red); }
@@ -304,7 +303,7 @@ dialog.wide { width: min(620px, calc(100vw - 40px)); }
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface2: #f4f4f4; --text: #000; --muted: #444; --border: #ccc;
     --c-surface: #fff; --c-grid: #e7e7e7; --c-axis: #c2c2c2; --c-ink: #191919; --c-ink2: #666;
-    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; color-scheme: light; }
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #7b2d8e; color-scheme: light; }
   body { background: #fff; }
   .shell { display: block; height: auto; }
   .sidebar, .topbar, .filters, .panel, .bulkbar, .toast, .rep-controls, .no-print { display: none !important; }

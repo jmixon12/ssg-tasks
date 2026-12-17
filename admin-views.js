@@ -2,7 +2,7 @@
 'use strict';
 
 const PRI_RANK = { Urgent: 0, High: 1, Medium: 2, Low: 3 };
-const STATE_RANK = { overdue: 0, today: 1, week: 2, next: 3, later: 4, done: 5 };
+const STATE_RANK = { overdue: 0, today: 1, tomorrow: 2, week: 3, next: 4, later: 5, done: 6 };
 
 // CSV that opens cleanly in Excel and Google Sheets (BOM so accents survive)
 function downloadCSV(filename, header, rows) {
@@ -335,23 +335,24 @@ VIEWS.home = {
     const open = S.tasks.filter((t) => !t._done);
     const of = (k) => open.filter((t) => t._state === k).sort(byDueThenPri);
     const t0 = today(), sat = addDays(t0, 6 - t0.getDay());
-    const span = (a, b) => fmtDay(a) + ' – ' + fmtDay(b);
+    const span = (a, b) => (+a === +b ? fmtDay(a) : fmtDay(a) + ' – ' + fmtDay(b));
+    const tom = addDays(t0, 1), rest = addDays(t0, 2);   // This Week starts after tomorrow; on a Saturday, tomorrow is next week's Sunday
     const tiles = [
-      ['overdue', 'Overdue', 'past their due date'], ['today', 'Today', 'due ' + fmtDay(t0)],
-      ['week', 'This Week', +sat === +t0 ? 'nothing left this week' : span(addDays(t0, 1), sat)], ['next', 'Next Week', span(addDays(sat, 1), addDays(sat, 7))],
+      ['overdue', 'Overdue', 'past their due date'], ['today', 'Today', 'due ' + fmtDay(t0)], ['tomorrow', 'Tomorrow', 'due ' + fmtDay(tom)],
+      ['week', 'This Week', +rest > +sat ? 'nothing left this week' : span(rest, sat)], ['next', 'Next Week', span(+tom > +sat ? rest : addDays(sat, 1), addDays(sat, 7))],
     ];
     const help = open.filter(needsHelp).sort(byDueThenPri);
     const unassigned = open.filter((t) => !t.Assignee && !needsHelp(t)).sort(byDueThenPri);
     const people = new Map();
     open.forEach((t) => {
       const k = t.Assignee || '';
-      if (!people.has(k)) people.set(k, { name: k, open: 0, overdue: 0, today: 0, week: 0, next: 0, later: 0 });
+      if (!people.has(k)) people.set(k, { name: k, open: 0, overdue: 0, today: 0, tomorrow: 0, week: 0, next: 0, later: 0 });
       const p = people.get(k); p.open++; p[t._state]++;
     });
     HOME_WORK = [...people.values()].sort((a, b) => b.open - a.open || collator.compare(a.name, b.name));
     const w = Math.max(320, ($('view-home').clientWidth || 1000) - 40);
     $('view-home').innerHTML =
-      '<div class="tiles tiles4">' + tiles.map(([k, label, sub]) => {
+      '<div class="tiles">' + tiles.map(([k, label, sub]) => {
         const n = open.filter((t) => t._state === k).length;
         return '<button type="button" class="tile tile-btn' + (k === 'overdue' && n ? ' alert' : '') + '" data-home-go="' + k + '"><div class="k">' + esc(label) + '</div><div class="v">' + n + '</div><div class="s">' + esc(sub) + '</div></button>';
       }).join('') + '</div>' +

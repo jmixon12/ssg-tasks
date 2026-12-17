@@ -2,14 +2,14 @@
 // Views (table, calendar, board) are in admin-views.js; reports and charts in admin-reports.js.
 'use strict';
 
-const BUILD = 'BUILD_ID:2026-12-17.4';
+const BUILD = 'BUILD_ID:2026-12-17.5';
 const API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
 const LOC_SEP = ' | ';
 const SESSION_MS = 18 * 60 * 60 * 1000;   // same rule as the phone app: sign in again after 18 hours
 const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
 const RECURRENCES = [['None', 'Never'], ['Daily', 'Daily'], ['Weekly', 'Weekly'], ['Monthly', 'Monthly'], ['Yearly', 'Yearly']];
 // Timing sections, in display order. Weeks run Sunday through Saturday; Later also holds tasks with no due date.
-const TIMING = [['overdue', 'Overdue'], ['today', 'Today'], ['week', 'This Week'], ['next', 'Next Week'], ['later', 'Later'], ['done', 'Completed']];
+const TIMING = [['overdue', 'Overdue'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'This Week'], ['next', 'Next Week'], ['later', 'Later'], ['done', 'Completed']];
 const SHARE_BASE = 'https://jmixon12.github.io/ssg-tasks/';
 const COLORS = ['#e8615a', '#f1a26b', '#d9a400', '#5da283', '#3fb5ad', '#4573d2', '#8d84e8', '#d35bd3', '#e8608f', '#7a8b99'];
 
@@ -169,12 +169,12 @@ function norm(t) {
   n._subDone = +t['Subtasks Done'] || 0;
   n._subTotal = +t['Subtasks Total'] || 0;
   const d0 = today();
-  // One of the TIMING keys: overdue, today, week (after today through Saturday), next (next Sunday to Saturday), later, done
+  // One of the TIMING keys: overdue, today, tomorrow, week (after tomorrow through Saturday), next (next Sunday to Saturday), later, done
   if (n._done) n._state = 'done';
   else if (!n._due) n._state = 'later';
   else {
     const dd = daysBetween(d0, n._due), toSat = 6 - d0.getDay();
-    n._state = dd < 0 ? 'overdue' : dd === 0 ? 'today' : dd <= toSat ? 'week' : dd <= toSat + 7 ? 'next' : 'later';
+    n._state = dd < 0 ? 'overdue' : dd === 0 ? 'today' : dd === 1 ? 'tomorrow' : dd <= toSat ? 'week' : dd <= toSat + 7 ? 'next' : 'later';
   }
   return n;
 }
