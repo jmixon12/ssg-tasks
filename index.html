@@ -452,6 +452,66 @@
     .tourdots { display:flex; justify-content:center; gap:.45rem; margin:.6rem 0 1rem; }
     .tourdots i { width:.55rem; height:.55rem; border-radius:50%; background:var(--border); }
     .tourdots i.on { background:var(--accent); }
+
+    /* ── REFRESH SPINNER ───────────────────────── */
+    /* Turns while a refresh is running; with Reduce Motion on it gently pulses instead */
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+    .iconbtn.spinning svg { animation:spin .9s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .iconbtn.spinning svg { animation:pulse 1.4s ease-in-out infinite; } }
+
+    /* ── VIEW-ONLY BADGE ───────────────────────── */
+    .viewtag { display:inline-flex; align-items:center; gap:.3rem; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:.38rem; padding:.18rem .55rem; font-size:.86rem; font-weight:600; }
+    .profile .viewtag { margin-top:.45rem; }
+
+    /* ── DASHBOARD CHARTS ──────────────────────── */
+    /* Series colors (validated for color-blind separation on this app's light and dark surfaces).
+       Text never takes a series color; values and labels use the text colors. */
+    html[data-theme="light"] { --viz1:#257de0; --viz2:#f47230; --vizrest:#b9bdc3; --vizgrid:#e7e7e7; --vizaxis:#c2c2c2; }
+    html[data-theme="dark"] { --viz1:#338ced; --viz2:#e76624; --vizrest:#5a5c60; --vizgrid:#3a3b3e; --vizaxis:#55565a; }
+    .dsec { margin:1.3rem 0 .55rem; font-size:1.12rem; font-weight:700; }
+    .dsec:first-child { margin-top:0; }
+    .dcard { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:.9rem .95rem; margin:0 0 .9rem; }
+    .dcard h3 { margin:0 0 .15rem; font-size:1.02rem; }
+    .dcard .csub { display:block; color:var(--muted); font-size:.82rem; margin:0 0 .75rem; }
+    .kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:0 0 .9rem; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:.9rem; padding:.7rem .8rem; min-width:0; }
+    .kpi span { display:block; color:var(--muted); font-size:.82rem; }
+    .kpi b { display:block; font-size:1.55rem; font-weight:650; line-height:1.15; margin-top:.15rem; }
+    .kpi small { display:block; color:var(--muted); font-size:.76rem; margin-top:.1rem; }
+    .kpi.alert b { color:var(--red); }
+    .cols { display:flex; align-items:flex-end; gap:2px; height:9rem; border-bottom:1px solid var(--vizaxis); }
+    .col { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; outline:none; }
+    .col .cap { font-size:.78rem; color:var(--text); font-variant-numeric:tabular-nums; margin-bottom:.2rem; }
+    .col .stack { width:100%; max-width:24px; display:flex; flex-direction:column-reverse; gap:2px; }
+    .col .stack i { display:block; width:100%; }
+    .col .stack i:last-child { border-radius:4px 4px 0 0; }
+    .col:hover .stack, .col:focus .stack { filter:brightness(1.15); }
+    .colx { display:flex; gap:2px; margin-top:.3rem; }
+    .colx span { flex:1; min-width:0; text-align:center; color:var(--muted); font-size:.68rem; white-space:nowrap; overflow:hidden; font-variant-numeric:tabular-nums; }
+    .hbars { display:flex; flex-direction:column; gap:.5rem; }
+    .hbar { display:grid; grid-template-columns:minmax(0,6.2rem) minmax(0,1fr); align-items:center; gap:.6rem; outline:none; }
+    .hbar .nm { font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hbar .track { display:flex; align-items:center; gap:.4rem; min-width:0; }
+    .hbar .fill { display:flex; gap:2px; height:14px; min-width:0; }
+    .hbar .fill i { display:block; height:100%; }
+    .hbar .fill i:last-child { border-radius:0 4px 4px 0; }
+    .hbar .val { font-size:.82rem; color:var(--text); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .hbar:hover .fill, .hbar:focus .fill { filter:brightness(1.15); }
+    .meter { height:8px; border-radius:4px; background:color-mix(in srgb, var(--viz1) 22%, var(--surface)); overflow:hidden; flex:1; min-width:0; }
+    .meter i { display:block; height:100%; border-radius:4px; background:var(--viz1); }
+    .legend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; margin:0 0 .7rem; color:var(--muted); font-size:.82rem; }
+    .legend span { display:inline-flex; align-items:center; gap:.35rem; }
+    .legend i { width:.7rem; height:.7rem; border-radius:.15rem; display:inline-block; }
+    .tview { margin-top:.7rem; font-size:.85rem; }
+    .tview summary { color:var(--blue); cursor:pointer; padding:.2rem 0; }
+    .tview table.stats { margin-top:.4rem; }
+    .dempty { color:var(--muted); font-size:.9rem; padding:.3rem 0; }
+    .vtip { position:fixed; z-index:800; pointer-events:none; background:var(--surface2); color:var(--text); border:1px solid var(--border); box-shadow:var(--shadow); border-radius:.55rem; padding:.4rem .6rem; font-size:.84rem; max-width:15rem; display:none; }
+    .vtip.on { display:block; }
+    .vtip b { display:block; font-size:.98rem; }
+    .goalform summary { cursor:pointer; color:var(--blue); font-weight:600; padding:.2rem 0; }
+    .goalform[open] summary { margin-bottom:.7rem; }
   </style>
 </head>
 <body>
@@ -493,6 +553,7 @@
   <div class="menu-scrim" id="menuScrim" data-act="closeMenu"></div>
   <div class="menu" id="menu"></div>
 
+  <div class="vtip" id="vizTip" role="status"></div>
   <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" data-act="toastUndo"></button></div>
 
   <div class="lightbox" id="lightbox" data-act="closeLightbox">
@@ -509,7 +570,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.3';
+    var BUILD = 'BUILD_ID:2026-12-17.4';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -523,7 +584,7 @@
       'setWorkStatus','claimTask','saveTimeEntry','getMyTimeJSON',
       'getGlossaryJSON','saveGlossaryTerm','deleteGlossaryTerm','setTranslation','flagTranslation','getFlagsJSON','resolveFlag',
       'searchCommentsJSON','searchArchiveJSON','archiveTasks','restoreTask','exportCSV',
-      'healthCheckJSON','fixHealth','runBackupNow','getTemplatesJSON','saveTemplate','deleteTemplate','getDashboardJSON'];
+      'healthCheckJSON','fixHealth','runBackupNow','getTemplatesJSON','saveTemplate','deleteTemplate','getDashboardJSON','setMemberViewer'];
 
     // Short device label for the login log, e.g. "iPhone - Safari (Home Screen)"
     function deviceLabel() {
@@ -689,6 +750,7 @@
       pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
       map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
       sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M8.5 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5h-2"/></svg>',
       refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg>'
     };
 
@@ -699,7 +761,7 @@
     // Task text (titles, descriptions, comments, subtasks) keeps showing both languages in Blend.
     var STR = {
       home: ['Home', 'Inicio'], tasks: ['Tasks', 'Tareas'], activity: ['Activity', 'Actividad'], search: ['Search', 'Buscar'], account: ['Account', 'Cuenta'],
-      morning: ['Good morning, {name}', 'Buenos días, {name}'], afternoon: ['Good afternoon, {name}', 'Buenas tardes, {name}'], evening: ['Good evening, {name}', 'Buenas noches, {name}'],
+      morning: ['Good Morning, {name}', 'Buenos días, {name}'], afternoon: ['Good Afternoon, {name}', 'Buenas tardes, {name}'], evening: ['Good Evening, {name}', 'Buenas noches, {name}'],
       overdue: ['Overdue', 'Vencidas'], dueToday: ['Due today', 'Para hoy'], thisWeek: ['This week', 'Esta semana'],
       recents: ['Recents', 'Recientes'], noRecents: ['Tasks you open will appear here.', 'Las tareas que abra aparecerán aquí.'],
       noGps: ['No map set', 'Sin mapa'], setGps: ['📍 Set Pin', '📍 Poner pin'], editGps: ['📍 Edit Pin', '📍 Editar pin'], gpsCoords: ['Map link or GPS coordinates', 'Enlace de mapa o coordenadas GPS'],
@@ -711,10 +773,10 @@
       gpsUnavailable: ['Could not get your location. Check that Location is allowed for this app.', 'No se pudo obtener su ubicación. Verifique que la ubicación esté permitida para esta aplicación.'],
       needsServerUpdate: ['The server code needs to be updated before this works.', 'Hay que actualizar el código del servidor para que esto funcione.'],
       locations: ['Locations', 'Ubicaciones'], noLocation: ['No location', 'Sin ubicación'],
-      stats: ['Stats', 'Estadísticas'], last30: ['Last 30 days', 'Últimos 30 días'], lastN: ['Last {n} days', 'Últimos {n} días'], seeAll: ['See all', 'Ver todo'],
+      stats: ['Stats', 'Estadísticas'], last30: ['Last 30 Days', 'Últimos 30 días'], lastN: ['Last {n} days', 'Últimos {n} días'], seeAll: ['See all', 'Ver todo'],
       completedN: ['Completed', 'Completadas'], onTime: ['On time', 'A tiempo'], late: ['Late', 'Tarde'], avgLate: ['Avg. days late', 'Prom. días tarde'],
-      secOverdue: ['Overdue', 'Vencidas'], secToday: ['Today', 'Hoy'], secWeek: ['This week', 'Esta semana'], secLater: ['Later', 'Más adelante'],
-      secNoDate: ['No due date', 'Sin fecha'], secCompleted: ['Completed', 'Completadas'],
+      secOverdue: ['Overdue', 'Atrasadas'], secToday: ['Today', 'Hoy'], secWeek: ['This Week', 'Esta semana'], secNextWeek: ['Next Week', 'Próxima semana'], secLater: ['Later', 'Más adelante'],
+      secCompleted: ['Completed', 'Completadas'],
       today: ['Today', 'Hoy'], tomorrow: ['Tomorrow', 'Mañana'], yesterday: ['Yesterday', 'Ayer'],
       byDate: ['By due date', 'Por fecha'], byLocation: ['By location', 'Por ubicación'], noTasks: ['No tasks here', 'No hay tareas aquí'], noMatch: ['No tasks match your filters', 'Ninguna tarea coincide con los filtros'], clearFilters: ['Clear filters', 'Borrar filtros'],
       filters: ['Filters', 'Filtros'], assignedTo: ['Assigned to', 'Asignado a'], location: ['Location', 'Ubicación'], priority: ['Priority', 'Prioridad'],
@@ -743,20 +805,20 @@
       duplicateTask: ['Duplicate task', 'Duplicar tarea'], copySubtasks: ['Copy subtasks ({n})', 'Copiar subtareas ({n})'], taskSaved: ['Task saved', 'Tarea guardada'], taskDeleted: ['Task deleted', 'Tarea eliminada'],
       deleteQ: ['Delete this task?', '¿Eliminar esta tarea?'], deleteBody: ['The task, its comments, and its subtasks will be removed. Photos are kept. This cannot be undone.', 'Se eliminarán la tarea, sus comentarios y subtareas. Las fotos se conservan. Esto no se puede deshacer.'],
       del: ['Delete', 'Eliminar'], max5: ['Maximum 5 photos at a time', 'Máximo 5 fotos a la vez'],
-      yourDueToday: ['Your tasks due today', 'Sus tareas para hoy'], yourOverdue: ['Your overdue tasks', 'Sus tareas vencidas'],
+      yourDueToday: ['Your Tasks Due Today', 'Sus tareas para hoy'], yourOverdue: ['Your Overdue Tasks', 'Sus tareas vencidas'],
       newItems: ['New', 'Nuevo'], earlier: ['Earlier', 'Anterior'], someone: ['Someone', 'Alguien'], noActivity: ['No activity in the last 30 days.', 'Sin actividad en los últimos 30 días.'],
       actAssigned: ['{who} assigned {title}', '{who} asignó {title}'], actAssignedNoOne: ['New task: {title}', 'Nueva tarea: {title}'],
       actComment: ['{who} commented on {title}', '{who} comentó en {title}'], actCompleted: ['{who} completed {title}', '{who} completó {title}'],
       nPhotos: ['{n} photo(s)', '{n} foto(s)'],
-      searchPh: ['Search tasks', 'Buscar tareas'], quickFilters: ['Quick filters', 'Filtros rápidos'], tasksAssignedTo: ['Tasks assigned to…', 'Tareas asignadas a…'],
+      searchPh: ['Search tasks', 'Buscar tareas'], quickFilters: ['Quick Filters', 'Filtros rápidos'], tasksAssignedTo: ['Tasks assigned to…', 'Tareas asignadas a…'],
       tasksAt: ['Tasks at location…', 'Tareas en la ubicación…'], shortcuts: ['Shortcuts', 'Atajos'], iCreated: ["Tasks I've created", 'Tareas que creé'],
       iAssigned: ["Tasks I've assigned to others", 'Tareas que asigné a otros'], recentlyCompleted: ['Recently completed', 'Completadas recientemente'],
       noResults: ['No matching tasks', 'No hay tareas que coincidan'], nTasks: ['{n} tasks', '{n} tareas'], oneTask: ['1 task', '1 tarea'],
       admin: ['Admin', 'Administrador'], teamMember: ['Team member', 'Miembro del equipo'], settings: ['Settings', 'Ajustes'],
       language: ['Language', 'Idioma'], blend: ['Blend', 'Ambos'], showFirst: ['Show first', 'Mostrar primero'],
       appearance: ['Appearance', 'Apariencia'], auto: ['Automatic', 'Automático'], light: ['Light', 'Claro'], dark: ['Dark', 'Oscuro'], textSize: ['Text size', 'Tamaño del texto'],
-      adminTools: ['Admin tools', 'Herramientas de administrador'], teamMembers: ['Team members', 'Miembros del equipo'], loginLog: ['Login log', 'Registro de acceso'],
-      changePw: ['Change password', 'Cambiar contraseña'], audit: ['Audit orphans', 'Revisar huérfanos'], signOut: ['Sign out', 'Cerrar sesión'],
+      adminTools: ['Admin Tools', 'Herramientas de administrador'], teamMembers: ['Team Members', 'Miembros del equipo'], loginLog: ['Login Log', 'Registro de acceso'],
+      changePw: ['Change password', 'Cambiar contraseña'], audit: ['Audit Orphans', 'Revisar huérfanos'], signOut: ['Sign out', 'Cerrar sesión'],
       notConfirmed: ['The server did not confirm this. Check whether it was saved before trying again.', 'El servidor no confirmó esto. Verifique si se guardó antes de intentar de nuevo.'],
       tryAgain: ['Try again', 'Intentar de nuevo'], timeOptional: ['Time (optional)', 'Hora (opcional)'],
       dueRequired: ['A due date is required', 'La fecha de vencimiento es obligatoria'],
@@ -765,8 +827,8 @@
       savedCopy: ['Could not refresh. Showing the last saved copy.', 'No se pudo actualizar. Se muestra la última copia guardada.'], sessionExpired: ['For security, you are signed out after 90 days. Please sign in again.', 'Por seguridad, la sesión se cierra después de 90 días. Inicie sesión de nuevo.'],
       network: ['Could not reach the server. Check your connection and try again.', 'No se pudo conectar con el servidor. Verifique su conexión e intente de nuevo.'],
       addMember: ['Add member', 'Agregar miembro'], addLocation: ['Add location', 'Agregar ubicación'], remove: ['Remove', 'Quitar'],
-      member: ['Team member', 'Miembro'], langSettings: ['Language settings', 'Configuración de idioma'], notSetTheirs: ['Not set (their choice)', 'Sin definir (su elección)'],
-      saveLang: ['Save language', 'Guardar idioma'], pinsRemoval: ['PINs & removal', 'PIN y eliminación'], newPin: ['New PIN (4-8 digits)', 'Nuevo PIN (4-8 dígitos)'],
+      member: ['Team member', 'Miembro'], langSettings: ['Language Settings', 'Configuración de idioma'], notSetTheirs: ['Not set (their choice)', 'Sin definir (su elección)'],
+      saveLang: ['Save language', 'Guardar idioma'], pinsRemoval: ['PINs & Removal', 'PIN y eliminación'], newPin: ['New PIN (4-8 digits)', 'Nuevo PIN (4-8 dígitos)'],
       setPin: ['Set PIN', 'Asignar PIN'], noPin: ['No PIN', 'Sin PIN'], removeQ: ['Remove {name}? Their PIN will stop working.', '¿Quitar a {name}? Su PIN dejará de funcionar.'],
       saved: ['Saved', 'Guardado'], appliesNext: ['Applies the next time they open the app.', 'Se aplica la próxima vez que abran la aplicación.'],
       currentPw: ['Current password', 'Contraseña actual'], newPw: ['New password', 'Nueva contraseña'], confirmPw: ['Confirm new password', 'Confirmar nueva contraseña'],
@@ -785,7 +847,7 @@
       yesVisible: ['Yes, make it visible', 'Sí, hacerla visible'], noCancel: ['No, cancel', 'No, cancelar'],
       locationsHint: ['Pick more than one and each location becomes a subtask.', 'Si elige más de una, cada ubicación será una subtarea.'],
       nLocations: ['{n} locations', '{n} ubicaciones'],
-      subsOpenTitle: ['Open subtasks', 'Pendientes'], ok: ['OK', 'OK'],
+      subsOpenTitle: ['Open Subtasks', 'Pendientes'], ok: ['OK', 'OK'],
       completeAnyway: ['Complete anyway', 'Completar de todos modos'], reasonLabel: ['Reason (required)', 'Motivo (obligatorio)'],
       reasonRequired: ['A reason is required', 'Se requiere un motivo'],
       skipNote: ['{n} open subtask(s) will be marked Skipped.', '{n} subtarea(s) pendiente(s) se marcarán como Omitidas.'],
@@ -921,6 +983,15 @@
     function getPin() { return lsGet('ssl_pin', ''); }
     function getUserName() { return lsGet('ssl_user', ''); }
     function isAdmin() { return lsGet('ssl_admin', '') === '1'; }
+    // View-only people (managers who follow along): they read tasks and add comments, nothing else
+    function isViewer() { return !isAdmin() && lsGet('ssl_viewer', '') === '1'; }
+    // Who may complete / reopen a task, change its work status, claim it, or check off its subtasks:
+    // admins on any task; the crew only on tasks assigned to them or to Team; view-only people never.
+    // The server checks the same rule.
+    function canWork(task) {
+      if (!task || isViewer()) return false;
+      return isAdmin() || task.Assignee === getUserName() || task.Assignee === 'Team';
+    }
     function taskById(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i]['Task ID'] === id) return S.tasks[i]; return (S.archived && S.archived[id]) || null; }
     function isAdminName(name) { return !!name && S.admins.indexOf(name) !== -1; }
     function isPrivate(task) { var v = task && task.Private; return v === true || v === 'TRUE' || v === 'true' || v === 1 || v === '1'; }
@@ -942,6 +1013,7 @@
     function saveMember(member) {
       lsSet('ssl_user', member.name);
       lsSet('ssl_admin', member.admin ? '1' : '0');
+      lsSet('ssl_viewer', member.viewer && !member.admin ? '1' : '0');
       applyMemberLanguage(member);
     }
     // Applies the language settings an admin chose for this person, but only when they're new or have
@@ -954,7 +1026,7 @@
       lsSet('ssl_lang_applied', key);
     }
     function showSignIn(msg) {
-      ['ssl_pin','ssl_user','ssl_admin','ssl_lang_applied','ssl_signed_at','ssl_cache','ssl_push_nag'].forEach(lsDel);
+      ['ssl_pin','ssl_user','ssl_admin','ssl_viewer','ssl_lang_applied','ssl_signed_at','ssl_cache','ssl_push_nag'].forEach(lsDel);
       pushChecked = false;
       S.tasks = []; S.team = []; S.locations = []; S.admins = []; S.vapidKey = ''; S.loaded = false; S.loadError = ''; S.fromCache = false;
       // Forget the previous person's Activity state so the next person starts fresh
@@ -1058,9 +1130,10 @@
     // for each piece separately instead.
     var bootSupported = true, detailsSupported = true;
     function isUnknownRequest(msg) { return /Unknown request/.test(String(msg || '')); }
-    // Tasks + activity (+ the Team and Locations lists) in ONE request
-    function loadAll(withLists, after) {
-      if (!bootSupported) { loadTasks(after); loadActivity(); if (withLists) loadLists(); return; }
+    // Tasks + activity (+ the Team and Locations lists) in ONE request.
+    // after: runs when it worked; onFail: runs when it didn't (after the usual message)
+    function loadAll(withLists, after, onFail) {
+      if (!bootSupported) { loadTasks(after, onFail); loadActivity(); if (withLists) loadLists(); return; }
       if (!S.loaded && S.loadError) { S.loadError = ''; renderLists(); }  // back to "Loading..." while it tries again
       server(function(r) {
         if (!r.success) { loadFailed(r.error || 'Error'); return; }
@@ -1073,17 +1146,32 @@
         applyActivity(r.activity);
         if (after) after();
       }, function(msg) {
-        if (isUnknownRequest(msg)) { bootSupported = false; loadAll(withLists, after); return; }
+        if (isUnknownRequest(msg)) { bootSupported = false; loadAll(withLists, after, onFail); return; }
         loadFailed(msg);
+        if (onFail) onFail(msg);
       }).getBootJSON(!!withLists);
     }
-    function loadTasks(after) {
+    function loadTasks(after, onFail) {
       if (!S.loaded && S.loadError) { S.loadError = ''; renderLists(); }  // back to "Loading..." while it tries again
       server(function(tasks) {
         applyTasks(tasks);
         renderLists();
         if (after) after();
-      }, loadFailed).getTasksJSON();
+      }, function(msg) { loadFailed(msg); if (onFail) onFail(msg); }).getTasksJSON();
+    }
+    // Refresh button: its icon turns until the refresh finishes, whether it worked or not
+    var refreshing = false;
+    function setRefreshing(on) {
+      refreshing = on;
+      var btns = document.querySelectorAll('.iconbtn[data-act="refresh"]');
+      for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('spinning', on); btns[i].setAttribute('aria-busy', on ? 'true' : 'false'); }
+    }
+    function refreshNow() {
+      if (refreshing) return;
+      setRefreshing(true);
+      var stop = function() { setRefreshing(false); };
+      // A failed refresh says so (the list on screen is the copy from before)
+      loadAll(true, stop, function() { stop(); if (S.loaded && !$('toast').classList.contains('on')) showToast(t('savedCopy')); });
     }
     function loadLists() {
       server(function(r) { applyLists(r, null); }, function() {}).getTeamJSON();
@@ -1164,9 +1252,10 @@
       });
       // Pick up changes to this person's name, admin status, or language since they signed in
       callApi('whoAmI', [], function(result) {
-        var before = lsGet('ssl_user', '') + lsGet('ssl_admin', '') + lsGet('ssl_lang', '') + lsGet('ssl_pref_lang', '');
+        var sig = function() { return [lsGet('ssl_user', ''), lsGet('ssl_admin', ''), lsGet('ssl_viewer', ''), lsGet('ssl_lang', ''), lsGet('ssl_pref_lang', '')].join('|'); };
+        var before = sig();
         saveMember(JSON.parse(result));
-        if (before !== lsGet('ssl_user', '') + lsGet('ssl_admin', '') + lsGet('ssl_lang', '') + lsGet('ssl_pref_lang', '')) renderAll();
+        if (before !== sig()) { renderAll(); loadMyStats(false); }
       }, null);
     }
 
@@ -1216,7 +1305,7 @@
       fb.innerHTML =
         '<button class="fb icon' + (filterCount() ? ' on' : '') + '" data-act="openFilters" aria-label="' + t('filters') + '">' + ICON.filter + '</button>' +
         '<button class="fb" data-act="openViewPicker">' + viewLabel() + ICON.updown + '</button>' +
-        '<button class="fb plus" data-act="newTask" aria-label="' + t('newTask') + '">' + ICON.plus + '</button>';
+        (isViewer() ? '' : '<button class="fb plus" data-act="newTask" aria-label="' + t('newTask') + '">' + ICON.plus + '</button>');
     }
 
     // ═══════════════════════════════════════════
@@ -1276,15 +1365,20 @@
       if (f.priority && task.Priority !== f.priority) return false;
       return true;
     }
+    // Open tasks by when they're due. Weeks run Sunday through Saturday:
+    // Overdue · Today · This Week (after today through Saturday) · Next Week (the following Sunday
+    // through Saturday) · Later (after that, or no due date)
     function dateGroups(tasks) {
-      var g = { overdue: [], today: [], week: [], later: [], nodate: [] };
+      var g = { overdue: [], today: [], week: [], nextweek: [], later: [] };
+      var toSat = 6 - todayDate().getDay();  // days from today to this Saturday
       tasks.forEach(function(task) {
         if (isDone(task)) return;
         var n = daysUntil(task);
-        if (n === null) g.nodate.push(task);
+        if (n === null) g.later.push(task);
         else if (n < 0) g.overdue.push(task);
         else if (n === 0) g.today.push(task);
-        else if (n <= 6) g.week.push(task);
+        else if (n <= toSat) g.week.push(task);
+        else if (n <= toSat + 7) g.nextweek.push(task);
         else g.later.push(task);
       });
       for (var k in g) g[k].sort(byDue);
@@ -1296,7 +1390,7 @@
     // ═══════════════════════════════════════════
     function renderTasks() {
       var el = $('view-tasks');
-      var head = '<div class="vhead"><h1 class="vtitle">' + t('tasks') + '</h1><div class="hright"><button class="iconbtn" data-act="refresh" aria-label="Refresh">' + ICON.refresh + '</button>' + HLOGO + '</div></div>';
+      var head = '<div class="vhead"><h1 class="vtitle">' + t('tasks') + '</h1><div class="hright"><button class="iconbtn' + (refreshing ? ' spinning' : '') + '" data-act="refresh" aria-label="Refresh">' + ICON.refresh + '</button>' + HLOGO + '</div></div>';
       if (!S.loaded) { el.innerHTML = head + (S.loadError ? loadErrorHtml() : '<div class="loading">' + t('loading') + '</div>'); return; }
       var tasks = S.tasks.filter(matchesFilters);
       var html = head;
@@ -1313,11 +1407,11 @@
           });
         });
         names.sort(function(a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b); });
-        names.forEach(function(k) { html += sectionHtml('loc:' + k, k || t('noLocation'), groups[k].sort(byDue)); });
+        names.forEach(function(k) { html += sectionHtml('loc:' + k, k || t('hNoLocation'), groups[k].sort(byDue)); });
       } else {
         var g = dateGroups(tasks);
         html += sectionHtml('overdue', t('secOverdue'), g.overdue, true) + sectionHtml('today', t('secToday'), g.today) +
-          sectionHtml('week', t('secWeek'), g.week) + sectionHtml('later', t('secLater'), g.later) + sectionHtml('nodate', t('secNoDate'), g.nodate);
+          sectionHtml('week', t('secWeek'), g.week) + sectionHtml('nextweek', t('secNextWeek'), g.nextweek) + sectionHtml('later', t('secLater'), g.later);
       }
       html += sectionHtml('completed', t('secCompleted'), tasks.filter(isDone).sort(byCompletedDesc).slice(0, 60));
       if (html === head) html += filterCount()
@@ -1373,13 +1467,15 @@
       var html = '<div class="homebrand"><img src="logo.png" alt="Soundslinger"><div class="tasksword">TASKS</div></div>' +
         '<div class="vhead" style="display:block"><div class="vdate">' + escHtml(fmtLong(now)) + '</div><h1 class="vtitle">' + greet + '</h1></div>';
       if (!S.loaded) { $('view-home').innerHTML = html + (S.loadError ? loadErrorHtml() : '<div class="loading">' + t('loading') + '</div>'); return; }
-      if (!isAdmin()) { renderMyDay(html); return; }
+      if (!isAdmin() && !isViewer()) { renderMyDay(html); return; }
+      // Admins and view-only people: the whole team's overview
       var g = dateGroups(S.tasks);
       html += '<div class="card"><div class="tiles">' +
         '<button class="tile' + (g.overdue.length ? ' red' : '') + '" data-act="goSection" data-arg="overdue"><b>' + g.overdue.length + '</b><span>' + t('overdue') + '</span></button>' +
         '<button class="tile green" data-act="goSection" data-arg="today"><b>' + g.today.length + '</b><span>' + t('dueToday') + '</span></button>' +
         '<button class="tile" data-act="goSection" data-arg="week"><b>' + g.week.length + '</b><span>' + t('thisWeek') + '</span></button></div></div>';
-      html += adminHomeCards();
+      html += isAdmin() ? adminHomeCards()
+        : bannerHtml() + '<div class="card"><div class="admingrid"><button class="tile" data-act="openDashboard">📊 ' + t('dashboard') + '</button></div></div>';
       var ps = pushState();
       if ((ps === 'default' || ps === 'needs-install' || ps === 'register') && lsGet('ssl_push_nag', '') !== 'off') {
         html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
@@ -1433,7 +1529,7 @@
     function renderActivity() {
       if (S.viewSeen === null && S.activityLoaded) S.viewSeen = S.seen;
       var me = getUserName(), html = '<div class="vhead"><h1 class="vtitle">' + t('activity') + '</h1><div class="hright">' + HLOGO + '</div></div>';
-      if (S.loaded) {
+      if (S.loaded && !isViewer()) {
         var g = dateGroups(S.tasks.filter(function(x) { return x.Assignee === me || x.Assignee === 'Team'; }));
         if (g.overdue.length) html += '<div class="ahead">' + ICON.cal + t('yourOverdue') + '</div><div class="acard">' + g.overdue.map(rowHtml).join('') + '</div>';
         if (g.today.length) html += '<div class="ahead">' + ICON.cal + t('yourDueToday') + '</div><div class="acard">' + g.today.map(rowHtml).join('') + '</div>';
@@ -1520,11 +1616,13 @@
       return '<div class="seg">' + items.map(function(it) { return '<button class="' + (it[0] === cur ? 'on' : '') + '" data-act="' + act + '" data-arg="' + it[0] + '"' + (it[2] ? ' style="font-size:' + it[2] + '"' : '') + '>' + escHtml(it[1]) + '</button>'; }).join('') + '</div>';
     }
     function renderAccount() {
-      var name = getUserName(), admin = isAdmin();
-      var html = '<div class="profile">' + avatar(name, 'lg') + '<h2>' + escHtml(name) + '</h2><p>' + (admin ? t('admin') : t('teamMember')) + '</p></div>';
+      var name = getUserName(), admin = isAdmin(), viewer = isViewer();
+      var html = '<div class="profile">' + avatar(name, 'lg') + '<h2>' + escHtml(name) + '</h2>' +
+        (viewer ? '<span class="viewtag">👁 ' + t('viewOnly') + '</span>' : '<p>' + (admin ? t('admin') : t('teamMember')) + '</p>') + '</div>';
       html += pushCardHtml();
       var lb = function(act, label) { return '<button class="lbtn" data-act="' + act + '"><span class="grow">' + label + '</span><span class="chev">' + ICON.chev + '</span></button>'; };
-      html += '<div class="card">' + (admin ? '' : lb('openMyPoints', '⭐ ' + t('myPoints'))) + lb('openTour', '📖 ' + t('quickStart')) +
+      html += '<div class="card">' + (admin ? '' : lb('openDashboard', '📊 ' + t('dashboard'))) + (admin || viewer ? '' : lb('openMyPoints', '⭐ ' + t('myPoints'))) +
+        (viewer ? '' : lb('openTour', '📖 ' + t('quickStart'))) +
         '<a class="lbtn" href="guide.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="grow">🖨 ' + t('printGuide') + '</span><span class="chev">' + ICON.chev + '</span></a></div>';
       html += '<div class="card"><h3>' + t('settings') + '</h3>' +
         '<div class="setlabel">' + t('language') + '</div>' + seg('setLang', [['en','🇺🇸 English'],['blend',t('blend')],['es','🇲🇽 Español']], getLang()) +
@@ -1533,7 +1631,7 @@
         '<div class="setlabel">' + t('textSize') + '</div>' + seg('setSize', [['small','A','.82rem'],['medium','A','1rem'],['large','A','1.2rem'],['huge','A','1.42rem']], lsGet('ssl_fs', 'medium')) + '</div>';
       if (admin) {
         var ab = function(act, label) { return '<button class="lbtn" data-act="' + act + '"><span class="grow">' + label + '</span><span class="chev">' + ICON.chev + '</span></button>'; };
-        html += '<div class="card"><h3>' + t('adminTools') + '</h3>' + ab('openTeam', t('teamMembers')) + ab('openDashboard', t('dashboard')) + ab('openGoal', t('goalPoints')) +
+        html += '<div class="card"><h3>' + t('adminTools') + '</h3>' + ab('openTeam', t('teamMembers')) + ab('openDashboard', t('dashboard')) +
           ab('openTranslations', t('translations')) + ab('openWalkthrough', t('walkthrough')) + ab('openTemplates', t('templates')) +
           ab('openLocations', t('locations')) + ab('openLoginLog', t('loginLog')) + ab('openStats', t('stats')) + ab('openPushStatus', t('notifications')) +
           ab('openArchive', t('archiveExport')) + ab('openHealth', t('health')) + '</div>';
@@ -1675,14 +1773,15 @@
       if (!task) return;
       TR = []; S.taskArchived = !!task.Archived;
       var arch = S.taskArchived, tid = task['Task ID'];
-      var admin = isAdmin(), done = isDone(task), overdue = isOverdue(task);
+      var admin = isAdmin(), done = isDone(task), overdue = isOverdue(task), work = canWork(task);
       var tt = trText('task-title', tid, titleOf(task), task.Title), dd = trText('task-desc', tid, descOf(task), task.Description);
       // Keep anything typed or picked in the comment / subtask boxes across re-renders
       var keepComment = $('commentText') ? $('commentText').value : '', keepSub = $('newSubtask') ? $('newSubtask').value : '';
       var keepFiles = $('commentPhoto'), keepMsg = $('commentMsg') ? $('commentMsg').innerHTML : '';
-      // ‹ Back on the left; Mark complete and ••• (copy link, plus admin actions) on the right
+      // ‹ Back on the left; Mark complete and ••• (copy link, plus admin actions) on the right.
+      // Mark complete shows only to people who may complete this task (see canWork).
       var html = '<div class="topbar"><button class="pillbtn back" data-act="closeTop">' + ICON.back + t('back') + '</button><span class="spacer"></span>' +
-        (arch ? '' : '<button class="pillbtn' + (done ? ' done' : '') + '" id="completeBtn" data-act="' + (done ? 'reopenTask' : 'completeTask') + '">' + ICON.check + (done ? t('completedPill') : t('markComplete')) + '</button>') +
+        (arch || !work ? '' : '<button class="pillbtn' + (done ? ' done' : '') + '" id="completeBtn" data-act="' + (done ? 'reopenTask' : 'completeTask') + '">' + ICON.check + (done ? t('completedPill') : t('markComplete')) + '</button>') +
         '<button class="iconbtn" data-act="openMenu" aria-label="More">' + ICON.more + '</button></div>';
       html += badgesHtml(task) +
         '<h1 class="d-title' + (tt.orig ? ' origtext' : '') + '">' + escHtml(tt.primary) + '</h1>' + (tt.secondary ? '<div class="d-sub">' + secFlag() + escHtml(tt.secondary) + '</div>' : '') +
@@ -1728,7 +1827,10 @@
           var nc = S.comments.filter(function(c) { return c['Subtask ID'] === sid; }).length;
           var np = S.photos.filter(function(ph) { return ph['Subtask ID'] === sid; }).length;
           if (nc || np) meta.push((nc ? '💬 ' + nc : '') + (nc && np ? ' · ' : '') + (np ? '📷 ' + np : ''));
-          return '<div class="sub' + (s.Done ? ' done' : '') + (skipped ? ' skipped' : '') + '"><button class="check' + (s.Done ? ' done' : '') + '" data-act="toggleSub" data-arg="' + escHtml(sid) + '"' + (skipped ? ' disabled' : '') + '>' + ICON.check + '</button>' +
+          // Only people who may work on the task can check subtasks off; others see the check marks
+          var box = work ? '<button class="check' + (s.Done ? ' done' : '') + '" data-act="toggleSub" data-arg="' + escHtml(sid) + '"' + (skipped ? ' disabled' : '') + '>' + ICON.check + '</button>'
+            : '<span class="check' + (s.Done ? ' done' : '') + '">' + ICON.check + '</span>';
+          return '<div class="sub' + (s.Done ? ' done' : '') + (skipped ? ' skipped' : '') + '">' + box +
             '<div class="sub-text"><span class="sub-line">' + escHtml(txt.primary) + '</span>' + (txt.secondary ? '<small class="sub-line">' + secFlag() + escHtml(txt.secondary) + '</small>' : '') +
             (meta.length ? '<span class="sub-meta">' + meta.join(' · ') + '</span>' : '') + '</div>' +
             '<button class="iconbtn" data-act="subNote" data-arg="' + escHtml(sid) + '" aria-label="' + t('subNote') + '">💬</button>' +
@@ -1762,7 +1864,7 @@
       if (arch) html += '</div>';
       else html += '<div style="margin-top:.9rem" id="commentBox">' +
         (aboutSub ? '<div class="forsub"><span>' + escHtml(t('aboutSub', { text: pickText(aboutSub['Text EN'], aboutSub['Text ES'], aboutSub.Text).primary })) + '</span><button class="iconbtn" data-act="clearSubNote" aria-label="' + t('clear') + '">' + ICON.x + '</button></div>' : '') +
-        chipsHtml() +
+        (isViewer() ? '' : chipsHtml()) +
         '<div class="field"><label>' + t('addComment') + ' · ' + escHtml(getUserName()) + '</label><textarea id="commentText" placeholder="' + t('commentPh') + '"></textarea><div class="mic">' + t('micHint') + '</div></div>' +
         '<div class="field"><label>' + t('addPhotos') + '</label><input type="file" id="commentPhoto" accept="image/*" multiple></div><div id="commentMsg"></div>' +
         '<button class="btn block" id="commentBtn" data-act="postComment">' + t('post') + '</button></div></div>';
@@ -1932,7 +2034,8 @@
     // ── ••• menu: copy link for everyone; edit / duplicate / delete for admins ──
     function openMenu() {
       var task = taskById(S.taskId), arch = !!(task && task.Archived);
-      $('menu').innerHTML = '<button data-act="menuCopyLink">' + ICON.link + t('copyLink') + '</button>' +
+      $('menu').innerHTML = (isAdmin() && !arch ? '<button data-act="menuShare">' + ICON.share + t('share') + '</button>' : '') +
+        '<button data-act="menuCopyLink">' + ICON.link + t('copyLink') + '</button>' +
         (isAdmin() && arch ? '<button data-act="menuRestore">' + ICON.refresh + t('restore') + '</button>' : '') +
         (isAdmin() && !arch ? '<button data-act="menuEdit">' + ICON.pencil + t('editTask') + '</button>' +
           '<button data-act="menuDuplicate">' + ICON.copy + t('duplicateTask') + '</button>' +
@@ -1941,6 +2044,35 @@
       $('menu').classList.add('open'); $('menuScrim').classList.add('on');
     }
     function closeMenu() { $('menu').classList.remove('open'); $('menuScrim').classList.remove('on'); }
+    // Share (admins): a reminder for the crew, in the same words as the iPhone shortcut's WhatsApp
+    // message, sent through the phone's share sheet. Copied instead when sharing isn't available.
+    var EN_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    function shareText(task) {
+      var id = String(task['Task ID'] || ''), m = /^([0-9a-f]{8})-/i.exec(id);
+      var url = 'https://jmixon12.github.io/ssg-tasks/' + (m ? '?t=' + m[1].toLowerCase() : '?task=' + encodeURIComponent(id));
+      var d = parseLocalDate(task['Due Date']);
+      var due = d ? EN_DAYS[d.getDay()] + ', ' + MONTHS_LONG.en[d.getMonth()] + ' ' + d.getDate() + (isOverdue(task) ? ' (overdue)' : '') : 'No due date';
+      var desc = task['Description EN'] || task.Description || '';
+      return '*Ver la traducción al español en la app de tareas:* ' + url + '\n\n' +
+        '*Task reminder:* ' + (task['Title EN'] || task.Title || '') + '\n' +
+        (desc ? '*Description:* ' + desc + '\n' : '') +
+        '*Due:* ' + due + '\n' +
+        '*Assigned to:* ' + (task.Assignee || '') + '\n\n' +
+        "*Debe marcar esta tarea como 'Completa' en la app cuando esté terminada.*";
+    }
+    function shareTask() {
+      var task = taskById(S.taskId); if (!task || !isAdmin()) return;
+      var text = shareText(task);
+      var copy = function() {
+        var ok = function() { showToast(t('messageCopied')); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function() { window.prompt(t('share'), text); });
+        else window.prompt(t('share'), text);
+      };
+      if (!navigator.share) { copy(); return; }
+      try {
+        navigator.share({ text: text }).then(function() {}, function(e) { if (!e || e.name !== 'AbortError') copy(); });
+      } catch(e) { copy(); }
+    }
     function copyLink() {
       var url = location.origin + location.pathname + '?task=' + encodeURIComponent(S.taskId);
       var ok = function() { showToast(t('linkCopied')); };
@@ -1962,7 +2094,7 @@
         loadTasks(); if (want) loadMyStats(true);
         var task = taskById(taskId);
         if (want && S.taskId === taskId && task && !isDone(task) && !openSubs(S.subtasks).length) {
-          openAsk(t('markComplete'), '<p class="ask-body">' + escHtml(t('allSubsDoneQ')) + '</p>', [
+          openAsk(t('hMarkComplete'), '<p class="ask-body">' + escHtml(t('allSubsDoneQ')) + '</p>', [
             { label: t('markComplete'), cls: 'btn', fn: function() { closeTopSheet(); if (S.taskId === taskId) changeStatus(taskId, true); } },
             { label: t('notYet'), cls: 'btn ghost', fn: closeTopSheet }
           ]);
@@ -2090,7 +2222,7 @@
       var pri = ['Urgent','High','Medium','Low'].map(function(p) { return opt(p, t(p), v('Priority', 'Medium')); }).join('');
       var rec = [['None', t('never')], ['Daily', t('Daily')], ['Weekly', t('Weekly')], ['Monthly', t('Monthly')], ['Yearly', t('Yearly')]].map(function(r) { return opt(r[0], r[1], v('Recurrence', 'None')); }).join('');
       $('formSheetInner').innerHTML =
-        '<div class="topbar"><button class="textbtn" data-act="closeTop">' + t('cancel') + '</button><div class="ttl">' + (editing ? t('editTask') : task ? t('duplicateTask') : t('newTask')) + '</div>' +
+        '<div class="topbar"><button class="textbtn" data-act="closeTop">' + t('cancel') + '</button><div class="ttl">' + (editing ? t('hEditTask') : task ? t('hDuplicateTask') : t('hNewTask')) + '</div>' +
         '<button class="textbtn strong" id="formSave" data-act="saveForm" data-arg="' + mode + '">' + (editing ? t('save') : t('create')) + '</button></div>' +
         '<div class="pad"><div id="formMsg"></div>' +
         (isAdmin() && mode === 'create' ? '<div class="field"><label>' + t('template') + '</label><select id="fTemplate" data-change="fTemplate">' + templateOptions() + '</select></div>' : '') +
@@ -2180,7 +2312,7 @@
     // Admins only (the server checks the PIN). No password: a confirmation is enough.
     function openDelete() {
       var task = taskById(S.taskId);
-      openAsk(t('deleteQ'), (task ? '<p style="margin-top:0"><b>' + escHtml(titleOf(task).primary) + '</b></p>' : '') + '<p class="muted ask-body">' + t('deleteBody') + '</p>', [
+      openAsk(t('hDeleteQ'), (task ? '<p style="margin-top:0"><b>' + escHtml(titleOf(task).primary) + '</b></p>' : '') + '<p class="muted ask-body">' + t('deleteBody') + '</p>', [
         { label: t('del'), cls: 'btn danger', fn: confirmDelete },
         { label: t('cancel'), cls: 'btn ghost', fn: closeTopSheet }
       ]);
@@ -2333,7 +2465,7 @@
         teamCache = r.members.sort(function(a, b) { return a.name.localeCompare(b.name); });
         var opts = teamCache.map(function(m) { return opt(m.name, m.name, ''); }).join('');
         var list = teamCache.map(function(m) {
-          var tags = []; if (m.admin) tags.push(t('admin')); tags.push(m.hasPin ? 'PIN ✓' : t('noPin'));
+          var tags = []; if (m.admin) tags.push(t('admin')); if (m.viewer && !m.admin) tags.push('👁 ' + t('viewOnly')); tags.push(m.hasPin ? 'PIN ✓' : t('noPin'));
           if (m.lang) tags.push(LANG_LABELS[m.lang] + (m.lang === 'blend' && m.primary ? ' (' + LANG_LABELS[m.primary] + ')' : ''));
           return '<div class="lbtn">' + avatar(m.name, 'sm') + '<span class="grow">' + escHtml(m.name) + '</span><span class="muted" style="font-size:.85rem">' + escHtml(tags.join(' · ')) + '</span></div>';
         }).join('');
@@ -2538,17 +2670,19 @@
         switchTab(tab);
       },
       resetFilters: function() { resetFilters(); renderFloatbar(); renderTasks(); },
-      refresh: function() { loadAll(true); },
+      refresh: refreshNow,
       openTask: function(id) { openTask(id); }, toggleSec: toggleSection, goSection: goToSection, goLocation: goLocation,
       toggleView: function() { S.view = S.view === 'location' ? 'date' : 'location'; lsSet('ssl_view', S.view); renderFloatbar(); renderTasks(); },
       openFilters: openFilters, applyFilters: function() { applyFilters(false); }, clearFilters: function() { applyFilters(true); },
-      newTask: function() { openForm('create'); },
+      newTask: function() { if (!isViewer()) openForm('create'); },
       closeTop: closeTopSheet, openMenu: openMenu, closeMenu: closeMenu,
       menuEdit: function() { closeMenu(); openForm('edit'); }, menuDuplicate: function() { closeMenu(); openForm('duplicate'); },
-      menuCopyLink: function() { closeMenu(); copyLink(); }, menuDelete: function() { closeMenu(); openDelete(); },
+      menuCopyLink: function() { closeMenu(); copyLink(); }, menuShare: function() { closeMenu(); shareTask(); }, menuDelete: function() { closeMenu(); openDelete(); },
       editGps: openGps, gpsHere: gpsHere, saveGps: function() { saveGps(false); }, clearGps: function() { saveGps(true); },
-      copyLink: copyLink, completeTask: completeTask, reopenTask: function() { reopenTask(); },
-      toggleSub: toggleSub, addSub: addSub, editSub: editSub, deleteSub: deleteSub,
+      copyLink: copyLink,
+      completeTask: function() { if (canWork(taskById(S.taskId))) completeTask(); },
+      reopenTask: function() { if (canWork(taskById(S.taskId))) reopenTask(); },
+      toggleSub: function(id) { if (canWork(taskById(S.taskId))) toggleSub(id); }, addSub: addSub, editSub: editSub, deleteSub: deleteSub,
       subNote: subNote, clearSubNote: function() { S.commentSub = ''; renderTaskSheet(); },
       askBtn: function(i) { var b = ASK[+i]; if (b && b.fn) b.fn(); },
       postComment: postComment, openPhoto: openPhoto,
@@ -2568,16 +2702,16 @@
         var me = getUserName();
         var opts = [{ value: '__me', label: t('me') + ' (' + me + ')', avatar: me }, { value: 'Team', label: t('team'), avatar: 'Team' }]
           .concat(S.team.filter(function(n) { return n !== me; }).map(function(n) { return { value: n, label: n, avatar: n }; }));
-        openPicker(t('tasksAssignedTo'), opts, function(o) { setSearchMode('assignee', o.value, o.label); });
+        openPicker(t('hTasksAssignedTo'), opts, function(o) { setSearchMode('assignee', o.value, o.label); });
       },
       pickLocation: function() {
         var opts = S.locations.map(function(n) { return { value: n, label: n, color: colorFor(n) }; }).concat([{ value: '__none', label: t('noLocation') }]);
-        openPicker(t('tasksAt'), opts, function(o) { setSearchMode('location', o.value, o.label); });
+        openPicker(t('hTasksAt'), opts, function(o) { setSearchMode('location', o.value, o.label); });
       },
       pick: function(i) { var o = PICK.options[+i], cb = PICK.cb; closeTopSheet(); if (cb && o) cb(o); },
-      searchCreated: function() { setSearchMode('created', '', t('iCreated')); },
-      searchAssignedOthers: function() { setSearchMode('assignedOthers', '', t('iAssigned')); },
-      searchCompleted: function() { setSearchMode('completed', '', t('recentlyCompleted')); },
+      searchCreated: function() { setSearchMode('created', '', t('hICreated')); },
+      searchAssignedOthers: function() { setSearchMode('assignedOthers', '', t('hIAssigned')); },
+      searchCompleted: function() { setSearchMode('completed', '', t('hRecentlyCompleted')); },
       clearSearch: function() { S.search = { mode: '', arg: '', label: '' }; renderSearchResults(); }
     };
     document.addEventListener('click', function(e) {
@@ -2612,16 +2746,16 @@
     //      WALKTHROUGH, TEMPLATES, ADMIN PANEL, QUICK-START
     // ═══════════════════════════════════════════
     Object.assign(STR, {
-      whoAreYou: ['Who are you?', '¿Quién es usted?'], hiName: ['Hi {name}', 'Hola {name}'], enterPin: ['Enter your PIN', 'Ingrese su PIN'],
+      whoAreYou: ['Who Are You?', '¿Quién es usted?'], hiName: ['Hi {name}', 'Hola {name}'], enterPin: ['Enter your PIN', 'Ingrese su PIN'],
       notYou: ['Not you?', '¿No es usted?'], forgotPin: ['Forgot your PIN? Ask J.D.', '¿Olvidó su PIN? Pregúntele a J.D.'],
       newTag: ['NEW', 'NUEVA'], updTag: ['UPDATED', 'ACTUALIZADA'], newLabel: ['New', 'Nuevo'],
-      bannerTitle: ['Since you last looked', 'Desde la última vez'], nNew: ['{n} new', '{n} nuevas'], nUpd: ['{n} updated', '{n} actualizadas'],
+      bannerTitle: ['Since You Last Looked', 'Desde la última vez'], nNew: ['{n} New', '{n} nuevas'], nUpd: ['{n} Updated', '{n} actualizadas'],
       markAllSeen: ['Mark all as seen', 'Marcar todo como visto'], moreN: ['+{n} more in Tasks', '+{n} más en Tareas'],
-      myDay: ['My day', 'Mi día'], assignedToMe: ['Assigned to me', 'Asignadas a mí'], allClear: ['Nothing due. Nice work! 🎉', 'Nada pendiente. ¡Buen trabajo! 🎉'],
+      myDay: ['My Day', 'Mi día'], assignedToMe: ['Assigned to me', 'Asignadas a mí'], allClear: ['Nothing due. Nice work! 🎉', 'Nada pendiente. ¡Buen trabajo! 🎉'],
       points: ['points', 'puntos'], pointsCap: ['Points', 'Puntos'], streak: ['day streak', 'días seguidos'], streakCap: ['Streak', 'Racha'],
       teamOnTime: ['Team on time', 'Equipo a tiempo'], lastMonth: ['last month {p}', 'mes pasado {p}'], thisMonth: ['This month', 'Este mes'],
-      myPoints: ['My points', 'Mis puntos'], badges: ['Badges', 'Insignias'], bestStreak: ['Best streak: {n} days', 'Mejor racha: {n} días'],
-      howPoints: ['How to earn points', 'Cómo ganar puntos'],
+      myPoints: ['My Points', 'Mis puntos'], badges: ['Badges', 'Insignias'], bestStreak: ['Best streak: {n} days', 'Mejor racha: {n} días'],
+      howPoints: ['How to Earn Points', 'Cómo ganar puntos'],
       pointsHelp: ['Finish a task: 5–20 (by priority) · On time: +5 · With an after photo: +5 · Photo: 3 · Comment: 2 · Checklist item: 2 · "I\'m on it": 1 · Active day: 2. Weekends never break your streak.',
         'Terminar una tarea: 5–20 (según prioridad) · A tiempo: +5 · Con foto final: +5 · Foto: 3 · Comentario: 2 · Punto de la lista: 2 · "Yo me encargo": 1 · Día activo: 2. Los fines de semana nunca rompen su racha.'],
       teamOnTimeNote: ['Team-wide: completed crew tasks with a due date, done on or before that date.', 'Todo el equipo: tareas completadas con fecha, hechas en o antes de esa fecha.'],
@@ -2641,11 +2775,11 @@
       posted: ['Posted', 'Publicado'], quickReply: ['Quick reply', 'Respuesta rápida'],
       showOrig: ['Show original', 'Ver original'], showTr: ['Show translation', 'Ver traducción'], original: ['Original', 'Original'],
       reportTr: ['⚑ Translation problem', '⚑ Problema de traducción'], editTr: ['✎ Edit translation', '✎ Editar traducción'],
-      reportTitle: ['Translation problem', 'Problema de traducción'], whatWrong: ["What's wrong? (required)", '¿Qué está mal? (obligatorio)'],
+      reportTitle: ['Translation Problem', 'Problema de traducción'], whatWrong: ["What's wrong? (required)", '¿Qué está mal? (obligatorio)'],
       reportSent: ['Thanks. J.D. will fix it.', 'Gracias. J.D. lo va a corregir.'], send: ['Send', 'Enviar'], whatWrongReq: ['Please say what is wrong', 'Por favor diga qué está mal'],
       english: ['English', 'Inglés'], spanish: ['Spanish', 'Español'],
       history: ['History', 'Historial'], noHistory: ['No changes yet', 'Sin cambios'],
-      viewAs: ['View', 'Vista'], byMap: ['Map', 'Mapa'], byWeek: ['Week', 'Semana'], notOnMap: ['Not on the map ({n})', 'Sin ubicación en el mapa ({n})'],
+      viewAs: ['View', 'Vista'], byMap: ['Map', 'Mapa'], byWeek: ['Week', 'Semana'], notOnMap: ['Not on the Map ({n})', 'Sin ubicación en el mapa ({n})'],
       mapNone: ['No open tasks have a map location yet. Set pins for locations in Account → Locations.', 'Ninguna tarea abierta tiene ubicación en el mapa. Ponga pines en Cuenta → Ubicaciones.'],
       mapFailed: ['The map could not load. Check your connection.', 'No se pudo cargar el mapa. Verifique su conexión.'],
       thisWeekBtn: ['This week', 'Esta semana'], weekOf: ['Week of {date}', 'Semana del {date}'], nothingDue: ['Nothing due', 'Nada pendiente'],
@@ -2659,27 +2793,62 @@
       includeArchived: ['Include archived tasks', 'Incluir tareas archivadas'], archived: ['Archived', 'Archivada'], restore: ['Restore', 'Restaurar'], restored2: ['Task restored', 'Tarea restaurada'],
       viaComment: ['💬 in comments', '💬 en comentarios'],
       dashboard: ['Dashboard', 'Panel'], lastSeen: ['Last seen', 'Última vez'], done30: ['Done (30d)', 'Hechas (30d)'], open: ['Open', 'Abiertas'],
-      failedPins: ['Wrong PINs (7 days)', 'PIN incorrectos (7 días)'], needsHelpNow: ['Needs help now', 'Necesita ayuda ahora'], openFlags: ['Translation problems', 'Problemas de traducción'],
+      failedPins: ['Wrong PINs (7 days)', 'PIN incorrectos (7 días)'], needsHelpNow: ['Needs Help Now', 'Necesita ayuda ahora'], openFlags: ['Translation Problems', 'Problemas de traducción'],
       teamTasksLine: ['Team tasks', 'Tareas del equipo'], never2: ['Never', 'Nunca'],
-      goalPoints: ['Team goal & points', 'Meta del equipo y puntos'], goalTasks: ['Tasks completed', 'Tareas completadas'], goalPts: ['Team points', 'Puntos del equipo'], goalOnTime: ['On-time %', '% a tiempo'],
-      reward: ['Reward', 'Premio'], overall: ['Overall', 'Total'], setTargets: ['Targets for this month', 'Metas de este mes'], goalMet: ['🎉 Goal met!', '🎉 ¡Meta cumplida!'],
-      goalHidden: ['Only admins see the team goal.', 'Solo los administradores ven la meta.'], pointsLog: ['Points log', 'Registro de puntos'], revoke: ['Revoke', 'Quitar'],
+      goalPoints: ['Team Goals & Points', 'Metas del equipo y puntos'], goalTasks: ['Tasks completed', 'Tareas completadas'], goalPts: ['Team points', 'Puntos del equipo'], goalOnTime: ['On-time %', '% a tiempo'],
+      reward: ['Reward', 'Premio'], overall: ['Overall', 'Total'], setTargets: ['Targets for This Month', 'Metas de este mes'], goalMet: ['🎉 Goal met!', '🎉 ¡Meta cumplida!'],
+      goalHidden: ['Only admins see the team goal.', 'Solo los administradores ven la meta.'], pointsLog: ['Points Log', 'Registro de puntos'], revoke: ['Revoke', 'Quitar'],
       revokeQ: ['Revoke {n} points from {name}?', '¿Quitar {n} puntos a {name}?'], revoked: ['Revoked', 'Quitado'], person: ['Person', 'Persona'], month: ['Month', 'Mes'],
-      translations: ['Translations', 'Traducciones'], glossary: ['Field glossary', 'Glosario'], glossaryHint: ['These words are always translated this way, before machine translation.', 'Estas palabras siempre se traducen así, antes de la traducción automática.'],
+      translations: ['Translations', 'Traducciones'], glossary: ['Field Glossary', 'Glosario'], glossaryHint: ['These words are always translated this way, before machine translation.', 'Estas palabras siempre se traducen así, antes de la traducción automática.'],
       noFlags: ['No open translation problems', 'No hay problemas de traducción'], openTask2: ['Open task', 'Abrir tarea'], closeFlag: ['Close', 'Cerrar'],
-      archiveExport: ['Archive & export', 'Archivo y exportar'], archiveOlder: ['Archive completed tasks older than (days)', 'Archivar tareas completadas con más de (días)'],
+      archiveExport: ['Archive & Export', 'Archivo y exportar'], archiveOlder: ['Archive completed tasks older than (days)', 'Archivar tareas completadas con más de (días)'],
       archiveBtn: ['Archive now', 'Archivar ahora'], archiveQ: ['Move completed tasks older than {n} days to the Archive sheet? They stay searchable.', '¿Mover las tareas completadas con más de {n} días a la hoja Archive? Se pueden seguir buscando.'],
       archivedN: ['{n} tasks archived', '{n} tareas archivadas'], exportCsv: ['Export CSV', 'Exportar CSV'], from: ['From', 'Desde'], to: ['To', 'Hasta'],
       csvTasks: ['Tasks', 'Tareas'], csvTime: ['Hours (payroll)', 'Horas (nómina)'], csvPoints: ['Points', 'Puntos'], download: ['Download', 'Descargar'], exported: ['{n} rows exported', '{n} filas exportadas'],
-      health: ['Health check', 'Revisión de datos'], hBlank: ['Blank rows', 'Filas vacías'], hDup: ['Duplicate tasks', 'Tareas duplicadas'], hMissing: ['Missing translations', 'Traducciones faltantes'],
+      health: ['Health Check', 'Revisión de datos'], hBlank: ['Blank rows', 'Filas vacías'], hDup: ['Duplicate tasks', 'Tareas duplicadas'], hMissing: ['Missing translations', 'Traducciones faltantes'],
       hOrphans: ['Orphaned comments / photos / subtasks', 'Comentarios / fotos / subtareas huérfanos'], hUploaded: ['Photos with an email instead of a name', 'Fotos con correo en vez de nombre'],
       fix: ['Fix', 'Arreglar'], allGood: ['✓ All good', '✓ Todo bien'], fixedN: ['Fixed {n}', 'Arreglados {n}'], backupNow: ['Back up now', 'Respaldar ahora'],
       backupNote: ['A copy of the spreadsheet is saved every Monday; the last 8 are kept in the "Task Backups" folder.', 'Cada lunes se guarda una copia de la hoja; se conservan las últimas 8 en la carpeta "Task Backups".'],
-      makeAdmin: ['Make admin', 'Hacer administrador'], removeAdmin: ['Remove admin', 'Quitar administrador'], pinAdmin: ['PIN, admin & removal', 'PIN, administrador y eliminación'],
-      tour1t: ['Your day', 'Su día'], tour1: ['Home shows what is overdue, what is due today, and what is assigned to you. Tap a task to open it.', 'Inicio muestra lo vencido, lo de hoy y lo asignado a usted. Toque una tarea para abrirla.'],
-      tour2t: ['Tell us how it is going', 'Cuéntenos cómo va'], tour2: ['Inside a task: tap Started, Need help, or Done. Need help alerts J.D. right away.', 'Dentro de una tarea: toque Empecé, Necesito ayuda o Terminé. Necesito ayuda le avisa a J.D. enseguida.'],
-      tour3t: ['Photos, comments, points', 'Fotos, comentarios, puntos'], tour3: ['Add a photo, tap a quick reply, or use the microphone to talk. You earn points and keep a streak for your work.', 'Agregue una foto, toque una respuesta rápida o use el micrófono para hablar. Gana puntos y mantiene una racha por su trabajo.'],
-      next: ['Next', 'Siguiente'], gotIt: ['Got it', 'Entendido'], quickStart: ['Quick-start guide', 'Guía rápida'], printGuide: ['Printable guide', 'Guía para imprimir']
+      makeAdmin: ['Make admin', 'Hacer administrador'], removeAdmin: ['Remove admin', 'Quitar administrador'], pinAdmin: ['PIN, Access & Removal', 'PIN, acceso y eliminación'],
+      tour1t: ['Your Day', 'Su día'], tour1: ['Home shows what is overdue, what is due today, and what is assigned to you. Tap a task to open it.', 'Inicio muestra lo vencido, lo de hoy y lo asignado a usted. Toque una tarea para abrirla.'],
+      tour2t: ['Tell Us How It Is Going', 'Cuéntenos cómo va'], tour2: ["Inside a task: tap I'm on it, Need help, or Done. Need help alerts J.D. right away.", 'Dentro de una tarea: toque Yo me encargo, Necesito ayuda o Terminé. Necesito ayuda le avisa a J.D. enseguida.'],
+      tour3t: ['Photos, Comments, Points', 'Fotos, comentarios, puntos'], tour3: ['Add a photo, tap a quick reply, or use the microphone to talk. You earn points and keep a streak for your work.', 'Agregue una foto, toque una respuesta rápida o use el micrófono para hablar. Gana puntos y mantiene una racha por su trabajo.'],
+      next: ['Next', 'Siguiente'], gotIt: ['Got it', 'Entendido'], quickStart: ['Quick-Start Guide', 'Guía rápida'], printGuide: ['Printable Guide', 'Guía para imprimir']
+    });
+
+    // ── 2026-12-17.4: headings (title case in English), share, view-only access, dashboard ──
+    // Heading-only keys: the same words also appear on buttons and menu items, which stay as they are.
+    Object.assign(STR, {
+      hNewTask: ['New Task', 'Nueva tarea'], hEditTask: ['Edit Task', 'Editar tarea'], hDuplicateTask: ['Duplicate Task', 'Duplicar tarea'],
+      hMarkComplete: ['Mark Complete?', '¿Marcar como completa?'], hDeleteQ: ['Delete This Task?', '¿Eliminar esta tarea?'],
+      hPhotoReq: ['After Photo Required', 'Se requiere foto final'], hEditTr: ['Edit Translation', 'Editar traducción'],
+      hSaveTemplate: ['Save as Template', 'Guardar como plantilla'], hArchiveNow: ['Archive Now', 'Archivar ahora'],
+      hTasksAssignedTo: ['Tasks Assigned To…', 'Tareas asignadas a…'], hTasksAt: ['Tasks at Location…', 'Tareas en la ubicación…'],
+      hICreated: ["Tasks I've Created", 'Tareas que creé'], hIAssigned: ["Tasks I've Assigned to Others", 'Tareas que asigné a otros'],
+      hRecentlyCompleted: ['Recently Completed', 'Completadas recientemente'], hNoLocation: ['No Location', 'Sin ubicación'],
+      share: ['Share', 'Compartir'], messageCopied: ['Message copied.', 'Mensaje copiado.'],
+      viewOnly: ['View only', 'Solo lectura'], makeViewer: ['Make view-only', 'Hacer solo lectura'], removeViewer: ['Remove view-only', 'Quitar solo lectura'],
+      viewOnlyNote: ['View-only people can read tasks and add comments. Making someone view-only removes Admin.', 'Las personas de solo lectura pueden ver tareas y agregar comentarios. Hacer a alguien de solo lectura le quita Administrador.'],
+      // Dashboard
+      dTeam: ['Team', 'Equipo'], dYou: ['You', 'Usted'], dPeople: ['People', 'Personas'], dAlerts: ['Alerts', 'Alertas'],
+      dOpen: ['Open tasks', 'Tareas abiertas'], dOverdue: ['Overdue', 'Atrasadas'], dDone30: ['Done, last 30 days', 'Hechas, últimos 30 días'],
+      dOnTime30: ['On time, last 30 days', 'A tiempo, últimos 30 días'], dAvgDays: ['Avg. days to finish', 'Prom. días para terminar'],
+      dOnTimeMonth: ['Team on time this month', 'Equipo a tiempo este mes'], dOfN: ['{a} of {b}', '{a} de {b}'],
+      dWeekly: ['Completed per Week', 'Completadas por semana'], dWeeklySub: ['Last 8 weeks, Sunday through Saturday', 'Últimas 8 semanas, de domingo a sábado'],
+      dWeeklyYouSub: ['Last 8 weeks. Your tasks are highlighted.', 'Últimas 8 semanas. Sus tareas están resaltadas.'],
+      dRestTeam: ['Rest of the team', 'Resto del equipo'], dWeekOf: ['Week of {date}', 'Semana del {date}'], dSoFar: ['so far', 'hasta ahora'],
+      dByPerson: ['Completed by Person', 'Completadas por persona'], dLast30: ['Last 30 days', 'Últimos 30 días'],
+      dOnTimeByPerson: ['On-Time Rate by Person', 'Porcentaje a tiempo por persona'], dOnTimeSub: ['Last 30 days, tasks with a due date', 'Últimos 30 días, tareas con fecha'],
+      dOpenByPerson: ['Open Tasks by Person', 'Tareas abiertas por persona'], dOnSchedule: ['Not overdue', 'Al día'],
+      dByLocation: ['Open Tasks by Location', 'Tareas abiertas por ubicación'], dTable: ['Show as a table', 'Ver como tabla'],
+      dNoData: ['Nothing to show yet.', 'Aún no hay nada que mostrar.'], dTeamGoal: ['Team Goal', 'Meta del equipo'],
+      dYourStats: ['Your Stats', 'Sus estadísticas'], dTeamStats: ['Team Stats', 'Estadísticas del equipo'], dPointsStreaks: ['Points & Streaks', 'Puntos y rachas'],
+      dActivity: ['Activity by Person', 'Actividad por persona'], dYourOnTime: ['Your on-time rate, last 30 days', 'Su porcentaje a tiempo, últimos 30 días'],
+      dYourDone: ['You finished, last 30 days', 'Usted terminó, últimos 30 días'], dYourOpen: ['Your open tasks', 'Sus tareas abiertas'],
+      dMonthPts: ['Points this month', 'Puntos este mes'], dPointsTotal: ['Points total', 'Puntos en total'],
+      dCrewNote: ['Team numbers count every task you can see in the app.', 'Los números del equipo cuentan todas las tareas que puede ver en la aplicación.'],
+      dAdminNote: ['Team numbers leave out tasks assigned to admins and private tasks. Completed tasks are counted until they are archived.', 'Los números del equipo no cuentan las tareas asignadas a administradores ni las privadas. Las tareas completadas cuentan hasta que se archivan.'],
+      dWeek: ['Week', 'Semana'], dNeedHelp: ['Need help', 'Necesitan ayuda']
     });
 
     // ── Small helpers ───────────────────────────
@@ -2696,7 +2865,7 @@
     function secFlag() { return getPrefLang() === 'es' ? '🇺🇸 ' : '🇲🇽 '; }
 
     // ── NEW / UPDATED (per person, on this device) ──
-    // Admins see it on every task; the crew on their own and Team tasks. Your own changes never count.
+    // Admins and view-only people see it on every task; the crew on their own and Team tasks. Your own changes never count.
     var SEEN = null;
     function seenKey() { return 'ssl_seen:' + getUserName(); }
     function seenState() {
@@ -2713,7 +2882,7 @@
       lsSet(seenKey(), JSON.stringify({ base: s.base, tasks: s.tasks }));
     }
     function newState(task) {
-      if (!task || !getUserName() || (!isAdmin() && !isMineOrTeam(task)) || task.Archived) return '';
+      if (!task || !getUserName() || (!isAdmin() && !isViewer() && !isMineOrTeam(task)) || task.Archived) return '';
       var s = seenState(), me = getUserName(), seen = s.tasks[task['Task ID']], stamp = taskStamp(task), by = task['Last Updated By'] || '';
       if (seen === undefined) {
         if (createdStamp(task) > s.base) return task['Created By'] === me ? '' : 'new';
@@ -2764,7 +2933,7 @@
     S.myStats = null;
     var statsTimer = null;
     function loadMyStats(celebrateGain) {
-      if (isAdmin() || !getPin()) return;
+      if (isAdmin() || isViewer() || !getPin()) return;  // points are for the crew
       clearTimeout(statsTimer);
       statsTimer = setTimeout(function() {
         server(function(r) {
@@ -2774,13 +2943,14 @@
           if (celebrateGain && before !== null && r.points > before && !toastUndoFn) showToast(t('gained', { n: r.points - before }));
           if (S.tab === 'home') renderHome();
           if ($('myPointsBody')) renderMyPoints();
+          if ($('dashBody')) renderDashboard();
         }, function() {}).getMyStatsJSON();
       }, celebrateGain ? 1200 : 0);
     }
     function pctText(o) { return o && o.pct !== null && o.pct !== undefined ? o.pct + '%' : '—'; }
     function pointsStripHtml() {
       var s = S.myStats || lsJSON('ssl_stats:' + getUserName(), null);
-      if (!s) return '';
+      if (!s || isViewer()) return '';
       return '<div class="card"><div class="pts">' +
         '<button data-act="openMyPoints"><b>⭐ ' + s.points + '</b><span>' + t('points') + '</span></button>' +
         '<button data-act="openMyPoints"><b>🔥 ' + s.streak + '</b><span>' + t('streak') + '</span></button>' +
@@ -2806,14 +2976,16 @@
     // ── Crew home: My Day ───────────────────────
     function renderMyDay(html) {
       var me = getUserName(), mine = S.tasks.filter(function(x) { return !isDone(x) && isMineOrTeam(x); });
-      var g = dateGroups(mine), rest = g.week.concat(g.later, g.nodate);
-      html += bannerHtml() + pointsStripHtml();
+      var g = dateGroups(mine);
+      html += bannerHtml() + pointsStripHtml() +
+        '<div class="card" style="padding:.2rem 1.1rem"><button class="lbtn" data-act="openDashboard"><span class="grow">📊 ' + t('dashboard') + '</span><span class="chev">' + ICON.chev + '</span></button></div>';
       var ps = pushState();
       if ((ps === 'default' || ps === 'needs-install' || ps === 'register') && lsGet('ssl_push_nag', '') !== 'off') {
         html += '<div class="card pushnag"><span class="grow">🔔 ' + t('pushNag') + '</span><button class="btn" data-act="goPush">' + ICON.chev + '</button><button class="iconbtn" data-act="hidePushNag" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div>';
       }
       var card = function(cls, title, list) { return list.length ? '<div class="card daycard"><h3 class="' + cls + '"><span>' + title + '</span><span class="muted">' + list.length + '</span></h3><div class="rows">' + list.map(rowHtml).join('') + '</div></div>' : ''; };
-      var body = card('red', t('overdue'), g.overdue) + card('', t('dueToday'), g.today) + card('', t('assignedToMe'), rest);
+      var body = card('red', t('secOverdue'), g.overdue) + card('', t('secToday'), g.today) + card('', t('secWeek'), g.week) +
+        card('', t('secNextWeek'), g.nextweek) + card('', t('secLater'), g.later);
       html += body || '<div class="card"><div class="empty">' + t('allClear') + '</div></div>';
       $('view-home').innerHTML = html;
       void me;
@@ -2825,16 +2997,17 @@
       var html = bannerHtml();
       if (help.length) html += '<div class="card daycard"><h3 class="red"><span>🔴 ' + t('needsHelpNow') + '</span><span class="muted">' + help.length + '</span></h3><div class="rows">' + help.map(rowHtml).join('') + '</div></div>';
       html += '<div class="card"><div class="admingrid">' +
-        '<button class="tile" data-act="openWalkthrough">📷 ' + t('walkthrough') + '</button><button class="tile" data-act="openDashboard">📊 ' + t('dashboard') + '</button>' +
-        '<button class="tile" data-act="openGoal">🏆 ' + t('goalPoints') + '</button><button class="tile" data-act="openTranslations">🇲🇽 ' + t('translations') + '</button></div></div>';
+        '<button class="tile" data-act="openWalkthrough">📷 ' + t('walkthrough') + '</button><button class="tile" data-act="openDashboard">📊 ' + t('dashboard') + '</button></div></div>';
       return html;
     }
 
     // ── Task detail: work status, claim, photo rule, hours, history, translation tools ──
     function workBarHtml(task) {
-      if (isDone(task) || task.Archived || !isMineOrTeam(task)) return '';
+      if (isDone(task) || task.Archived || !isMineOrTeam(task) || !canWork(task)) return '';
       var ws = task['Work Status'] || '';
-      return '<div class="workbar"><button class="wb' + (ws === 'Started' ? ' on' : '') + '" data-act="workStatus" data-arg="Started">▶ ' + t('wsStarted') + '</button>' +
+      // "I'm on it" is one button: it sets the work status to Started, and on a Team task nobody has
+      // taken yet the server also makes it yours (the claim). Tapping it again undoes both.
+      return '<div class="workbar"><button class="wb' + (ws === 'Started' ? ' on' : '') + '" data-act="workStatus" data-arg="Started">' + t('claimIt') + '</button>' +
         '<button class="wb help' + (ws === 'Need Help' ? ' on' : '') + '" data-act="workStatus" data-arg="Need Help">🔴 ' + t('wsHelp') + '</button>' +
         '<button class="wb done" data-act="completeTask">✓ ' + t('wsDone') + '</button></div>';
     }
@@ -2845,9 +3018,9 @@
       else if (task['Started At']) out += '<div class="wsline">' + escHtml(t('wsStartedBy', { name: task['Started By'] || '', when: stampLabel(task['Started At']) })) + '</div>';
       if (task.Assignee === 'Team' && !task.Archived) {
         var c = task['Claimed By'] || '', me = getUserName();
-        if (!c) out += '<div class="claim"><button class="btn" data-act="claim" data-arg="1">' + t('claimIt') + '</button></div>';
-        else if (c === me) out += '<div class="claim"><span class="green">' + t('youreOnIt') + '</span><button class="pillbtn" data-act="claim" data-arg="0">' + t('release') + '</button></div>';
-        else out += '<div class="claim"><span>' + escHtml(t('onIt', { name: c })) + '</span>' + (isAdmin() ? '<button class="pillbtn" data-act="claim" data-arg="0">' + t('release') + '</button>' : '') + '</div>';
+        // Taking a Team task happens through "I'm on it" in the bar above; admins can still release someone else's
+        if (c === me) out += '<div class="claim"><span class="green">' + t('youreOnIt') + '</span></div>';
+        else if (c) out += '<div class="claim"><span>' + escHtml(t('onIt', { name: c })) + '</span>' + (isAdmin() ? '<button class="pillbtn" data-act="claim" data-arg="0">' + t('release') + '</button>' : '') + '</div>';
       }
       return out;
     }
@@ -2862,15 +3035,21 @@
     function setWorkStatus(status) {
       var id = S.taskId, task = taskById(id); if (!task) return;
       if (task['Work Status'] === status) status = '';  // tapping the lit button turns it off
-      var prev = { ws: task['Work Status'], sa: task['Started At'], sb: task['Started By'], by: task['Status By'] };
-      task['Work Status'] = status; task['Status By'] = status ? getUserName() : '';
-      if (status && !task['Started At']) { task['Started At'] = nowStamp(); task['Started By'] = getUserName(); }
+      var me = getUserName(), prev = { 'Work Status': task['Work Status'], 'Started At': task['Started At'], 'Started By': task['Started By'], 'Status By': task['Status By'], 'Claimed By': task['Claimed By'] };
+      task['Work Status'] = status; task['Status By'] = status ? me : '';
+      if (status && !task['Started At']) { task['Started At'] = nowStamp(); task['Started By'] = me; }
+      // Shown right away; the server does the same: Started takes an unclaimed Team task, and turning it off lets yours go
+      if (task.Assignee === 'Team') {
+        if (status === 'Started' && !task['Claimed By']) task['Claimed By'] = me;
+        else if (!status && task['Claimed By'] === me) task['Claimed By'] = '';
+      }
       renderTaskSheet(); renderLists();
+      var undo = function(msg) { Object.assign(task, prev); renderTaskSheet(); renderLists(); showToast(msg); };
       server(function(r) {
-        if (!r.success) { Object.assign(task, { 'Work Status': prev.ws, 'Started At': prev.sa, 'Started By': prev.sb, 'Status By': prev.by }); renderTaskSheet(); showToast(r.error || 'Error'); return; }
+        if (!r.success) { undo(r.error || 'Error'); loadTasks(); return; }
         if (status === 'Need Help') showToast(t('helpSent'));
-        loadTasks(); loadMyStats(true);
-      }, function(m) { Object.assign(task, { 'Work Status': prev.ws, 'Started At': prev.sa }); renderTaskSheet(); showToast(m); }).setWorkStatus(id, status);
+        loadTasks(function() { if (S.taskId === id) renderTaskSheet(); }); loadMyStats(true);
+      }, undo).setWorkStatus(id, status);
     }
     function claimTask(on) {
       var id = S.taskId, task = taskById(id); if (!task) return;
@@ -2887,7 +3066,7 @@
       return S.photos.some(function(p) { var by = String(p['Uploaded By'] || ''); return by === me || (by && by !== task['Created By'] && !isAdminName(by)); });
     }
     function askAfterPhoto(id) {
-      openAsk('📷 ' + t('photoReq'), '<p class="ask-body">' + escHtml(t('photoNeeded')) + '</p><div class="field"><input type="file" id="askPhoto" accept="image/*" capture="environment"></div>', [
+      openAsk('📷 ' + t('hPhotoReq'), '<p class="ask-body">' + escHtml(t('photoNeeded')) + '</p><div class="field"><input type="file" id="askPhoto" accept="image/*" capture="environment"></div>', [
         { label: t('uploadComplete'), cls: 'btn', fn: function() {
           var f = $('askPhoto').files && $('askPhoto').files[0];
           if (!f) { fieldError('askPhoto', t('choosePhoto')); return; }
@@ -2953,7 +3132,7 @@
       var tp = pickText(en, es, orig);
       if (orig !== tp.primary && orig !== tp.secondary) b.push('<button data-act="toggleOrig" data-arg="' + i + '">' + (S.showOrig[key] ? t('showTr') : t('showOrig')) + '</button>');
       if (isAdmin()) b.push('<button data-act="editTr" data-arg="' + i + '">' + t('editTr') + '</button>');
-      else if (!S.taskArchived) b.push('<button data-act="reportTr" data-arg="' + i + '">' + t('reportTr') + '</button>');
+      else if (!S.taskArchived && !isViewer()) b.push('<button data-act="reportTr" data-arg="' + i + '">' + t('reportTr') + '</button>');
       return b.length ? '<div class="trtools">' + b.join('') + '</div>' : '';
     }
     // The text to show for an item: the original when "Show original" is on
@@ -2978,7 +3157,7 @@
     var TR_FIELDS = { 'task-title': ['Title EN', 'Title ES'], 'task-desc': ['Description EN', 'Description ES'], comment: ['Text EN', 'Text ES'] };
     function editTr(i) {
       var x = TR[+i]; if (!x) return;
-      openAsk(t('editTr').replace('✎ ', ''), '<p class="muted" style="margin-top:0">' + t('original') + ': ' + escHtml(x.orig) + '</p>' +
+      openAsk(t('hEditTr'), '<p class="muted" style="margin-top:0">' + t('original') + ': ' + escHtml(x.orig) + '</p>' +
         '<div class="field"><label>🇺🇸 ' + t('english') + '</label><textarea id="trEn">' + escHtml(x.en) + '</textarea></div>' +
         '<div class="field"><label>🇲🇽 ' + t('spanish') + '</label><textarea id="trEs">' + escHtml(x.es) + '</textarea></div>', [
         { label: t('save'), cls: 'btn', fn: function() {
@@ -3031,7 +3210,7 @@
     }
     function saveAsTemplate() {
       var task = taskById(S.taskId); if (!task) return;
-      openAsk(t('saveTemplate'), '<div class="field"><label>' + t('templateName') + '</label><input id="tplName" value="' + escHtml(task.Title || '') + '"></div>', [
+      openAsk(t('hSaveTemplate'), '<div class="field"><label>' + t('templateName') + '</label><input id="tplName" value="' + escHtml(task.Title || '') + '"></div>', [
         { label: t('save'), cls: 'btn', fn: function() {
           var name = $('tplName').value.trim(); if (!name) { fieldError('tplName', t('required')); return; }
           setBusy('askBtn0', true);
@@ -3232,14 +3411,15 @@
     }
 
     // ── Admin: team (PINs, admin rights, removal; no password) ──
-    function openTeam2() {
+    // keep: the person to leave selected in the PIN, Access & Removal box after it reloads
+    function openTeam2(keep) {
       adminSheet(t('teamMembers'), '<div class="loading">' + t('loading') + '</div>');
       server(function(r) {
         if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
         teamCache = r.members.sort(function(a, b) { return a.name.localeCompare(b.name); });
         var opts = teamCache.map(function(m) { return opt(m.name, m.name, ''); }).join('');
         var list = teamCache.map(function(m) {
-          var tags = []; if (m.admin) tags.push(t('admin')); tags.push(m.hasPin ? 'PIN ✓' : t('noPin'));
+          var tags = []; if (m.admin) tags.push(t('admin')); if (m.viewer && !m.admin) tags.push('👁 ' + t('viewOnly')); tags.push(m.hasPin ? 'PIN ✓' : t('noPin'));
           if (m.lang) tags.push(LANG_LABELS[m.lang] + (m.lang === 'blend' && m.primary ? ' (' + LANG_LABELS[m.primary] + ')' : ''));
           return '<div class="lbtn">' + avatar(m.name, 'sm') + '<span class="grow">' + escHtml(m.name) + '</span><span class="muted" style="font-size:.85rem">' + escHtml(tags.join(' · ')) + '</span></div>';
         }).join('');
@@ -3251,65 +3431,288 @@
           '<div class="card" style="margin:0"><h3>' + t('pinAdmin') + '</h3><div class="field"><label>' + t('member') + '</label><select id="pinMember" data-change="pinMember">' + opts + '</select></div>' +
           '<div class="field"><label>' + t('newPin') + '</label><input type="password" id="pinNew" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></div><div id="pinAdminMsg"></div>' +
           '<button class="btn block" id="setPinBtn" data-act="admin" data-fn="setPin">' + t('setPin') + '</button>' +
-          '<div class="two" style="margin-top:.6rem"><button class="btn ghost" id="adminToggleBtn" data-act="admin" data-fn="toggleAdmin"></button><button class="btn danger" id="removeBtn" data-act="admin" data-fn="removeMember">' + t('remove') + '</button></div></div>';
+          '<div class="two" style="margin-top:.6rem"><button class="btn ghost" id="adminToggleBtn" data-act="admin" data-fn="toggleAdmin"></button><button class="btn ghost" id="viewerToggleBtn" data-act="admin" data-fn="toggleViewer"></button></div>' +
+          '<div class="hint" style="color:var(--muted);font-size:.82rem;margin:.5rem 0 .2rem">' + t('viewOnlyNote') + '</div>' +
+          '<button class="btn danger block" style="margin-top:.6rem" id="removeBtn" data-act="admin" data-fn="removeMember">' + t('remove') + '</button></div>';
+        if (keep && teamCache.some(function(x) { return x.name === keep; })) $('pinMember').value = keep;
         fillLang(); fillPinMember();
       }, function(m) { showMsg('adminBody', m); }).getTeamAdminJSON();
     }
     function fillPinMember() {
       var m = teamCache.filter(function(x) { return x.name === $('pinMember').value; })[0] || {};
       $('adminToggleBtn').textContent = m.admin ? t('removeAdmin') : t('makeAdmin');
+      $('viewerToggleBtn').textContent = m.viewer && !m.admin ? t('removeViewer') : t('makeViewer');
       $('pinAdminMsg').innerHTML = '';
     }
 
-    // ── Admin: dashboard ────────────────────────
-    function openDashboard() {
-      adminSheet(t('dashboard'), '<div class="loading">' + t('loading') + '</div>');
-      server(function(r) {
-        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
-        var rows = r.people.map(function(p) {
-          return '<tr><td>' + escHtml(p.name) + (p.admin ? '<br><span class="muted" style="font-size:.75rem">' + t('admin') + '</span>' : '') + '</td><td>' + (p.lastSeen ? escHtml(stampLabel(p.lastSeen)) : '<span class="muted">' + t('never2') + '</span>') + '</td><td>' + p.completed30 + '</td><td>' + p.open + '</td><td' + (p.overdue ? ' class="red"' : '') + '>' + p.overdue + '</td></tr>';
-        }).join('');
-        $('adminBody').innerHTML = '<div class="card" style="margin:0 0 1rem">' +
-          '<div class="kv"><span>' + t('teamTasksLine') + '</span><b>' + r.teamTasks.open + ' ' + t('open').toLowerCase() + (r.teamTasks.overdue ? ' · <span class="red">' + r.teamTasks.overdue + ' ' + t('overdue').toLowerCase() + '</span>' : '') + '</b></div>' +
-          '<div class="kv" data-act="openLoginLog" style="cursor:pointer"><span>' + t('failedPins') + '</span><b class="' + (r.failedPins7 ? 'red' : '') + '">' + r.failedPins7 + '</b></div>' +
-          '<div class="kv" data-act="openTranslations" style="cursor:pointer"><span>' + t('openFlags') + '</span><b class="' + (r.openFlags ? 'red' : '') + '">' + r.openFlags + '</b></div></div>' +
-          (r.needHelp.length ? '<h3 class="red" style="margin:.2rem 0 .5rem">🔴 ' + t('needsHelpNow') + '</h3><div class="card" style="margin:0 0 1rem">' + r.needHelp.map(function(h) {
-            return '<button class="lbtn" data-act="openTask" data-arg="' + escHtml(h.id) + '"><span class="grow">' + escHtml(h.title) + '<small>' + escHtml(h.by) + '</small></span><span class="chev">' + ICON.chev + '</span></button>';
-          }).join('') + '</div>' : '') +
-          '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('lastSeen') + '</th><th>' + t('done30') + '</th><th>' + t('open') + '</th><th>' + t('overdue') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
-      }, function(m) { showMsg('adminBody', m); }).getDashboardJSON();
-    }
-
-    // ── Admin: team goal + points ───────────────
-    S.goalMonth = '';
+    // ── Dashboard: team goal, points, and stats ─
+    // Everyone can open it. The crew see team numbers and their own; view-only people see team numbers;
+    // admins also see the team goal, points, and every person. Most numbers are worked out here from the
+    // tasks the app already has (completed tasks count until they're archived); the goal, points, and
+    // last-seen times come from the server (admins only).
+    S.goalMonth = ''; S.dash = null; S.goal = null; S.dashErr = ''; S.goalErr = '';
     function monthStr(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1); }
     function monthLabel(m) { var p = m.split('-'); return MONTHS_LONG[uiLang()][+p[1] - 1] + ' ' + p[0]; }
-    function openGoal(month) {
+    // month: show another month's team goal (the rest stays as it is)
+    function openDashboard(month) {
+      var monthOnly = !!month && !!$('dashBody') && sheetStack.indexOf('adminSheet') !== -1;
       S.goalMonth = month || S.goalMonth || monthStr(new Date());
-      adminSheet(t('goalPoints'), '<div class="loading">' + t('loading') + '</div>');
-      server(function(r) {
-        if (!r.success) { showMsg('adminBody', r.error || 'Error'); return; }
-        var tg = r.target || {}, a = r.actual, pr = r.progress;
-        // Only the targets that are set are shown (a goal can be on-time % alone)
-        var bar = function(label, actual, goal, p, suffix) {
-          if (!Number(goal)) return '';
-          return '<div class="kv" style="border:0;padding-bottom:0"><span>' + label + '</span><b>' + (actual === null ? '—' : actual + (suffix || '')) + (goal ? ' / ' + goal + (suffix || '') : '') + '</b></div><div class="bar"><i style="width:' + (p || 0) + '%"></i></div>';
-        };
-        var d = parseLocalDate(S.goalMonth + '-01'), prev = monthStr(new Date(d.getFullYear(), d.getMonth() - 1, 1)), next = monthStr(new Date(d.getFullYear(), d.getMonth() + 1, 1));
-        $('adminBody').innerHTML = '<div class="weeknav" style="padding:0 0 .6rem"><button class="pillbtn" data-act="goalMonth" data-arg="' + prev + '">' + ICON.back + '</button><b>' + escHtml(monthLabel(S.goalMonth)) + '</b><button class="pillbtn" data-act="goalMonth" data-arg="' + next + '">' + ICON.chev + '</button></div>' +
-          '<div class="card" style="margin:0 0 1rem">' + (r.met ? '<div class="pushon">' + t('goalMet') + '</div>' : '') +
-          bar(t('goalTasks'), a.tasks, tg.tasks, pr[0]) + bar(t('goalPts'), a.points, tg.points, pr[1]) + bar(t('goalOnTime'), a.ontime, tg.ontime, pr[2], '%') +
-          (pr.filter(function(x) { return x !== null; }).length > 1 ? '<div class="kv"><span>' + t('overall') + '</span><b>' + (r.overall === null ? '—' : r.overall + '%') + '</b></div>' : '') + (tg.reward ? '<div class="kv"><span>' + t('reward') + '</span><b>' + escHtml(tg.reward) + '</b></div>' : '') +
-          '<p class="muted" style="font-size:.8rem;margin:.5rem 0 0">' + t('goalHidden') + '</p></div>' +
-          '<div class="card" style="margin:0 0 1rem"><h3>' + t('setTargets') + '</h3><div class="two"><div class="field"><label>' + t('goalTasks') + '</label><input id="gTasks" type="number" min="0" value="' + escHtml(tg.tasks || '') + '"></div>' +
-          '<div class="field"><label>' + t('goalPts') + '</label><input id="gPts" type="number" min="0" value="' + escHtml(tg.points || '') + '"></div></div>' +
-          '<div class="two"><div class="field"><label>' + t('goalOnTime') + '</label><input id="gOnTime" type="number" min="0" max="100" value="' + escHtml(tg.ontime || '') + '"></div>' +
-          '<div class="field"><label>' + t('reward') + '</label><input id="gReward" value="' + escHtml(tg.reward || '') + '"></div></div><div id="goalMsg"></div>' +
-          '<button class="btn block" id="goalSave" data-act="admin" data-fn="saveGoal">' + t('save') + '</button></div>' +
-          '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('thisMonth') + '</th><th>' + t('pointsCap') + '</th><th>🔥</th><th>✓</th><th>%</th></tr></thead><tbody>' +
-          r.people.map(function(p) { return '<tr><td>' + escHtml(p.name) + '</td><td>' + p.monthPoints + '</td><td>' + p.points + '</td><td>' + p.streak + '</td><td>' + p.completed + '</td><td>' + (p.onTime === null ? '—' : p.onTime + '%') + '</td></tr>'; }).join('') +
-          '</tbody></table><button class="btn ghost block" style="margin-top:1rem" data-act="openPointsLog">' + t('pointsLog') + '</button>';
-      }, function(m) { showMsg('adminBody', m); }).getTeamGoalJSON(S.goalMonth);
+      S.goal = null; S.goalErr = '';
+      if (!monthOnly) { S.dash = null; S.dashErr = ''; adminSheet(t('dashboard'), '<div id="dashBody"></div>'); }
+      renderDashboard();
+      if (isAdmin()) {
+        if (!monthOnly) server(function(r) { if (r.success) S.dash = r; else S.dashErr = r.error || 'Error'; renderDashboard(); },
+          function(m) { S.dashErr = m; renderDashboard(); }).getDashboardJSON();
+        var mon = S.goalMonth;
+        server(function(r) { if (mon !== S.goalMonth) return; if (r.success) S.goal = r; else S.goalErr = r.error || 'Error'; renderDashboard(); },
+          function(m) { if (mon === S.goalMonth) { S.goalErr = m; renderDashboard(); } }).getTeamGoalJSON(mon);
+      } else loadMyStats(false);
+    }
+
+    // ── Chart pieces (plain HTML; every mark shows its numbers on hover, tap, or keyboard focus) ──
+    function sumOf(a) { var n = 0; for (var i = 0; i < a.length; i++) n += a[i]; return n; }
+    function tipAttr(label, value) { return ' tabindex="0" data-tipl="' + escHtml(label) + '" data-tipv="' + escHtml(value) + '"'; }
+    function pctOf(a, b) { return b ? Math.round(a * 100 / b) : null; }
+    function kpiHtml(label, value, note, alert) {
+      return '<div class="kpi' + (alert ? ' alert' : '') + '"><span>' + escHtml(label) + '</span><b>' + escHtml(value) + '</b>' + (note ? '<small>' + escHtml(note) + '</small>' : '') + '</div>';
+    }
+    function legendHtml(items) { return '<div class="legend">' + items.map(function(it) { return '<span><i style="background:' + it[1] + '"></i>' + escHtml(it[0]) + '</span>'; }).join('') + '</div>'; }
+    // cols: [{x, tip, vals: [..]}], colors: one per value (bottom to top)
+    function colChartHtml(cols, colors) {
+      var max = 1, H = 110;
+      cols.forEach(function(c) { max = Math.max(max, sumOf(c.vals)); });
+      return '<div class="cols">' + cols.map(function(c) {
+        var tot = sumOf(c.vals);
+        var segs = c.vals.map(function(v, i) { return v ? '<i style="height:' + Math.max(2, Math.round(v / max * H)) + 'px;background:' + colors[i] + '"></i>' : ''; }).join('');
+        return '<div class="col"' + tipAttr(c.tip, c.tipValue) + '><span class="cap">' + tot + '</span><span class="stack">' + segs + '</span></div>';
+      }).join('') + '</div><div class="colx">' + cols.map(function(c) { return '<span>' + escHtml(c.x) + '</span>'; }).join('') + '</div>';
+    }
+    // rows: [{name, vals: [..], label, tip}]: one bar per row, longest first
+    function hbarsHtml(rows, colors) {
+      var max = 1;
+      rows.forEach(function(r) { max = Math.max(max, sumOf(r.vals)); });
+      return '<div class="hbars">' + rows.map(function(r) {
+        var tot = sumOf(r.vals);
+        var segs = r.vals.map(function(v, i) { return v ? '<i style="flex:' + v + ';background:' + colors[i] + '"></i>' : ''; }).join('');
+        return '<div class="hbar"' + tipAttr(r.name, r.tip) + '><span class="nm">' + escHtml(r.name) + '</span><span class="track"><span style="flex:1;min-width:0"><span class="fill" style="width:' + (tot / max * 100).toFixed(1) + '%">' + segs + '</span></span><span class="val">' + escHtml(r.label) + '</span></span></div>';
+      }).join('') + '</div>';
+    }
+    // rows: [{name, pct, tip}]: a meter per row against 100%
+    function meterListHtml(rows) {
+      return '<div class="hbars">' + rows.map(function(r) {
+        return '<div class="hbar"' + tipAttr(r.name, r.tip) + '><span class="nm">' + escHtml(r.name) + '</span><span class="track"><span class="meter"><i style="width:' + r.pct + '%"></i></span><span class="val" style="min-width:2.6rem;text-align:right">' + r.pct + '%</span></span></div>';
+      }).join('') + '</div>';
+    }
+    function tableViewHtml(heads, rows) {
+      return '<details class="tview"><summary>' + t('dTable') + '</summary><table class="stats"><thead><tr>' + heads.map(function(h) { return '<th>' + escHtml(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        rows.map(function(r) { return '<tr>' + r.map(function(c) { return '<td>' + escHtml(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></details>';
+    }
+    function chartCard(title, sub, body) { return '<div class="dcard"><h3>' + escHtml(title) + '</h3>' + (sub ? '<span class="csub">' + escHtml(sub) + '</span>' : '') + body + '</div>'; }
+    function shortDay(d) { return uiLang() === 'es' ? d.getDate() + '/' + (d.getMonth() + 1) : (d.getMonth() + 1) + '/' + d.getDate(); }
+
+    // Tooltip for chart marks. Mouse: while pointing. Touch or keyboard: until the next tap elsewhere.
+    function showVizTip(el) {
+      var tip = $('vizTip'); tip.innerHTML = '';
+      var b = document.createElement('b'); b.textContent = el.getAttribute('data-tipv');
+      var sp = document.createElement('span'); sp.textContent = el.getAttribute('data-tipl');
+      tip.appendChild(b); tip.appendChild(sp); tip.classList.add('on');
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 8;
+      if (y < 8) y = r.bottom + 8;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    }
+    function hideVizTip() { $('vizTip').classList.remove('on'); }
+    var tipTouch = false;
+    document.addEventListener('pointerover', function(e) {
+      var el = e.target.closest && e.target.closest('[data-tipv]');
+      tipTouch = e.pointerType === 'touch';
+      if (el) showVizTip(el); else if (!tipTouch) hideVizTip();
+    });
+    document.addEventListener('pointerout', function(e) {
+      if (tipTouch || !e.target.closest || !e.target.closest('[data-tipv]')) return;
+      if (!e.relatedTarget || !e.relatedTarget.closest || e.relatedTarget.closest('[data-tipv]') !== e.target.closest('[data-tipv]')) hideVizTip();
+    });
+    document.addEventListener('pointerdown', function(e) { if (!(e.target.closest && e.target.closest('[data-tipv]'))) hideVizTip(); });
+    document.addEventListener('focusin', function(e) { var el = e.target.closest && e.target.closest('[data-tipv]'); if (el) showVizTip(el); });
+    document.addEventListener('focusout', function(e) { if (e.target.closest && e.target.closest('[data-tipv]')) hideVizTip(); });
+    $('adminSheet').addEventListener('scroll', hideVizTip);
+
+    function renderDashboard() {
+      var el = $('dashBody'); if (!el) return;
+      var admin = isAdmin(), viewer = isViewer(), crew = !admin && !viewer, me = getUserName(), html = '';
+      var td = todayDate(), since30 = ymd(new Date(td.getFullYear(), td.getMonth(), td.getDate() - 30));
+      // Team numbers: admins leave out admins' own tasks and private tasks (as in Stats); the crew and
+      // view-only people aren't sent the admin list, so they count every task they can see
+      var team = S.tasks.filter(function(x) { return !isAdminName(x.Assignee) && !isPrivate(x); });
+      var open = team.filter(function(x) { return !isDone(x); }), late = open.filter(isOverdue);
+      var done30 = team.filter(function(x) { return isDone(x) && x['Completed Date'] && x['Completed Date'] >= since30; });
+      var s30 = completionStats(30), judged = s30.onTime + s30.late, otPct = pctOf(s30.onTime, judged);
+      var spans = done30.filter(function(x) { return x['Created Date']; }).map(function(x) { return Math.max(0, daysBetween(x['Created Date'], x['Completed Date'])); });
+      var help = open.filter(function(x) { return x['Work Status'] === 'Need Help'; });
+      // Only people on the team list (view-only people are never on it) and Team
+      var onTeam = function(n) { return n === 'Team' || !S.team.length || S.team.indexOf(n) !== -1; };
+      if (!S.loaded) { el.innerHTML = '<div class="loading">' + t('loading') + '</div>'; return; }
+
+      // ── Team stat tiles
+      html += '<h2 class="dsec">' + t('dTeamStats') + '</h2><div class="kpis">' +
+        kpiHtml(t('dOpen'), String(open.length)) + kpiHtml(t('dOverdue'), String(late.length), '', late.length > 0) +
+        kpiHtml(t('dDone30'), String(s30.total)) +
+        kpiHtml(t('dOnTime30'), otPct === null ? '—' : otPct + '%', judged ? t('dOfN', { a: s30.onTime, b: judged }) : '') +
+        kpiHtml(t('dAvgDays'), spans.length ? (sumOf(spans) / spans.length).toFixed(1) : '—') +
+        kpiHtml(t('dNeedHelp'), String(help.length), '', help.length > 0) + '</div>';
+      if (admin && help.length) html += '<div class="dcard" style="padding:.2rem .95rem">' + help.map(function(x) {
+        return '<button class="lbtn" data-act="openTask" data-arg="' + escHtml(x['Task ID']) + '"><span class="grow">🔴 ' + escHtml(titleOf(x).primary) + '<small>' + escHtml(x['Status By'] || x.Assignee || '') + '</small></span><span class="chev">' + ICON.chev + '</span></button>';
+      }).join('') + '</div>';
+
+      // ── Team goal (admins; the server keeps it from everyone else)
+      if (admin) html += goalSectionHtml();
+
+      // ── Completed per week: last 8 weeks, Sunday through Saturday. The crew see their own share highlighted.
+      var sun = new Date(td.getFullYear(), td.getMonth(), td.getDate() - td.getDay()), weeks = [];
+      for (var w = 7; w >= 0; w--) {
+        var a = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() - 7 * w), z = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6);
+        weeks.push({ from: ymd(a), to: ymd(z), d: a, mine: 0, rest: 0, current: w === 0 });
+      }
+      team.forEach(function(x) {
+        if (!isDone(x) || !x['Completed Date']) return;
+        for (var i = 0; i < weeks.length; i++) if (x['Completed Date'] >= weeks[i].from && x['Completed Date'] <= weeks[i].to) {
+          if (crew && x['Completed By'] === me) weeks[i].mine++; else weeks[i].rest++;
+          break;
+        }
+      });
+      var anyWeek = weeks.some(function(k) { return k.mine + k.rest; });
+      var cols = weeks.map(function(k) {
+        var head = t('dWeekOf', { date: fmtShort(k.d) }) + (k.current ? ' (' + t('dSoFar') + ')' : '');
+        return { x: shortDay(k.d), tip: head, tipValue: crew ? (k.mine + k.rest) + ' · ' + t('dYou') + ': ' + k.mine : String(k.rest), vals: crew ? [k.mine, k.rest] : [k.rest] };
+      });
+      html += chartCard(t('dWeekly'), crew ? t('dWeeklyYouSub') : t('dWeeklySub'), !anyWeek ? '<div class="dempty">' + t('dNoData') + '</div>' :
+        (crew ? legendHtml([[t('dYou'), 'var(--viz1)'], [t('dRestTeam'), 'var(--vizrest)']]) : '') +
+        colChartHtml(cols, crew ? ['var(--viz1)', 'var(--vizrest)'] : ['var(--viz1)']) +
+        tableViewHtml(crew ? [t('dWeek'), t('total'), t('dYou')] : [t('dWeek'), t('completedN')], weeks.map(function(k) {
+          var lbl = fmtShort(k.d) + ' – ' + fmtShort(k.to) + (k.current ? ' (' + t('dSoFar') + ')' : '');
+          return crew ? [lbl, k.mine + k.rest, k.mine] : [lbl, k.rest];
+        })));
+
+      // ── Your stats (crew)
+      if (crew) html += yourStatsHtml(since30);
+
+      // ── Every person (admins)
+      if (admin) html += peopleChartsHtml(since30, onTeam);
+
+      // ── Open tasks by location
+      var locCount = {};
+      open.forEach(function(x) { var ks = taskLocs(x); if (!ks.length) ks = ['']; ks.forEach(function(k) { locCount[k] = (locCount[k] || 0) + 1; }); });
+      var locRows = Object.keys(locCount).sort(function(a, b) { return locCount[b] - locCount[a] || (!a ? 1 : !b ? -1 : a.localeCompare(b)); }).map(function(k) {
+        return { name: k || t('noLocation'), vals: [locCount[k]], label: String(locCount[k]), tip: t(locCount[k] === 1 ? 'oneTask' : 'nTasks', { n: locCount[k] }) };
+      });
+      html += chartCard(t('dByLocation'), '', locRows.length ? hbarsHtml(locRows, ['var(--viz1)']) + tableViewHtml([t('location'), t('dOpen')], locRows.map(function(r) { return [r.name, r.label]; }))
+        : '<div class="dempty">' + t('dNoData') + '</div>');
+
+      // ── Last seen, points, and streaks (admins, from the server)
+      if (admin) html += serverTablesHtml(onTeam);
+
+      html += '<p class="muted" style="font-size:.8rem;margin:.4rem 0 0">' + t(admin ? 'dAdminNote' : 'dCrewNote') + '</p>';
+      el.innerHTML = html;
+    }
+
+    function goalSectionHtml() {
+      var d = parseLocalDate(S.goalMonth + '-01'), prev = monthStr(new Date(d.getFullYear(), d.getMonth() - 1, 1)), next = monthStr(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+      var html = '<h2 class="dsec">' + t('dTeamGoal') + '</h2><div class="weeknav" style="padding:0 0 .6rem"><button class="pillbtn" data-act="goalMonth" data-arg="' + prev + '" aria-label="' + escHtml(monthLabel(prev)) + '">' + ICON.back + '</button><b>' + escHtml(monthLabel(S.goalMonth)) + '</b><button class="pillbtn" data-act="goalMonth" data-arg="' + next + '" aria-label="' + escHtml(monthLabel(next)) + '">' + ICON.chev + '</button></div>';
+      if (S.goalErr) return html + '<div class="error-msg">' + escHtml(S.goalErr) + '</div>';
+      if (!S.goal) return html + '<div class="dcard"><div class="loading" style="padding:.4rem">' + t('loading') + '</div></div>';
+      var r = S.goal, tg = r.target || {}, a = r.actual || {}, pr = r.progress || [];
+      // Only the targets that are set are shown (a goal can be on-time % alone)
+      var bar = function(label, actual, goal, p, suffix) {
+        if (!Number(goal)) return '';
+        return '<div class="kv" style="border:0;padding-bottom:0"><span>' + label + '</span><b>' + (actual === null || actual === undefined ? '—' : actual + (suffix || '')) + ' / ' + goal + (suffix || '') + '</b></div><div class="bar"><i style="width:' + (p || 0) + '%"></i></div>';
+      };
+      var bars = bar(t('goalTasks'), a.tasks, tg.tasks, pr[0]) + bar(t('goalPts'), a.points, tg.points, pr[1]) + bar(t('goalOnTime'), a.ontime, tg.ontime, pr[2], '%');
+      html += '<div class="dcard">' + (r.met ? '<div class="pushon">' + t('goalMet') + '</div>' : '') +
+        (bars || '<div class="kv" style="border:0"><span>' + t('goalTasks') + '</span><b>' + (a.tasks || 0) + '</b></div><div class="kv"><span>' + t('goalPts') + '</span><b>' + (a.points || 0) + '</b></div><div class="kv"><span>' + t('goalOnTime') + '</span><b>' + (a.ontime === null || a.ontime === undefined ? '—' : a.ontime + '%') + '</b></div>') +
+        (pr.filter(function(x) { return x !== null; }).length > 1 ? '<div class="kv"><span>' + t('overall') + '</span><b>' + (r.overall === null ? '—' : r.overall + '%') + '</b></div>' : '') +
+        (tg.reward ? '<div class="kv"><span>' + t('reward') + '</span><b>' + escHtml(tg.reward) + '</b></div>' : '') +
+        '<p class="muted" style="font-size:.8rem;margin:.5rem 0 .6rem">' + t('goalHidden') + '</p>' +
+        '<details class="goalform"' + (bars ? '' : ' open') + '><summary>' + t('setTargets') + '</summary>' +
+        '<div class="two"><div class="field"><label>' + t('goalTasks') + '</label><input id="gTasks" type="number" min="0" value="' + escHtml(tg.tasks || '') + '"></div>' +
+        '<div class="field"><label>' + t('goalPts') + '</label><input id="gPts" type="number" min="0" value="' + escHtml(tg.points || '') + '"></div></div>' +
+        '<div class="two"><div class="field"><label>' + t('goalOnTime') + '</label><input id="gOnTime" type="number" min="0" max="100" value="' + escHtml(tg.ontime || '') + '"></div>' +
+        '<div class="field"><label>' + t('reward') + '</label><input id="gReward" value="' + escHtml(tg.reward || '') + '"></div></div><div id="goalMsg"></div>' +
+        '<button class="btn block" id="goalSave" data-act="admin" data-fn="saveGoal">' + t('save') + '</button></details></div>';
+      return html;
+    }
+
+    function yourStatsHtml(since30) {
+      var me = getUserName(), s = S.myStats || lsJSON('ssl_stats:' + me, null);
+      var myDone = S.tasks.filter(function(x) { return isDone(x) && x['Completed By'] === me && x['Completed Date'] >= since30; });
+      var judged = myDone.filter(function(x) { return x['Due Date']; }), onTime = judged.filter(function(x) { return x['Completed Date'] <= x['Due Date']; }).length;
+      var mine = S.tasks.filter(function(x) { return !isDone(x) && x.Assignee === me; }), myLate = mine.filter(isOverdue).length;
+      var p = pctOf(onTime, judged.length);
+      return '<h2 class="dsec">' + t('dYourStats') + '</h2><div class="kpis">' +
+        kpiHtml(t('dMonthPts'), s ? '⭐ ' + s.monthPoints : '…', s ? t('dPointsTotal') + ': ' + s.points : '') +
+        kpiHtml(t('streakCap'), s ? '🔥 ' + s.streak : '…', s ? t('bestStreak', { n: s.best }) : '') +
+        kpiHtml(t('dYourDone'), String(myDone.length)) +
+        kpiHtml(t('dYourOnTime'), p === null ? '—' : p + '%', judged.length ? t('dOfN', { a: onTime, b: judged.length }) : '') +
+        kpiHtml(t('dYourOpen'), String(mine.length)) + kpiHtml(t('dOverdue'), String(myLate), '', myLate > 0) + '</div>' +
+        (s ? '<div class="dcard" style="padding:.2rem .95rem"><button class="lbtn" data-act="openMyPoints"><span class="grow">⭐ ' + t('myPoints') + '</span><span class="chev">' + ICON.chev + '</span></button></div>' : '');
+    }
+
+    function peopleChartsHtml(since30, onTeam) {
+      var html = '<h2 class="dsec">' + t('dPeople') + '</h2>';
+      // Completed by person and on-time rate (last 30 days, whoever marked it complete)
+      var by = {};
+      S.tasks.forEach(function(x) {
+        if (!isDone(x) || !x['Completed By'] || x['Completed Date'] < since30 || !onTeam(x['Completed By'])) return;
+        var o = by[x['Completed By']] = by[x['Completed By']] || { n: 0, due: 0, ok: 0 };
+        o.n++;
+        if (x['Due Date']) { o.due++; if (x['Completed Date'] <= x['Due Date']) o.ok++; }
+      });
+      var names = Object.keys(by).sort(function(a, b) { return by[b].n - by[a].n || a.localeCompare(b); });
+      html += chartCard(t('dByPerson'), t('dLast30'), names.length ? hbarsHtml(names.map(function(n) {
+        return { name: n, vals: [by[n].n], label: String(by[n].n), tip: t(by[n].n === 1 ? 'oneTask' : 'nTasks', { n: by[n].n }) };
+      }), ['var(--viz1)']) : '<div class="dempty">' + t('dNoData') + '</div>');
+      var rated = names.filter(function(n) { return by[n].due; }).sort(function(a, b) { return by[b].ok / by[b].due - by[a].ok / by[a].due || a.localeCompare(b); });
+      html += chartCard(t('dOnTimeByPerson'), t('dOnTimeSub'), rated.length ? meterListHtml(rated.map(function(n) {
+        return { name: n, pct: pctOf(by[n].ok, by[n].due), tip: t('dOfN', { a: by[n].ok, b: by[n].due }) + ' ' + t('onTime').toLowerCase() };
+      })) : '<div class="dempty">' + t('dNoData') + '</div>');
+      // Open tasks by person (assignee), split into not overdue and overdue
+      var op = {};
+      S.tasks.forEach(function(x) {
+        if (isDone(x) || !x.Assignee || !onTeam(x.Assignee)) return;
+        var o = op[x.Assignee] = op[x.Assignee] || { ok: 0, late: 0 };
+        if (isOverdue(x)) o.late++; else o.ok++;
+      });
+      var on = Object.keys(op).sort(function(a, b) { return (op[b].ok + op[b].late) - (op[a].ok + op[a].late) || a.localeCompare(b); });
+      html += chartCard(t('dOpenByPerson'), '', on.length ? legendHtml([[t('dOnSchedule'), 'var(--viz1)'], [t('dOverdue'), 'var(--viz2)']]) + hbarsHtml(on.map(function(n) {
+        var o = op[n];
+        return { name: personLabel(n), vals: [o.ok, o.late], label: String(o.ok + o.late), tip: (o.ok + o.late) + ' ' + t('open').toLowerCase() + ' · ' + o.late + ' ' + t('dOverdue').toLowerCase() };
+      }), ['var(--viz1)', 'var(--viz2)']) + tableViewHtml([t('person'), t('dOpen'), t('dOverdue'), t('done30'), t('onTime')], on.concat(names.filter(function(n) { return !op[n]; })).map(function(n) {
+        var o = op[n] || { ok: 0, late: 0 }, b = by[n];
+        return [personLabel(n), o.ok + o.late, o.late, b ? b.n : 0, b && b.due ? pctOf(b.ok, b.due) + '%' : '—'];
+      })) : '<div class="dempty">' + t('dNoData') + '</div>');
+      return html;
+    }
+
+    function serverTablesHtml(onTeam) {
+      var html = '<h2 class="dsec">' + t('dActivity') + '</h2>';
+      if (S.dashErr) html += '<div class="error-msg">' + escHtml(S.dashErr) + '</div>';
+      else if (!S.dash) html += '<div class="dcard"><div class="loading" style="padding:.4rem">' + t('loading') + '</div></div>';
+      else {
+        var r = S.dash;
+        html += '<div class="dcard">' +
+          '<div class="kv" data-act="openLoginLog" style="cursor:pointer"><span>' + t('failedPins') + '</span><b class="' + (r.failedPins7 ? 'red' : '') + '">' + r.failedPins7 + '</b></div>' +
+          '<div class="kv" data-act="openTranslations" style="cursor:pointer"><span>' + t('openFlags') + '</span><b class="' + (r.openFlags ? 'red' : '') + '">' + r.openFlags + '</b></div></div>' +
+          '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('lastSeen') + '</th><th>' + t('done30') + '</th><th>' + t('open') + '</th><th>' + t('overdue') + '</th></tr></thead><tbody>' +
+          r.people.filter(function(p) { return !p.viewer && onTeam(p.name); }).map(function(p) {
+            return '<tr><td>' + escHtml(p.name) + (p.admin ? '<br><span class="muted" style="font-size:.75rem">' + t('admin') + '</span>' : '') + '</td><td>' + (p.lastSeen ? escHtml(stampLabel(p.lastSeen)) : '<span class="muted">' + t('never2') + '</span>') + '</td><td>' + p.completed30 + '</td><td>' + p.open + '</td><td' + (p.overdue ? ' class="red"' : '') + '>' + p.overdue + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      html += '<h2 class="dsec">' + t('dPointsStreaks') + '</h2>';
+      if (S.goalErr) html += '<div class="error-msg">' + escHtml(S.goalErr) + '</div>';
+      else if (!S.goal) html += '<div class="dcard"><div class="loading" style="padding:.4rem">' + t('loading') + '</div></div>';
+      else html += '<table class="stats"><thead><tr><th>' + t('person') + '</th><th>' + t('thisMonth') + '</th><th>' + t('pointsCap') + '</th><th>🔥</th><th>✓</th><th>%</th></tr></thead><tbody>' +
+        S.goal.people.filter(function(p) { return !p.viewer && onTeam(p.name); }).map(function(p) { return '<tr><td>' + escHtml(p.name) + '</td><td>' + p.monthPoints + '</td><td>' + p.points + '</td><td>' + p.streak + '</td><td>' + p.completed + '</td><td>' + (p.onTime === null ? '—' : p.onTime + '%') + '</td></tr>'; }).join('') +
+        '</tbody></table><button class="btn ghost block" style="margin-top:1rem" data-act="openPointsLog">' + t('pointsLog') + '</button>';
+      return html;
     }
     var pointsLog = [];
     function openPointsLog() {
@@ -3401,8 +3804,20 @@
         server(function(r) {
           setBusy('adminToggleBtn', false);
           if (!r.success) { showMsg('pinAdminMsg', r.error || 'Error'); return; }
-          loadAll(true); openTeam2();
+          loadAll(true); openTeam2(name);
         }, function(e) { setBusy('adminToggleBtn', false); showMsg('pinAdminMsg', e); }).setMemberAdmin(name, !m.admin);
+      },
+      // View-only: they can read tasks and add comments. The server removes Admin when this is turned on,
+      // and turning Admin on removes view-only.
+      toggleViewer: function() {
+        var name = $('pinMember').value, m = teamCache.filter(function(x) { return x.name === name; })[0]; if (!m) return;
+        var make = !(m.viewer && !m.admin);
+        setBusy('viewerToggleBtn', true);
+        server(function(r) {
+          setBusy('viewerToggleBtn', false);
+          if (!r.success) { showMsg('pinAdminMsg', isUnknownRequest(r.error) ? t('needsServerUpdate') : (r.error || 'Error')); return; }
+          loadAll(true); openTeam2(name);
+        }, function(e) { setBusy('viewerToggleBtn', false); showMsg('pinAdminMsg', isUnknownRequest(e) ? t('needsServerUpdate') : e); }).setMemberViewer(name, make);
       },
       removeMember: function() {
         var name = $('pinMember').value; if (!name) return;
@@ -3420,7 +3835,7 @@
       },
       saveGoal: function() {
         setBusy('goalSave', true);
-        server(function(r) { setBusy('goalSave', false); if (!r.success) { showMsg('goalMsg', r.error || 'Error'); return; } openGoal(); },
+        server(function(r) { setBusy('goalSave', false); if (!r.success) { showMsg('goalMsg', r.error || 'Error'); return; } openDashboard(S.goalMonth); },
           function(m) { setBusy('goalSave', false); showMsg('goalMsg', m); }).setTeamGoal(S.goalMonth, $('gTasks').value, $('gPts').value, $('gOnTime').value, $('gReward').value.trim());
       },
       revoke: function(i) {
@@ -3453,7 +3868,7 @@
       closeFlag: function(i) { var f = flags[+i]; if (!f) return; server(function() { openTranslations(); }).resolveFlag(f['Flag ID']); },
       archive: function() {
         var n = Math.max(7, parseInt($('archDays').value, 10) || 60);
-        openAsk(t('archiveBtn'), '<p class="ask-body">' + escHtml(t('archiveQ', { n: n })) + '</p>', [
+        openAsk(t('hArchiveNow'), '<p class="ask-body">' + escHtml(t('archiveQ', { n: n })) + '</p>', [
           { label: t('archiveBtn'), cls: 'btn', fn: function() {
             setBusy('askBtn0', true);
             server(function(r) {
@@ -3505,7 +3920,7 @@
       if (tourStep < TOUR.length - 1) { showTour(tourStep + 1); return; }
       $('tour').classList.remove('on'); lsSet('ssl_tour_done:' + getUserName(), '1');
     }
-    function maybeShowTour() { if (getUserName() && !isAdmin() && !lsGet('ssl_tour_done:' + getUserName(), '')) showTour(0); }
+    function maybeShowTour() { if (getUserName() && !isAdmin() && !isViewer() && !lsGet('ssl_tour_done:' + getUserName(), '')) showTour(0); }
 
     // ── Sign-in: tap your name, then the PIN on a big keypad ──
     var SIGN = { name: '', pin: '', names: lsJSON('ssl_names', []) };
@@ -3576,7 +3991,9 @@
       hideBanner: function(sig) { lsSet('ssl_banner_x:' + getUserName(), sig); renderHome(); },
       markAllSeen: function() { S.tasks.forEach(function(x) { if (newState(x)) seenState().tasks[x['Task ID']] = taskStamp(x); }); saveSeen(); renderAll(); },
       openMyPoints: openMyPoints,
-      workStatus: setWorkStatus, claim: claimTask, openHours: openHours,
+      workStatus: function(st) { if (canWork(taskById(S.taskId))) setWorkStatus(st); },
+      claim: function(on) { if (on === '0' && isAdmin() || canWork(taskById(S.taskId))) claimTask(on); },
+      openHours: openHours,
       toggleHist: function() { S.histOpen = !S.histOpen; renderTaskSheet(); },
       toggleOrig: function(i) { var x = TR[+i]; if (!x) return; S.showOrig[x.key] = !S.showOrig[x.key]; renderTaskSheet(); },
       reportTr: reportTr, editTr: editTr, chip: postChip,
@@ -3589,7 +4006,7 @@
       openWalkthrough: openWalkthrough, wtAdd: wtAdd, wtCreate: wtCreate,
       wtRemove: function(i) { WT.items.splice(+i, 1); renderWalkthrough(); },
       searchArch: function() { lsSet('ssl_search_arch', lsGet('ssl_search_arch', '') === '1' ? '' : '1'); lastRemoteQ = ''; S.archHits = []; remoteSearch(); renderSearchResults(); },
-      openDashboard: openDashboard, openGoal: function() { openGoal(); }, goalMonth: function(m) { openGoal(m); }, openPointsLog: openPointsLog,
+      openDashboard: function() { openDashboard(); }, openGoal: function() { openDashboard(); }, goalMonth: function(m) { openDashboard(m); }, openPointsLog: openPointsLog,
       openTranslations: openTranslations, openArchive: openArchive, openHealth: openHealth, openTemplates: openTemplates,
       openTour: function() { showTour(0); }, tourNext: tourNext
     });

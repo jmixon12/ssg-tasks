@@ -33,7 +33,7 @@ function computeReport() {
   const onTime = (t) => t._due && t._completed <= t._due;
   const withDue = completed.filter((t) => t._due);
   const people = new Map();
-  const person = (name) => { const k = name || ''; if (!people.has(k)) people.set(k, { name: k, completed: 0, onTime: 0, late: 0, days: [], open: 0, overdue: 0, week: 0, later: 0, nodate: 0 }); return people.get(k); };
+  const person = (name) => { const k = name || ''; if (!people.has(k)) people.set(k, { name: k, completed: 0, onTime: 0, late: 0, days: [], open: 0, overdue: 0, today: 0, week: 0, next: 0, later: 0 }); return people.get(k); };
   completed.forEach((t) => {
     const p = person(S.rep.credit === 'completer' ? (t['Completed By'] || t.Assignee) : t.Assignee);
     p.completed++;
@@ -42,14 +42,13 @@ function computeReport() {
   });
   open.forEach((t) => {
     const p = person(t.Assignee);
-    p.open++;
-    if (t._state === 'overdue') p.overdue++; else if (t._state === 'today' || t._state === 'week') p.week++; else if (t._state === 'later') p.later++; else p.nodate++;
+    p.open++; p[t._state]++;   // overdue, today, week, next, or later
   });
   const rows = [...people.values()].sort((a, b) => b.completed - a.completed || b.open - a.open || collator.compare(a.name, b.name));
   const locs = new Map();
   open.forEach((t) => (t._locs.length ? t._locs : ['']).forEach((l) => {
-    if (!locs.has(l)) locs.set(l, { name: l, open: 0, overdue: 0, week: 0 });
-    const x = locs.get(l); x.open++; if (t._state === 'overdue') x.overdue++; if (t._state === 'today' || t._state === 'week') x.week++;
+    if (!locs.has(l)) locs.set(l, { name: l, open: 0, overdue: 0, today: 0, week: 0, next: 0, later: 0 });
+    const x = locs.get(l); x.open++; x[t._state]++;
   }));
   // Trend buckets: days for a month or less, weeks (Sunday to Saturday) beyond that
   const spanDays = daysBetween(range[0], range[1]) + 1, daily = spanDays <= 31;
@@ -150,7 +149,8 @@ function lineChart(buckets, series, width) {
 const legend = (segs) => '<div class="legend">' + segs.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + '</span>').join('') + '</div>';
 const tipRow = (color, label, value) => '<div class="r"><i style="background:' + color + '"></i>' + esc(label) + '<span>' + esc(value) + '</span></div>';
 
-const WORK_SEGS = [{ key: 'overdue', label: 'Overdue', color: 'var(--s1)' }, { key: 'week', label: 'Due this week', color: 'var(--s2)' }, { key: 'later', label: 'Due later', color: 'var(--s3)' }, { key: 'nodate', label: 'No due date', color: 'var(--s4)' }];
+// Open work by timing section (the TIMING order, without Completed); slots 1 to 5 of the validated categorical order
+const WORK_SEGS = TIMING.filter(([k]) => k !== 'done').map(([key, label], i) => ({ key, label, color: 'var(--s' + (i + 1) + ')' }));
 const TREND_SERIES = [{ key: 'created', label: 'Created', color: 'var(--s1)' }, { key: 'completed', label: 'Completed', color: 'var(--s2)' }];
 let R = null;   // the report currently on screen (tooltips and exports read it)
 
@@ -165,7 +165,7 @@ VIEWS.reports = {
     const perfRows = R.rows.filter((r) => r.completed || r.open);
     const scope = (S.rep.admins ? 'Includes' : 'Leaves out') + ' tasks assigned to admins' + (S.rep.location ? ' · Location: ' + S.rep.location : '');
     $('view-reports').innerHTML =
-      '<div class="print-head"><img src="logo.png" alt=""><span class="t">Task report · ' + esc(rangeText) + '</span><span class="faint">' + esc(scope) + '</span></div>' +
+      '<div class="print-head"><img src="logo.png" alt=""><span class="t">Task Report · ' + esc(rangeText) + '</span><span class="faint">' + esc(scope) + '</span></div>' +
       '<div class="rep-controls">' +
         '<select class="input" id="repRange" style="width:auto" aria-label="Date range">' + RANGES.map(([k, l]) => opt(k, l, S.rep.range)).join('') + '</select>' +
         (S.rep.range === 'custom' ? '<input class="input" type="date" id="repFrom" value="' + esc(S.rep.from || ymd(a)) + '" style="width:auto" aria-label="From"> to <input class="input" type="date" id="repTo" value="' + esc(S.rep.to || ymd(b)) + '" style="width:auto" aria-label="To">' : '<span class="muted">' + esc(rangeText) + '</span>') +
@@ -175,41 +175,41 @@ VIEWS.reports = {
       '</div>' +
       '<div class="tiles">' +
         tile('Completed', T.completed, 'in this range') +
-        tile('On time', pct(T.onTime, T.withDue), T.withDue ? T.onTime + ' of ' + T.withDue + ' with a due date' : 'no due dates') +
-        tile('Avg. days to complete', fmt1(T.avgDays), 'from created to done') +
+        tile('On Time', pct(T.onTime, T.withDue), T.withDue ? T.onTime + ' of ' + T.withDue + ' with a due date' : 'no due dates') +
+        tile('Avg. Days to Complete', fmt1(T.avgDays), 'from created to done') +
         tile('Created', T.created, 'in this range') +
-        tile('Overdue now', T.overdue, T.open + ' open in all') +
+        tile('Overdue Now', T.overdue, T.open + ' open in all') +
       '</div>' +
       '<div class="cards2">' +
-        '<section class="rcard wide"><h2>Team performance<span class="grow"></span>' +
+        '<section class="rcard wide"><h2>Team Performance<span class="grow"></span>' +
           '<span class="seg small no-print" role="group" aria-label="Credit completed tasks to"><button type="button" data-credit="assignee" aria-pressed="' + (S.rep.credit === 'assignee') + '">By assigned to</button><button type="button" data-credit="completer" aria-pressed="' + (S.rep.credit === 'completer') + '">By who completed it</button></span>' +
           '<button type="button" class="iconbtn no-print" data-act="exportPerf" title="Export CSV" aria-label="Export team performance as CSV">' + icon('download') + '</button></h2>' +
           '<div class="sub">Completed in ' + esc(rangeText) + (S.rep.credit === 'completer' ? ', credited to the person who marked it complete' : ', credited to who it was assigned to (Team tasks count for Team)') + '. Open and overdue are as of today.</div>' +
           (perfRows.length ? '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start">' +
-            '<div><div class="sub" style="margin:0 0 4px">Tasks completed</div>' + hbarChart(perfRows, [{ key: 'completed', label: 'Completed', color: 'var(--s1)' }], Math.round(half)) + '</div>' +
+            '<div><div class="sub" style="margin:0 0 4px">Tasks Completed</div>' + hbarChart(perfRows, [{ key: 'completed', label: 'Completed', color: 'var(--s1)' }], Math.round(half)) + '</div>' +
             '<table class="rt"><thead><tr><th>Person</th><th class="num">Completed</th><th class="num">On time</th><th class="num">Late</th><th class="num">Avg. days</th><th class="num">Open</th><th class="num">Overdue</th></tr></thead><tbody>' +
             perfRows.map((r) => '<tr><td>' + esc(r.name || 'Unassigned') + '</td><td class="num">' + r.completed + '</td><td class="num">' + pct(r.onTime, r.onTime + r.late) + '</td><td class="num">' + r.late + '</td><td class="num">' + fmt1(avg(r.days)) + '</td><td class="num">' + r.open + '</td><td class="num">' + r.overdue + '</td></tr>').join('') +
             '</tbody><tfoot><tr><td>Total</td><td class="num">' + T.completed + '</td><td class="num">' + pct(T.onTime, T.withDue) + '</td><td class="num">' + (T.withDue - T.onTime) + '</td><td class="num">' + fmt1(T.avgDays) + '</td><td class="num">' + T.open + '</td><td class="num">' + T.overdue + '</td></tr></tfoot></table></div>'
             : '<div class="empty">No tasks in this range.</div>') +
         '</section>' +
-        '<section class="rcard"><h2>Workload by person<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportWork" title="Export CSV" aria-label="Export workload as CSV">' + icon('download') + '</button></h2>' +
+        '<section class="rcard"><h2>Workload by Person<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportWork" title="Export CSV" aria-label="Export workload as CSV">' + icon('download') + '</button></h2>' +
           '<div class="sub">Open tasks as of today</div>' + legend(WORK_SEGS) +
           (R.rows.some((r) => r.open) ? hbarChart(R.rows.filter((r) => r.open).sort((x, y) => y.open - x.open), WORK_SEGS, Math.round(half)) +
             tableView(['Person'].concat(WORK_SEGS.map((s) => s.label), ['Open']), R.rows.filter((r) => r.open).sort((x, y) => y.open - x.open).map((r) => [r.name || 'Unassigned'].concat(WORK_SEGS.map((s) => r[s.key]), [r.open])))
             : '<div class="empty">Nothing open.</div>') +
         '</section>' +
-        '<section class="rcard"><h2>Workload by location<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportLoc" title="Export CSV" aria-label="Export workload by location as CSV">' + icon('download') + '</button></h2>' +
+        '<section class="rcard"><h2>Workload by Location<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportLoc" title="Export CSV" aria-label="Export workload by location as CSV">' + icon('download') + '</button></h2>' +
           '<div class="sub">Open tasks as of today. A task at several locations counts at each.</div>' +
-          (R.locs.length ? '<table class="rt"><thead><tr><th>Location</th><th class="num">Open</th><th class="num">Due this week</th><th class="num">Overdue</th></tr></thead><tbody>' +
-            R.locs.map((l) => '<tr><td><span class="swatch" style="background:' + colorFor(l.name) + '"></span>' + esc(l.name || 'No location') + '</td><td class="num">' + l.open + '</td><td class="num">' + l.week + '</td><td class="num">' + l.overdue + '</td></tr>').join('') +
+          (R.locs.length ? '<table class="rt"><thead><tr><th>Location</th><th class="num">Open</th>' + WORK_SEGS.map((g) => '<th class="num">' + esc(g.label) + '</th>').join('') + '</tr></thead><tbody>' +
+            R.locs.map((l) => '<tr><td><span class="swatch" style="background:' + colorFor(l.name) + '"></span>' + esc(l.name || 'No location') + '</td><td class="num">' + l.open + '</td>' + WORK_SEGS.map((g) => '<td class="num">' + l[g.key] + '</td>').join('') + '</tr>').join('') +
             '</tbody></table>' : '<div class="empty">Nothing open.</div>') +
         '</section>' +
-        '<section class="rcard wide"><h2>Created and completed<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportTrend" title="Export CSV" aria-label="Export trends as CSV">' + icon('download') + '</button></h2>' +
+        '<section class="rcard wide"><h2>Created and Completed<span class="grow"></span><button type="button" class="iconbtn no-print" data-act="exportTrend" title="Export CSV" aria-label="Export trends as CSV">' + icon('download') + '</button></h2>' +
           '<div class="sub">' + (R.daily ? 'Per day' : 'Per week (Sunday to Saturday)') + ', ' + esc(rangeText) + '</div>' + legend(TREND_SERIES) +
           '<div data-trend="main">' + lineChart(R.buckets, TREND_SERIES, w - 34) + '</div>' +
           tableView([R.daily ? 'Day' : 'Week of', 'Created', 'Completed'], R.buckets.map((b) => [b.short, b.created, b.completed])) +
         '</section>' +
-        '<section class="rcard wide"><h2>Overdue tasks over time</h2>' +
+        '<section class="rcard wide"><h2>Overdue Tasks Over Time</h2>' +
           '<div class="sub">Open tasks past their due date at the end of each ' + (R.daily ? 'day' : 'week') + '</div>' +
           '<div data-trend="overdue">' + lineChart(R.buckets, [{ key: 'overdue', label: 'Overdue', color: 'var(--s1)' }], w - 34) + '</div>' +
           tableView([R.daily ? 'Day' : 'Week ending', 'Overdue'], R.buckets.map((b) => [fmtDay(b.last), b.overdue])) +
@@ -228,9 +228,9 @@ Object.assign(ACT, {
   printReport: () => window.print(),
   exportPerf: () => downloadCSV('ssg-team-performance-' + stamp() + '.csv', ['Person', 'Completed', 'On time', 'Late', 'On-time rate', 'Avg. days to complete', 'Open now', 'Overdue now'],
     R.rows.filter((r) => r.completed || r.open).map((r) => [r.name || 'Unassigned', r.completed, r.onTime, r.late, pct(r.onTime, r.onTime + r.late), fmt1(avg(r.days)), r.open, r.overdue])),
-  exportWork: () => downloadCSV('ssg-workload-by-person-' + stamp() + '.csv', ['Person', 'Open', 'Overdue', 'Due this week', 'Due later', 'No due date'],
-    R.rows.filter((r) => r.open).map((r) => [r.name || 'Unassigned', r.open, r.overdue, r.week, r.later, r.nodate])),
-  exportLoc: () => downloadCSV('ssg-workload-by-location-' + stamp() + '.csv', ['Location', 'Open', 'Due this week', 'Overdue'], R.locs.map((l) => [l.name || 'No location', l.open, l.week, l.overdue])),
+  exportWork: () => downloadCSV('ssg-workload-by-person-' + stamp() + '.csv', ['Person', 'Open'].concat(WORK_SEGS.map((g) => g.label)),
+    R.rows.filter((r) => r.open).map((r) => [r.name || 'Unassigned', r.open].concat(WORK_SEGS.map((g) => r[g.key])))),
+  exportLoc: () => downloadCSV('ssg-workload-by-location-' + stamp() + '.csv', ['Location', 'Open'].concat(WORK_SEGS.map((g) => g.label)), R.locs.map((l) => [l.name || 'No location', l.open].concat(WORK_SEGS.map((g) => l[g.key])))),
   exportTrend: () => downloadCSV('ssg-trends-' + stamp() + '.csv', [R.daily ? 'Day' : 'Week starting', 'Created', 'Completed', 'Overdue at end'],
     R.buckets.map((b) => [ymd(b.first), b.created, b.completed, b.overdue])),
 });
@@ -263,18 +263,20 @@ function placeTip(e) {
   t.style.left = x + 'px'; t.style.top = y + 'px';
 }
 document.addEventListener('mousemove', (e) => {
-  if (S.view !== 'reports' || !R) return;
+  if (!(S.view === 'reports' && R) && S.view !== 'home') return;
   const bar = e.target.closest('[data-tip-row]');
   const line = e.target.closest('[data-line-hit]');
   if (!bar && !line) { tip().hidden = true; document.querySelectorAll('.xhair').forEach((l) => l.setAttribute('visibility', 'hidden')); return; }
   if (bar) {
-    const card = bar.closest('.rcard'), isWork = card && /Workload/.test(card.querySelector('h2').textContent);
-    const rows = isWork ? R.rows.filter((r) => r.open).sort((x, y) => y.open - x.open) : R.rows.filter((r) => r.completed || r.open);
+    const home = !!bar.closest('[data-home-work]');
+    const card = bar.closest('.rcard'), isWork = home || (card && /Workload/.test(card.querySelector('h2').textContent));
+    const rows = home ? HOME_WORK : isWork ? R.rows.filter((r) => r.open).sort((x, y) => y.open - x.open) : R.rows.filter((r) => r.completed || r.open);
     const r = rows[+bar.dataset.tipRow]; if (!r) return;
     tip().innerHTML = '<b>' + esc(r.name || 'Unassigned') + '</b>' + (isWork
       ? WORK_SEGS.map((s) => tipRow(s.color, s.label, r[s.key])).join('') + tipRow('transparent', 'Open in all', r.open)
       : tipRow('var(--s1)', 'Completed', r.completed) + tipRow('transparent', 'On time', pct(r.onTime, r.onTime + r.late)) + tipRow('transparent', 'Avg. days', fmt1(avg(r.days))));
   } else {
+    if (!R) return;
     const svg = line.ownerSVGElement, box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
     const sx = (e.clientX - box.left) * (vb.width / box.width);
     const n = +line.dataset.n, left = +line.dataset.left, w = +line.dataset.w;

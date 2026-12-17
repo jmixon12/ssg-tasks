@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- BUILD_ID:2026-12-12.1  (bump with every release; the app reloads itself when this changes) -->
+  <!-- BUILD_ID:2026-12-17.1  (bump with every release; the app reloads itself when this changes) -->
   <title>SSG Admin</title>
   <meta name="apple-mobile-web-app-title" content="SSG Admin">
   <meta name="theme-color" content="#16171a">
@@ -19,7 +19,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=2026-12-12.1">
+  <link rel="stylesheet" href="admin.css?v=2026-12-17.1">
 </head>
 <body>
   <!-- Sign in -->
@@ -37,10 +37,12 @@
   <div class="shell" id="shell" hidden>
     <nav class="sidebar" aria-label="Main">
       <div class="brand"><img src="logo.png" alt="Soundslinger"><span>ADMIN</span></div>
-      <button type="button" class="nav" data-view="tasks"><span class="ico" data-icon="list"></span>Tasks<kbd>1</kbd></button>
-      <button type="button" class="nav" data-view="calendar"><span class="ico" data-icon="cal"></span>Calendar<kbd>2</kbd></button>
-      <button type="button" class="nav" data-view="board"><span class="ico" data-icon="board"></span>Board<kbd>3</kbd></button>
-      <button type="button" class="nav" data-view="reports"><span class="ico" data-icon="chart"></span>Reports<kbd>4</kbd></button>
+      <button type="button" class="nav" data-view="home"><span class="ico" data-icon="home"></span>Home<kbd>1</kbd></button>
+      <button type="button" class="nav" data-view="tasks"><span class="ico" data-icon="list"></span>Tasks<kbd>2</kbd></button>
+      <button type="button" class="nav" data-view="calendar"><span class="ico" data-icon="cal"></span>Calendar<kbd>3</kbd></button>
+      <button type="button" class="nav" data-view="board"><span class="ico" data-icon="board"></span>Board<kbd>4</kbd></button>
+      <button type="button" class="nav" data-view="reports"><span class="ico" data-icon="chart"></span>Reports<kbd>5</kbd></button>
+      <button type="button" class="nav" data-view="team"><span class="ico" data-icon="team"></span>Team<kbd>6</kbd></button>
       <div class="side-spacer"></div>
       <a class="nav sub" href="./" target="_blank" rel="noopener"><span class="ico" data-icon="phone"></span>Phone app</a>
       <div class="side-foot">
@@ -54,7 +56,7 @@
 
     <main class="main" id="main">
       <header class="topbar">
-        <h1 id="viewTitle">Tasks</h1>
+        <h1 id="viewTitle">Home</h1>
         <div class="search"><span class="ico" data-icon="search"></span><input type="search" id="searchInput" placeholder="Search tasks" aria-label="Search tasks"><kbd>/</kbd></div>
         <div class="top-actions">
           <span class="sync" id="syncStatus" role="status"></span>
@@ -63,10 +65,12 @@
         </div>
       </header>
       <div class="filters" id="filters"></div>
-      <section class="view" id="view-tasks" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-home" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-tasks" aria-labelledby="viewTitle" hidden></section>
       <section class="view" id="view-calendar" aria-labelledby="viewTitle" hidden></section>
       <section class="view" id="view-board" aria-labelledby="viewTitle" hidden></section>
       <section class="view" id="view-reports" aria-labelledby="viewTitle" hidden></section>
+      <section class="view" id="view-team" aria-labelledby="viewTitle" hidden></section>
     </main>
 
     <aside class="panel" id="panel" aria-label="Task details" hidden></aside>
@@ -92,8 +96,8 @@
   <div class="tip" id="tip" role="tooltip" hidden></div>
   <div class="sr-only" id="srStatus" role="status"></div>
 
-  <script src="admin.js?v=2026-12-12.1"></script>
-  <script src="admin-views.js?v=2026-12-12.1"></script>
-  <script src="admin-reports.js?v=2026-12-12.1"></script>
+  <script src="admin.js?v=2026-12-17.1"></script>
+  <script src="admin-views.js?v=2026-12-17.1"></script>
+  <script src="admin-reports.js?v=2026-12-17.1"></script>
 </body>
 </html>

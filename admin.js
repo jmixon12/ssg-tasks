@@ -2,12 +2,15 @@
 // Views (table, calendar, board) are in admin-views.js; reports and charts in admin-reports.js.
 'use strict';
 
-const BUILD = 'BUILD_ID:2026-12-12.1';
+const BUILD = 'BUILD_ID:2026-12-17.1';
 const API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
 const LOC_SEP = ' | ';
 const SESSION_MS = 18 * 60 * 60 * 1000;   // same rule as the phone app: sign in again after 18 hours
 const PRIORITIES = ['Urgent', 'High', 'Medium', 'Low'];
 const RECURRENCES = [['None', 'Never'], ['Daily', 'Daily'], ['Weekly', 'Weekly'], ['Monthly', 'Monthly'], ['Yearly', 'Yearly']];
+// Timing sections, in display order. Weeks run Sunday through Saturday; Later also holds tasks with no due date.
+const TIMING = [['overdue', 'Overdue'], ['today', 'Today'], ['week', 'This Week'], ['next', 'Next Week'], ['later', 'Later'], ['done', 'Completed']];
+const SHARE_BASE = 'https://jmixon12.github.io/ssg-tasks/';
 const COLORS = ['#e8615a', '#f1a26b', '#d9a400', '#5da283', '#3fb5ad', '#4573d2', '#8d84e8', '#d35bd3', '#e8608f', '#7a8b99'];
 
 // ─── Small helpers ────────────────────────────────────────────────
@@ -60,6 +63,9 @@ const ICON = {
   chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg>',
   chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M8 7.5l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg>',
   print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z"/></svg>',
 };
 const icon = (name) => '<span class="ico" aria-hidden="true">' + (ICON[name] || '') + '</span>';
@@ -122,9 +128,9 @@ const isUnknownRequest = (e) => /Unknown request/.test(String(e && e.message || 
 
 // ─── State ────────────────────────────────────────────────────────
 const S = {
-  tasks: [], byId: new Map(), team: [], locations: [], places: {}, admins: [],
+  tasks: [], byId: new Map(), team: [], locations: [], places: {}, admins: [], activity: [],
   loaded: false, loadedAt: 0, loading: false,
-  view: lsGet('ssa_view', 'tasks'),
+  view: 'home',   // the app always opens on Home (an update reload returns to the view that was open)
   f: Object.assign({ quick: 'open', assignee: '', location: '', priority: '' }, lsJSON('ssa_filters', {})),
   q: '',
   selected: new Set(),
@@ -163,11 +169,12 @@ function norm(t) {
   n._subDone = +t['Subtasks Done'] || 0;
   n._subTotal = +t['Subtasks Total'] || 0;
   const d0 = today();
+  // One of the TIMING keys: overdue, today, week (after today through Saturday), next (next Sunday to Saturday), later, done
   if (n._done) n._state = 'done';
-  else if (!n._due) n._state = 'none';
+  else if (!n._due) n._state = 'later';
   else {
-    const dd = daysBetween(d0, n._due);
-    n._state = dd < 0 ? 'overdue' : dd === 0 ? 'today' : dd <= 6 ? 'week' : 'later';
+    const dd = daysBetween(d0, n._due), toSat = 6 - d0.getDay();
+    n._state = dd < 0 ? 'overdue' : dd === 0 ? 'today' : dd <= toSat ? 'week' : dd <= toSat + 7 ? 'next' : 'later';
   }
   return n;
 }
@@ -189,9 +196,11 @@ async function loadAll(quiet) {
   if (S.loading) return;
   S.loading = true;
   setSync('Updating…');
+  spinStart();
   try {
     const r = ok(await api('getBootJSON', true));
     setTasks(r.tasks || []);
+    S.activity = (r.activity && Array.isArray(r.activity.items)) ? r.activity.items : [];
     const byName = (a, b) => collator.compare(a, b);
     S.team = (r.team || []).slice().sort(byName);
     S.locations = (r.locations || []).slice().sort(byName);
@@ -204,7 +213,23 @@ async function loadAll(quiet) {
   } catch (e) {
     setSync('Not updated');
     if (!quiet || !S.loaded) toast(e.message);
-  } finally { S.loading = false; }
+  } finally { S.loading = false; spinStop(); }
+}
+// The refresh icon turns while anything is loading. It finishes its current turn before stopping, so a quick reply still shows.
+let spinCount = 0, spinAt = 0;
+const SPIN_MS = 800;
+function spinStart() {
+  if (spinCount++ === 0) { spinAt = Date.now(); $('refreshBtn').classList.add('spinning'); $('refreshBtn').setAttribute('aria-busy', 'true'); }
+}
+function spinStop() {
+  if (spinCount === 0 || --spinCount > 0) return;
+  const left = SPIN_MS - ((Date.now() - spinAt) % SPIN_MS);
+  setTimeout(() => { if (spinCount === 0) { $('refreshBtn').classList.remove('spinning'); $('refreshBtn').removeAttribute('aria-busy'); } }, left);
+}
+// Refresh button and the R key: tasks, plus the team list when the Team view is open
+function refresh() {
+  loadAll();
+  if (S.view === 'team' && typeof loadMembers === 'function') loadMembers();
 }
 function setSync(text) {
   const el = $('syncStatus');
@@ -266,6 +291,7 @@ function checkForUpdate() {
     if (!m || 'BUILD_ID:' + m[1] === BUILD || S.dirty || $('dlg').open) return;
     try { if (sessionStorage.getItem('ssa_reload_to') === m[1]) return; sessionStorage.setItem('ssa_reload_to', m[1]); } catch (e) { return; }
     updating = true;
+    try { sessionStorage.setItem('ssa_view_once', S.view); } catch (e) {}
     location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]));
   }).catch(() => {});
 }
@@ -273,7 +299,7 @@ function checkForUpdate() {
 // ─── Views ────────────────────────────────────────────────────────
 const VIEWS = {};   // filled in by admin-views.js and admin-reports.js: { title, render(), filters() }
 function switchView(name, first) {
-  if (!VIEWS[name]) name = 'tasks';
+  if (!VIEWS[name]) name = 'home';
   S.view = name; lsSet('ssa_view', name);
   document.querySelectorAll('.nav[data-view]').forEach((b) => { if (b.dataset.view === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   for (const k of Object.keys(VIEWS)) $('view-' + k).hidden = k !== name;
@@ -303,16 +329,15 @@ function matchesFilters(t, opts) {
   if (opts && opts.quick) {
     const q = f.quick;
     if (q === 'open' && t._done) return false;
-    if (q === 'overdue' && t._state !== 'overdue') return false;
-    if (q === 'week' && !(t._state === 'today' || t._state === 'week' || t._state === 'overdue')) return false;
-    if (q === 'done' && !t._done) return false;
+    if (q !== 'open' && q !== 'all' && TIMING.some(([k]) => k === q) && t._state !== q) return false;
   }
   return true;
 }
 const opt = (v, label, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
 function personOptions(cur, withAny) {
   let h = withAny ? opt('', 'Anyone', cur) + opt('__none', 'Unassigned', cur) : '';
-  h += opt('Team', 'Team', cur) + S.team.filter((n) => n !== 'Team').map((n) => opt(n, n + (S.admins.includes(n) ? ' (admin)' : ''), cur)).join('');
+  // View-only people can't be assigned tasks. The server leaves them out of the team list; S.viewers is a second guard.
+  h += opt('Team', 'Team', cur) + S.team.filter((n) => n !== 'Team' && !(S.viewers && S.viewers.has(n))).map((n) => opt(n, n + (S.admins.includes(n) ? ' (admin)' : ''), cur)).join('');
   if (cur && cur !== '__none' && cur !== 'Team' && !S.team.includes(cur)) h += opt(cur, cur, cur);
   return h;
 }
@@ -396,6 +421,7 @@ function renderPanel() {
     '<div class="panel-head">' +
       (t._done ? '<button type="button" class="btn" data-act="reopen">Reopen</button>' : '<button type="button" class="btn primary" data-act="complete">' + icon('check') + 'Mark complete</button>') +
       '<span class="grow"></span>' +
+      '<button type="button" class="iconbtn" data-act="shareTask" title="Share a reminder with the team" aria-label="Share">' + icon('share') + '</button>' +
       '<a class="iconbtn" href="./?task=' + encodeURIComponent(t._id) + '" target="_blank" rel="noopener" title="Open in the phone app">' + icon('ext') + '</a>' +
       '<button type="button" class="iconbtn" data-act="duplicate" title="Duplicate" aria-label="Duplicate">' + icon('copy') + '</button>' +
       '<button type="button" class="iconbtn" data-act="deleteOne" title="Delete" aria-label="Delete">' + icon('trash') + '</button>' +
@@ -594,6 +620,40 @@ function setProgress(done, total, what) {
   $('dlgProgressText').textContent = done + ' of ' + total + (what ? ' ' + what : '');
 }
 
+// ─── Share a task reminder ────────────────────────────────────────
+// Same message as the "Share Task" shortcut. WhatsApp shows *text* in bold.
+function shareLink(id) {
+  const m = /^([0-9a-f]{8})-/i.exec(String(id));
+  return SHARE_BASE + (m ? '?t=' + m[1] : '?task=' + encodeURIComponent(id));
+}
+function shareText(t) {
+  const lines = ['*Ver la traducción al español en la app de tareas:* ' + shareLink(t._id), '', '*Task reminder:* ' + t._title];
+  if (t._desc) lines.push('*Description:* ' + t._desc);
+  if (t._due) lines.push('*Due:* ' + t._due.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + (t._state === 'overdue' ? ' (overdue)' : ''));
+  lines.push('*Assigned to:* ' + (t.Assignee || 'Unassigned'), '', '*Debe marcar esta tarea como \'Completa\' en la app cuando esté terminada.*');
+  return lines.join('\n');
+}
+function copyText(text) {
+  const done = () => toast('Message copied.');
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    toast(copied ? 'Message copied.' : 'Couldn’t copy the message.');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+// The macOS share sheet when there is one; otherwise (or if it fails for a reason other than Cancel) the message is copied
+function shareTask(id) {
+  const t = taskById(typeof id === 'string' && id ? id : S.panelId); if (!t) return;
+  const text = shareText(t);
+  if (navigator.share) navigator.share({ text }).catch((e) => { if (!e || e.name !== 'AbortError') copyText(text); });
+  else copyText(text);
+}
+
 // ─── Toast ────────────────────────────────────────────────────────
 let toastTimer = null, toastFn = null;
 function toast(msg, actionLabel, action) {
@@ -649,7 +709,7 @@ async function completeFlow(ids) {
   if (!r.blocked.length) { toast(r.done === 1 ? 'Task completed' : r.done + ' tasks completed', ids.length === 1 ? 'Undo' : '', ids.length === 1 ? () => reopenFlow(ids) : null); await loadAll(true); return; }
   await loadAll(true);
   openDialog({
-    title: r.blocked.length === 1 ? 'This task still has open subtasks' : r.blocked.length + ' tasks still have open subtasks',
+    title: r.blocked.length === 1 ? 'This Task Still Has Open Subtasks' : r.blocked.length + ' Tasks Still Have Open Subtasks',
     body: (r.done ? '<p>' + r.done + ' task(s) were completed.</p>' : '') +
       '<p>' + r.blocked.map((id) => esc((taskById(id) || {})._title || id)).join('<br>') + '</p>' +
       '<label class="field"><span>To complete anyway, give a reason (required)</span><textarea class="input" id="ovReason" rows="2" autofocus></textarea></label>',
@@ -671,7 +731,7 @@ async function reopenFlow(ids) {
 function deleteFlow(ids) {
   const names = ids.slice(0, 6).map((id) => '• ' + esc((taskById(id) || {})._title || id)).join('<br>') + (ids.length > 6 ? '<br>…and ' + (ids.length - 6) + ' more' : '');
   openDialog({
-    title: ids.length === 1 ? 'Delete this task?' : 'Delete ' + ids.length + ' tasks?',
+    title: ids.length === 1 ? 'Delete This Task?' : 'Delete ' + ids.length + ' Tasks?',
     body: '<p>' + names + '</p><p class="muted">Their comments and subtasks are deleted too. Photos stay in Google Drive. This can’t be undone.</p>',
     okText: 'Delete', danger: true,
     onOk: async () => {
@@ -687,7 +747,7 @@ function newTaskDialog(from) {
   clearPicks();
   const t = from ? Object.assign({}, from, { 'Due Date': from['Due Date'] }) : null;
   openDialog({
-    title: from ? 'Duplicate task' : 'New task', wide: true, okText: 'Create',
+    title: from ? 'Duplicate Task' : 'New Task', wide: true, okText: 'Create',
     body: '<label class="field"><span>Title</span><input class="input" id="nTitle" value="' + esc(from ? from.Title || from._title : '') + '" autofocus></label>' + taskFormHtml(t, 'n') + photoPickerHtml(),
     onOk: async () => {
       const v = readTaskForm('n', 'nTitle');
@@ -725,7 +785,7 @@ function selectedIds() { return [...S.selected].filter((id) => taskById(id)); }
 function bulkFieldDialog(title, body, build) {
   const ids = selectedIds();
   openDialog({
-    title: title + ' (' + ids.length + ' task' + (ids.length === 1 ? '' : 's') + ')', body, okText: 'Apply',
+    title: title + ' (' + ids.length + ' Task' + (ids.length === 1 ? '' : 's') + ')', body, okText: 'Apply',
     onOk: async () => {
       const ch = build(); if (!ch) throw new Error('Choose a value first.');
       await bulkUpdate(ids.map((id) => Object.assign({ id }, typeof ch === 'function' ? ch(taskById(id)) : ch)), setProgress);
@@ -735,9 +795,9 @@ function bulkFieldDialog(title, body, build) {
   });
 }
 const BULK = {
-  bulkAssign: () => bulkFieldDialog('Assign to', '<label class="field"><span>Assigned to</span><select class="input" id="bAssign" autofocus>' + opt('', 'Choose…', '') + personOptions('', false) + '</select></label>',
+  bulkAssign: () => bulkFieldDialog('Assign To', '<label class="field"><span>Assigned to</span><select class="input" id="bAssign" autofocus>' + opt('', 'Choose…', '') + personOptions('', false) + '</select></label>',
     () => $('bAssign').value ? { assignee: $('bAssign').value } : null),
-  bulkDue: () => bulkFieldDialog('Change due date',
+  bulkDue: () => bulkFieldDialog('Change Due Date',
     '<div class="seg" role="group" aria-label="How"><button type="button" aria-pressed="true" data-duemode="set">Set a date</button><button type="button" aria-pressed="false" data-duemode="shift">Move by days</button></div>' +
     '<div style="margin-top:12px" id="dueSet"><label class="field"><span>New due date</span><input class="input" type="date" id="bDue" autofocus></label><label class="field"><span>Time (optional; blank keeps each task’s time)</span><input class="input" type="time" id="bTime"></label></div>' +
     '<div style="margin-top:12px" id="dueShift" hidden><label class="field"><span>Move each due date by this many days (negative moves earlier)</span><input class="input" type="number" id="bShift" value="7" step="1"></label></div>',
@@ -750,9 +810,9 @@ const BULK = {
       const ch = { dueDate: $('bDue').value }; if ($('bTime').value) ch.dueTime = $('bTime').value;
       return ch;
     }),
-  bulkPri: () => bulkFieldDialog('Set priority', '<label class="field"><span>Priority</span><select class="input" id="bPri" autofocus>' + PRIORITIES.map((p) => opt(p, p, 'Medium')).join('') + '</select></label>',
+  bulkPri: () => bulkFieldDialog('Set Priority', '<label class="field"><span>Priority</span><select class="input" id="bPri" autofocus>' + PRIORITIES.map((p) => opt(p, p, 'Medium')).join('') + '</select></label>',
     () => ({ priority: $('bPri').value })),
-  bulkLoc: () => bulkFieldDialog('Set location',
+  bulkLoc: () => bulkFieldDialog('Set Location',
     '<div class="seg" role="group" aria-label="How"><button type="button" aria-pressed="true" data-locmode="replace">Replace with</button><button type="button" aria-pressed="false" data-locmode="add">Add</button><button type="button" aria-pressed="false" data-locmode="remove">Remove</button></div>' +
     '<div class="locpick" id="bLocs" style="margin-top:12px">' + S.locations.map((l) => '<button type="button" class="chip" data-loc="' + esc(l) + '" aria-pressed="false"><span class="swatch" style="background:' + colorFor(l) + '"></span>' + esc(l) + '</button>').join('') + '</div>' +
     '<p class="faint">Replace with nothing selected clears the location. Two or more locations become one subtask each.</p>',
@@ -763,10 +823,10 @@ const BULK = {
       return (t) => ({ locations: mode === 'replace' ? picked : mode === 'add' ? t._locs.concat(picked.filter((l) => !t._locs.includes(l))) : t._locs.filter((l) => !picked.includes(l)) });
     }),
   bulkComplete: () => { const ids = selectedIds().filter((id) => !taskById(id)._done); if (!ids.length) { toast('Those tasks are already complete'); return; }
-    openDialog({ title: 'Complete ' + ids.length + ' task' + (ids.length === 1 ? '' : 's') + '?', body: '<p class="muted">Recurring tasks create their next occurrence, the same as on the phone.</p>', okText: 'Complete',
+    openDialog({ title: 'Complete ' + ids.length + ' Task' + (ids.length === 1 ? '' : 's') + '?', body: '<p class="muted">Recurring tasks create their next occurrence, the same as on the phone.</p>', okText: 'Complete',
       onOk: async () => { S.selected.clear(); $('dlg').close(); await completeFlow(ids); return true; } }); },
   bulkReopen: () => { const ids = selectedIds().filter((id) => taskById(id)._done); if (!ids.length) { toast('None of those tasks are complete'); return; }
-    openDialog({ title: 'Reopen ' + ids.length + ' task' + (ids.length === 1 ? '' : 's') + '?', body: '', okText: 'Reopen', onOk: async () => { S.selected.clear(); $('dlg').close(); await reopenFlow(ids); return true; } }); },
+    openDialog({ title: 'Reopen ' + ids.length + ' Task' + (ids.length === 1 ? '' : 's') + '?', body: '', okText: 'Reopen', onOk: async () => { S.selected.clear(); $('dlg').close(); await reopenFlow(ids); return true; } }); },
   bulkDelete: () => deleteFlow(selectedIds()),
 };
 
@@ -775,7 +835,7 @@ const ACT = Object.assign({
   closePanel, complete: () => completeFlow([S.panelId]), reopen: () => reopenFlow([S.panelId]),
   deleteOne: () => deleteFlow([S.panelId]), duplicate: () => newTaskDialog(taskById(S.panelId)),
   revert: () => { S.dirty = false; renderPanel(); },
-  saveTask,
+  saveTask, shareTask,
   removePick: (i) => { const p = picks.splice(+i, 1)[0]; if (p) URL.revokeObjectURL(p.url); renderPicks(); $('dlgMsg').textContent = ''; },
   clearSel: () => { S.selected.clear(); renderAll(); },
   clearFilters: () => { Object.assign(S.f, { assignee: '', location: '', priority: '' }); saveFilters(); renderAll(); },
@@ -786,10 +846,10 @@ const ACT = Object.assign({
   },
   editSub: (id) => {
     const s = S.details.subs.find((x) => x['Subtask ID'] === id); if (!s) return;
-    openDialog({ title: 'Edit subtask', body: '<label class="field"><span>Subtask</span><input class="input" id="eSub" value="' + esc(s.Text) + '" autofocus></label>', okText: 'Save',
+    openDialog({ title: 'Edit Subtask', body: '<label class="field"><span>Subtask</span><input class="input" id="eSub" value="' + esc(s.Text) + '" autofocus></label>', okText: 'Save',
       onOk: async () => { const v = $('eSub').value.trim(); if (!v) throw new Error('Text is required.'); ok(await api('updateSubtask', id, v)); await loadDetails(S.panelId); } });
   },
-  deleteSub: (id) => openDialog({ title: 'Delete this subtask?', body: '', okText: 'Delete', danger: true,
+  deleteSub: (id) => openDialog({ title: 'Delete This Subtask?', body: '', okText: 'Delete', danger: true,
     onOk: async () => { ok(await api('deleteSubtask', id)); await loadDetails(S.panelId); loadAll(true); } }),
 }, BULK);
 
@@ -798,10 +858,15 @@ function wireEvents() {
   $('dlgForm').addEventListener('submit', dialogSubmit);
   $('dlgCancel').addEventListener('click', () => $('dlg').close());
   $('signOutBtn').addEventListener('click', signOut);
-  $('refreshBtn').addEventListener('click', () => loadAll());
+  $('refreshBtn').addEventListener('click', refresh);
   $('newTaskBtn').addEventListener('click', () => newTaskDialog());
   $('toastBtn').addEventListener('click', () => { const f = toastFn; $('toast').classList.remove('on'); toastFn = null; if (f) f(); });
-  $('searchInput').addEventListener('input', (e) => { S.q = e.target.value.trim(); if (S.view === 'reports') return; VIEWS[S.view].render(); renderBulkbar(); });
+  $('searchInput').addEventListener('input', (e) => {
+    S.q = e.target.value.trim();
+    if (S.view === 'reports') return;
+    if ((S.view === 'home' || S.view === 'team') && S.q) { switchView('tasks'); return; }   // searching from Home or Team shows the matching tasks
+    VIEWS[S.view].render(); renderBulkbar();
+  });
   document.querySelectorAll('.nav[data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
   document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => { lsSet('ssa_theme', b.dataset.themeSet); applyTheme(); }));
 
@@ -855,8 +920,8 @@ function wireEvents() {
     if (typing || e.metaKey || e.ctrlKey || e.altKey || $('dlg').open || $('shell').hidden) return;
     if (e.key === '/') { e.preventDefault(); $('searchInput').focus(); }
     else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); newTaskDialog(); }
-    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); loadAll(); }
-    else if (['1', '2', '3', '4'].includes(e.key)) switchView(['tasks', 'calendar', 'board', 'reports'][+e.key - 1]);
+    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); refresh(); }
+    else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) switchView(['home', 'tasks', 'calendar', 'board', 'reports', 'team'][+e.key - 1]);
   });
   // Photos dragged in from Finder or Photos go to the New task dialog if it's open, else to the open task.
   // Anywhere else the drop is ignored, so a stray drop can't replace the app with the picture.
@@ -904,6 +969,7 @@ window.addEventListener('DOMContentLoaded', () => {
   applyTheme();
   wireEvents();
   if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname);
+  try { const v = sessionStorage.getItem('ssa_view_once'); if (v) { S.view = v; sessionStorage.removeItem('ssa_view_once'); } } catch (e) {}
   if (getPin() && checkSession()) startApp(); else if (!getPin()) showSignIn('');
   checkForUpdate();
 });
