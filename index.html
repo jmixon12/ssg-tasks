@@ -570,7 +570,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.4';
+    var BUILD = 'BUILD_ID:2026-12-17.5';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -1972,7 +1972,7 @@
       if (opts && opts.override && S.taskId === id) openSubs(S.subtasks).forEach(function(x) { x.Skipped = true; x['Skip Reason'] = opts.reason; });
       if (S.taskId === id) renderTaskSheet();
       renderLists();
-      if (done) { celebrate(); showToast(t('taskCompleted'), function() { changeStatus(id, false, true); }); }
+      if (done) { celebrate(); if (window.ssgCelebrate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) window.ssgCelebrate(); showToast(t('taskCompleted'), function() { changeStatus(id, false, true); }); }
       else if (fromUndo) showToast(t('restored'));
       var settle = function(ok, msg) {
         if (S.pending[id] !== mine) return;  // tapped again since; the newer tap decides
@@ -2053,7 +2053,10 @@
       var d = parseLocalDate(task['Due Date']);
       var due = d ? EN_DAYS[d.getDay()] + ', ' + MONTHS_LONG.en[d.getMonth()] + ' ' + d.getDate() + (isOverdue(task) ? ' (overdue)' : '') : 'No due date';
       var desc = task['Description EN'] || task.Description || '';
-      return '*Ver la traducción al español en la app de tareas:* ' + url + '\n\n' +
+      // Overdue: a first line (Spanish, then English) saying it must be marked complete if it's already done
+      var late = isOverdue(task) ? "*Esta tarea est\u00e1 atrasada.* Si ya est\u00e1 terminada, debe marcarse como 'Completa' en la app de tareas.\n" +
+        "*This task is overdue.* If it is already complete, it needs to be marked 'Complete' in the task app.\n\n" : '';
+      return late + '*Ver la traducción al español en la app de tareas:* ' + url + '\n\n' +
         '*Task reminder:* ' + (task['Title EN'] || task.Title || '') + '\n' +
         (desc ? '*Description:* ' + desc + '\n' : '') +
         '*Due:* ' + due + '\n' +
@@ -4021,5 +4024,6 @@
     // Quiet refresh every 2 minutes (an open task isn't re-rendered, so nothing you're typing is lost)
     setInterval(function() { if (getPin() && !document.hidden && !checkSession()) loadAll(false); }, 120000);
   </script>
+  <script src="celebrate.js?v=2026-12-17.5"></script>
 </body>
 </html>

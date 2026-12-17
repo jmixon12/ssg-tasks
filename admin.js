@@ -2,7 +2,7 @@
 // Views (table, calendar, board) are in admin-views.js; reports and charts in admin-reports.js.
 'use strict';
 
-const BUILD = 'BUILD_ID:2026-12-17.1';
+const BUILD = 'BUILD_ID:2026-12-17.2';
 const API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
 const LOC_SEP = ' | ';
 const SESSION_MS = 18 * 60 * 60 * 1000;   // same rule as the phone app: sign in again after 18 hours
@@ -628,6 +628,9 @@ function shareLink(id) {
 }
 function shareText(t) {
   const lines = ['*Ver la traducción al español en la app de tareas:* ' + shareLink(t._id), '', '*Task reminder:* ' + t._title];
+  // Overdue: a first line (Spanish, then English) saying it must be marked complete if it's already done
+  if (t._state === 'overdue') lines.unshift("*Esta tarea está atrasada.* Si ya está terminada, debe marcarse como 'Completa' en la app de tareas.",
+    "*This task is overdue.* If it is already complete, it needs to be marked 'Complete' in the task app.", '');
   if (t._desc) lines.push('*Description:* ' + t._desc);
   if (t._due) lines.push('*Due:* ' + t._due.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + (t._state === 'overdue' ? ' (overdue)' : ''));
   lines.push('*Assigned to:* ' + (t.Assignee || 'Unassigned'), '', '*Debe marcar esta tarea como \'Completa\' en la app cuando esté terminada.*');
@@ -706,6 +709,7 @@ async function forEachTask(ids, fn, onProgress) {
 }
 async function completeFlow(ids) {
   const r = await completeMany(ids);
+  if (r.done && window.ssgCelebrate) window.ssgCelebrate();   // J.D. dances (celebrate.js)
   if (!r.blocked.length) { toast(r.done === 1 ? 'Task completed' : r.done + ' tasks completed', ids.length === 1 ? 'Undo' : '', ids.length === 1 ? () => reopenFlow(ids) : null); await loadAll(true); return; }
   await loadAll(true);
   openDialog({
