@@ -570,7 +570,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.5';
+    var BUILD = 'BUILD_ID:2026-12-17.6';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -4024,6 +4024,6 @@
     // Quiet refresh every 2 minutes (an open task isn't re-rendered, so nothing you're typing is lost)
     setInterval(function() { if (getPin() && !document.hidden && !checkSession()) loadAll(false); }, 120000);
   </script>
-  <script src="celebrate.js?v=2026-12-17.5"></script>
+  <script src="celebrate.js?v=2026-12-17.6"></script>
 </body>
 </html>
