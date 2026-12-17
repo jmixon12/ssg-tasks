@@ -509,7 +509,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-03.3';
+    var BUILD = 'BUILD_ID:2026-12-17.1';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -1111,12 +1111,28 @@
         // Only one automatic try per new build, so a stubborn cache can't cause a reload loop
         try { if (sessionStorage.getItem('ssl_reload_to') === m[1]) return; sessionStorage.setItem('ssl_reload_to', m[1]); } catch(e) { return; }
         updating = true;
-        location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]));  // a new URL skips the cached copy
+        // A new URL skips the cached copy; a task link (?task= or ?t=) comes along so the task still opens
+        location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + linkParam().replace(/^\?/, '&'));
       }).catch(function() {});
     }
     document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') { checkSession(); checkForUpdate(); } });
     window.addEventListener('pageshow', function(e) { if (e.persisted) checkForUpdate(); });
-    if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname);
+    // The task link in the address, if any: ?task=<full ID> (in-app links, notifications) or ?t=<first 8
+    // characters> (the short link the iPhone shortcut puts in WhatsApp messages)
+    function linkParam() { var m = /[?&](task|t)=([^&#]+)/.exec(location.search); return m ? '?' + m[1] + '=' + m[2] : ''; }
+    function linkedTaskId() {
+      var m = /[?&](task|t)=([^&#]+)/.exec(location.search); if (!m) return '';
+      var v = decodeURIComponent(m[2]);
+      if (m[1] === 'task') return v;
+      // Short link: the newest task whose ID starts with the code
+      var code = v.toLowerCase(), hit = null;
+      for (var i = 0; i < S.tasks.length; i++) {
+        var x = S.tasks[i], id = String(x['Task ID'] || '');
+        if (id.toLowerCase().indexOf(code) === 0 && (!hit || String(x['Created Date'] || '') + String(x['Created Time'] || '') > String(hit['Created Date'] || '') + String(hit['Created Time'] || ''))) hit = x;
+      }
+      return hit ? String(hit['Task ID']) : '';
+    }
+    if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + linkParam());
 
     function startApp() {
       applyTheme(); applyFontSize();
@@ -1124,13 +1140,13 @@
       restoreCache();
       seenState();
       renderAll();
-      var linked = /[?&]task=([^&]+)/.exec(location.search);
+      var linked = !!linkParam();
       loadAll(true, function() {
         if (linked) {
-          var id = decodeURIComponent(linked[1]);
-          linked = null;
+          var id = linkedTaskId();   // after loading, so a short link can be matched to its task
+          linked = false;
           history.replaceState(null, '', location.pathname);  // so a reload doesn't reopen it
-          if (taskById(id)) openTask(id);
+          if (id && taskById(id)) openTask(id);
         }
         maybeShowTour();
       });
