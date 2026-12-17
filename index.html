@@ -49,6 +49,7 @@
     .homebrand .tasksword { color:var(--accent); font-weight:800; font-size:1.55rem; letter-spacing:.5em; padding-left:.5em; line-height:1.1; margin-top:.15rem; }
     .homebrand + .vhead { padding-top:1rem; }
     html[data-theme="light"] .hlogo, html[data-theme="light"] .homebrand img { filter:brightness(0); opacity:.9; }
+    .dsum { white-space:pre-wrap; margin:0; font:inherit; font-size:.82rem; line-height:1.45; max-height:46vh; overflow:auto; }
     #confetti { position:fixed; top:0; left:0; width:100%; height:100%; z-index:900; pointer-events:none; display:none; }
     .vtitle { font-size:2rem; font-weight:700; margin:0; line-height:1.15; }
     .vdate { color:var(--muted); font-size:1rem; margin-bottom:.2rem; }
@@ -570,7 +571,7 @@
     // inside Google's frame and works in any browser, signed in to Google or not.
     // Change BUILD with every release. The app compares it with the copy on the server and reloads
     // itself when they differ, since Home Screen apps can keep running an old copy for a long time.
-    var BUILD = 'BUILD_ID:2026-12-17.6';
+    var BUILD = 'BUILD_ID:2026-12-17.7';
     var API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
     var API_FUNCTIONS = ['getTasksJSON','getLocationsJSON','getTeamJSON','getCommentsJSON','getPhotosJSON',
       'createTask','updateTask','completeTask','reopenTask','deleteTask','addComment','savePhoto',
@@ -584,7 +585,7 @@
       'setWorkStatus','claimTask','saveTimeEntry','getMyTimeJSON',
       'getGlossaryJSON','saveGlossaryTerm','deleteGlossaryTerm','setTranslation','flagTranslation','getFlagsJSON','resolveFlag',
       'searchCommentsJSON','searchArchiveJSON','archiveTasks','restoreTask','exportCSV',
-      'healthCheckJSON','fixHealth','runBackupNow','getTemplatesJSON','saveTemplate','deleteTemplate','getDashboardJSON','setMemberViewer'];
+      'healthCheckJSON','fixHealth','runBackupNow','getTemplatesJSON','saveTemplate','deleteTemplate','getDashboardJSON','setMemberViewer','getWeeklySummaryJSON'];
 
     // Short device label for the login log, e.g. "iPhone - Safari (Home Screen)"
     function deviceLabel() {
@@ -609,7 +610,7 @@
       getSubtasksJSON: 1, getActivityJSON: 1, markActivitySeen: 1, getTeamAdminJSON: 1, getLoginLogJSON: 1,
       getBootJSON: 1, getTaskDetailsJSON: 1, getPlacesJSON: 1, completeTask: 1, reopenTask: 1, toggleSubtask: 1,
       savePushDevice: 1, getPushStatusJSON: 1, getSignInNames: 1, getMyStatsJSON: 1, getTeamGoalJSON: 1, getPointsLogJSON: 1,
-      getMyTimeJSON: 1, getGlossaryJSON: 1, getFlagsJSON: 1, searchCommentsJSON: 1, searchArchiveJSON: 1, healthCheckJSON: 1,
+      getMyTimeJSON: 1, getGlossaryJSON: 1, getFlagsJSON: 1, searchCommentsJSON: 1, searchArchiveJSON: 1, getWeeklySummaryJSON: 1, healthCheckJSON: 1,
       getTemplatesJSON: 1, getDashboardJSON: 1, exportCSV: 1, setWorkStatus: 1, claimTask: 1 };
     var READ_TIMEOUT_MS = 15000, READ_RETRIES = 2;
     var apiQueue = [], apiBusy = false;
@@ -2065,16 +2066,33 @@
     }
     function shareTask() {
       var task = taskById(S.taskId); if (!task || !isAdmin()) return;
-      var text = shareText(task);
-      var copy = function() {
-        var ok = function() { showToast(t('messageCopied')); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function() { window.prompt(t('share'), text); });
-        else window.prompt(t('share'), text);
-      };
-      if (!navigator.share) { copy(); return; }
+      shareOut(shareText(task));
+    }
+    // Opens the share sheet with this text; copies it instead where sharing isn't available
+    function copyOut(text) {
+      var ok = function() { showToast(t('messageCopied')); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function() { window.prompt(t('share'), text); });
+      else window.prompt(t('share'), text);
+    }
+    function shareOut(text) {
+      if (!navigator.share) { copyOut(text); return; }
       try {
-        navigator.share({ text: text }).then(function() {}, function(e) { if (!e || e.name !== 'AbortError') copy(); });
-      } catch(e) { copy(); }
+        navigator.share({ text: text }).then(function() {}, function(e) { if (!e || e.name !== 'AbortError') copyOut(text); });
+      } catch(e) { copyOut(text); }
+    }
+    // Weekly WhatsApp summary (admins, Dashboard). The server writes it (Spanish, then English). It's shown
+    // first, so Share is a fresh tap: phones only open the share sheet right after a tap.
+    function makeSummary() {
+      if (!isAdmin() || S.summaryBusy) return;
+      S.summaryBusy = true; renderDashboard();
+      server(function(r) {
+        S.summaryBusy = false;
+        if (!r || !r.success || !r.text) showToast((r && r.error) || 'Error'); else S.summary = r.text;
+        renderDashboard();
+      }, function(m) {
+        S.summaryBusy = false; renderDashboard();
+        showToast(isUnknownRequest(m) ? t('serverOldSummary') : m);
+      }).getWeeklySummaryJSON();
     }
     function copyLink() {
       var url = location.origin + location.pathname + '?task=' + encodeURIComponent(S.taskId);
@@ -2830,6 +2848,10 @@
       hICreated: ["Tasks I've Created", 'Tareas que creé'], hIAssigned: ["Tasks I've Assigned to Others", 'Tareas que asigné a otros'],
       hRecentlyCompleted: ['Recently Completed', 'Completadas recientemente'], hNoLocation: ['No Location', 'Sin ubicación'],
       share: ['Share', 'Compartir'], messageCopied: ['Message copied.', 'Mensaje copiado.'],
+      hWeeklySummary: ['Weekly Summary', 'Resumen semanal'], makeSummary: ['Make the weekly summary', 'Preparar el resumen semanal'],
+      summaryMaking: ['Making the summary…', 'Preparando el resumen…'], copyWord: ['Copy', 'Copiar'], redo: ['Refresh', 'Actualizar'],
+      summaryHint: ['Spanish, then English. Tap Share and pick the crew’s WhatsApp group.', 'Español y luego inglés. Toque Compartir y elija el grupo de WhatsApp del equipo.'],
+      serverOldSummary: ['The server code needs to be updated for the weekly summary.', 'Hay que actualizar el código del servidor para el resumen semanal.'],
       viewOnly: ['View only', 'Solo lectura'], makeViewer: ['Make view-only', 'Hacer solo lectura'], removeViewer: ['Remove view-only', 'Quitar solo lectura'],
       viewOnlyNote: ['View-only people can read tasks and add comments. Making someone view-only removes Admin.', 'Las personas de solo lectura pueden ver tareas y agregar comentarios. Hacer a alguien de solo lectura le quita Administrador.'],
       // Dashboard
@@ -3556,6 +3578,13 @@
       var onTeam = function(n) { return n === 'Team' || !S.team.length || S.team.indexOf(n) !== -1; };
       if (!S.loaded) { el.innerHTML = '<div class="loading">' + t('loading') + '</div>'; return; }
 
+      // ── Weekly WhatsApp summary (admins)
+      if (admin) html += '<h2 class="dsec">' + t('hWeeklySummary') + '</h2><div class="dcard" style="padding:.8rem .95rem">' + (S.summary
+        ? '<pre class="dsum">' + escHtml(S.summary) + '</pre><p class="muted" style="margin:.5rem 0">' + t('summaryHint') + '</p>' +
+          '<div style="display:flex;gap:.5rem"><button class="btn" style="flex:1" data-act="shareSummary">' + t('share') + '</button>' +
+          '<button class="btn ghost" data-act="copySummary">' + t('copyWord') + '</button><button class="btn ghost" data-act="makeSummary"' + (S.summaryBusy ? ' disabled' : '') + '>' + t('redo') + '</button></div>'
+        : '<button class="btn block" data-act="makeSummary"' + (S.summaryBusy ? ' disabled' : '') + '>📋 ' + (S.summaryBusy ? t('summaryMaking') : t('makeSummary')) + '</button>') + '</div>';
+
       // ── Team stat tiles
       html += '<h2 class="dsec">' + t('dTeamStats') + '</h2><div class="kpis">' +
         kpiHtml(t('dOpen'), String(open.length)) + kpiHtml(t('dOverdue'), String(late.length), '', late.length > 0) +
@@ -4011,7 +4040,8 @@
       searchArch: function() { lsSet('ssl_search_arch', lsGet('ssl_search_arch', '') === '1' ? '' : '1'); lastRemoteQ = ''; S.archHits = []; remoteSearch(); renderSearchResults(); },
       openDashboard: function() { openDashboard(); }, openGoal: function() { openDashboard(); }, goalMonth: function(m) { openDashboard(m); }, openPointsLog: openPointsLog,
       openTranslations: openTranslations, openArchive: openArchive, openHealth: openHealth, openTemplates: openTemplates,
-      openTour: function() { showTour(0); }, tourNext: tourNext
+      openTour: function() { showTour(0); }, tourNext: tourNext,
+      makeSummary: makeSummary, shareSummary: function() { if (S.summary) shareOut(S.summary); }, copySummary: function() { if (S.summary) copyOut(S.summary); }
     });
 
     // ═══════════════════════════════════════════
@@ -4024,6 +4054,6 @@
     // Quiet refresh every 2 minutes (an open task isn't re-rendered, so nothing you're typing is lost)
     setInterval(function() { if (getPin() && !document.hidden && !checkSession()) loadAll(false); }, 120000);
   </script>
-  <script src="celebrate.js?v=2026-12-17.6"></script>
+  <script src="celebrate.js?v=2026-12-17.7"></script>
 </body>
 </html>

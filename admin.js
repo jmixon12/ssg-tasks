@@ -2,7 +2,7 @@
 // Views (table, calendar, board) are in admin-views.js; reports and charts in admin-reports.js.
 'use strict';
 
-const BUILD = 'BUILD_ID:2026-12-17.3';
+const BUILD = 'BUILD_ID:2026-12-17.4';
 const API_URL = window.SSG_API_URL || 'https://script.google.com/macros/s/AKfycbyfgahbomxXh-cEYFgfhe1brFF7jG8qQl62zvIIZZdAtP6mTYRyTM31E-HrYFqfMeqYFw/exec';
 const LOC_SEP = ' | ';
 const SESSION_MS = 18 * 60 * 60 * 1000;   // same rule as the phone app: sign in again after 18 hours
@@ -76,7 +76,7 @@ function paintIcons(root) { (root || document).querySelectorAll('[data-icon]').f
 // for ~30 seconds and answers with a web page instead of data. Reads (and the few changes that are
 // harmless to repeat) get a time limit and two quiet retries; other changes are never repeated.
 const SAFE_TO_REPEAT = new Set(['signIn', 'whoAmI', 'getBootJSON', 'getTaskDetailsJSON', 'getTasksJSON', 'getTeamAdminJSON',
-  'getLoginLogJSON', 'getPlacesJSON', 'completeTask', 'reopenTask', 'toggleSubtask', 'bulkUpdateTasks']);
+  'getLoginLogJSON', 'getPlacesJSON', 'getWeeklySummaryJSON', 'completeTask', 'reopenTask', 'toggleSubtask', 'bulkUpdateTasks']);
 const queue = [];
 let busy = false;
 function deviceLabel() { return 'Mac - Admin app' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ' (Dock)' : ''); }
@@ -650,6 +650,28 @@ function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 }
 // The macOS share sheet when there is one; otherwise (or if it fails for a reason other than Cancel) the message is copied
+// Weekly WhatsApp summary: the server writes it (Spanish, then English). It's shown in a dialog first, so
+// Share is a fresh click (browsers only open the share sheet right after a click).
+async function weeklySummary() {
+  toast('Making the weekly summary…');
+  let r;
+  try { r = await api('getWeeklySummaryJSON'); }
+  catch (e) { toast(/Unknown request/.test(e.message) ? 'The server code needs to be updated for the weekly summary.' : e.message); return; }
+  if (!r || r.success === false || !r.text) { toast((r && r.error) || 'Couldn’t make the summary.'); return; }
+  S.summaryText = r.text;
+  $('toast').classList.remove('on');
+  openDialog({
+    title: 'Weekly Summary', wide: true, okText: 'Share',
+    body: '<p class="faint" style="margin:0 0 8px">Spanish, then English. Click Share and pick the crew’s WhatsApp group, or copy it.</p>' +
+      '<pre class="summary">' + esc(r.text) + '</pre><button type="button" class="btn" data-act="copySummary">Copy</button>',
+    onOk: () => {
+      const text = S.summaryText;
+      if (navigator.share) navigator.share({ text }).catch((e) => { if (!e || e.name !== 'AbortError') copyText(text); });
+      else copyText(text);
+      return true;   // keep the dialog open
+    }
+  });
+}
 function shareTask(id) {
   const t = taskById(typeof id === 'string' && id ? id : S.panelId); if (!t) return;
   const text = shareText(t);
@@ -839,7 +861,7 @@ const ACT = Object.assign({
   closePanel, complete: () => completeFlow([S.panelId]), reopen: () => reopenFlow([S.panelId]),
   deleteOne: () => deleteFlow([S.panelId]), duplicate: () => newTaskDialog(taskById(S.panelId)),
   revert: () => { S.dirty = false; renderPanel(); },
-  saveTask, shareTask,
+  saveTask, shareTask, weeklySummary, copySummary: () => copyText(S.summaryText || ''),
   removePick: (i) => { const p = picks.splice(+i, 1)[0]; if (p) URL.revokeObjectURL(p.url); renderPicks(); $('dlgMsg').textContent = ''; },
   clearSel: () => { S.selected.clear(); renderAll(); },
   clearFilters: () => { Object.assign(S.f, { assignee: '', location: '', priority: '' }); saveFilters(); renderAll(); },

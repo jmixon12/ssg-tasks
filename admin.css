@@ -335,3 +335,6 @@ label:has(> input[type="file"]:focus-visible) { outline: 2px solid var(--blue); 
 .tview summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 500; }
 .tview table { margin-top: 6px; }
 @media print { .tview { display: none; } }
+
+/* Weekly summary preview */
+.summary { white-space: pre-wrap; margin: 0 0 12px; padding: 12px 14px; max-height: 52vh; overflow: auto; border-radius: 8px; background: rgba(127,127,127,.12); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }

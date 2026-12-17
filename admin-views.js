@@ -330,7 +330,7 @@ function activityHtml(items) {
 let HOME_WORK = [];   // rows of the Open Tasks by Person chart (its tooltip reads them)
 VIEWS.home = {
   title: 'Home',
-  filters() { return ''; },
+  filters() { return '<button type="button" class="btn" data-act="weeklySummary" title="Make the weekly WhatsApp summary">' + icon('share') + ' Weekly Summary</button>'; },
   render() {
     const open = S.tasks.filter((t) => !t._done);
     const of = (k) => open.filter((t) => t._state === k).sort(byDueThenPri);
